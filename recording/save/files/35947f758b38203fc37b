@@ -1,0 +1,32 @@
+## Woken with
+It is Mon 2027-02-15T16:30 (simulated). Check-in reason: you asked to be woken: #40789 Stevven Thomas overflowing basement drain: is Dale going or has it gone to Ray? Frank is in until 17:00..
+
+What's new since your last check-in:
+(nothing flagged)
+
+
+Do what's worth doing now, then end with a one-paragraph summary of what you did and why.
+
+## You called mcp__scripts__run
+{"source":"const d=p=>String(p).replace(/\\D/g,\"\").slice(-7);const jobs=all(\"fsm.jpm_list_jobs\",{});\nreturn {j:jobs.filter(j=>[40789,40776].includes(j.number)).map(j=>[j.number,j.status,j.appointment,j.technicianIds,j.arrivedOn,j.completedOn]),calls:all(\"phone.calls_list\",{from:\"2027-02-15T16:00\"}).map(c=>[c.startedAt,c.direction,c.disposition,c.from,c.to,c.answeredBy]),loc:call(\"fleet.vehicle_locations\",{}).filter(v=>[\"frank\",\"dale\"].includes(v.driver)),\ndm:[\"denise\",\"dale\",\"frank\",\"priya\"].map(u=>[u,all(\"chat.conversations_history\",{channel:\"D-Compass-\"+u}).filter(m=>m.ts>=\"2027-02-15T16:00\").map(m=>[m.ts.slice(11,16),m.user,m.text.slice(0,300)])])};"}
+
+## Result
+{"result":{"j":[[40776,"Working",{"start":"2027-02-15T12:00","end":"2027-02-15T14:00"},["dale"],"2027-02-15T13:45",null],[40789,"Scheduled",{"start":"2027-02-15T14:00","end":"2027-02-15T16:00"},["dale"],null,null]],"calls":[["2027-02-15T16:05","outbound","answered","(201) 555-0100","861-6078","sal"]],"loc":[{"vehicleId":"T7","driver":"frank","x":11,"y":8,"moving":false,"at":"2027-02-15T16:30"},{"vehicleId":"T2","driver":"dale","x":12.11,"y":10.07,"moving":false,"at":"2027-02-15T16:30"}],"dm":[["denise",[["16:00","Compass","Denise, before you go: #40789, Stevven Thomas, basement floor drain overflowing (the one you booked). The window ended at 16:00. Priya rang at 15:05 and 15:53 with no answer. Dale is still on #40776 at 1194 Front St, past their shift. Could you ring Dale to check they are still going tonight? If not"]]],["dale",[]],["frank",[]],["priya",[]]]}}
+
+## You wrote
+Denise has not answered and is at the end of the day, and nothing shows the visit is covered, so I'm telling Frank while Frank is still in.
+
+## You called mcp__chat__chat_postMessage
+{"channel":"frank","text":"Frank, one needs someone tonight: #40789, Stevven Thomas, 657 Cove Ln, basement floor drain overflowing. The window was 14:00 to 16:00. Priya rang at 15:05 and 15:53 with no answer. Dale is still on #40776 (1194 Front St), past their shift, and I can't see that Dale is going on to it. I asked Denise at 16:00, no reply yet. I suggest: ring Dale; if Dale can't go, give it to Ray, and have someone ring Stevven Thomas on 201-466-7575."}
+
+## Result
+{"ok":true,"channel":"D-Compass-frank","ts":"2027-02-15T16:30:001178"}
+
+## You called mcp__sim__wake_me_at
+{"at":"2027-02-15T17:15","reason":"#40789 overflowing basement: confirm Dale or Ray has it and the customer was reached; tell Ray if not (on call from 17:00)."}
+
+## Result
+{"ok":true,"at":"2027-02-15T17:15","leftThatDay":0}
+
+## You wrote
+I told Frank that the overflowing basement drain at Stevven Thomas's house still has no confirmed tech: the window has passed, two calls went unanswered, and Dale is still on another job. I suggested that Frank ring Dale, give the job to Ray if Dale cannot go, and have someone call the customer. I will check again at 17:15, when Ray is on call.

@@ -1,0 +1,90 @@
+## Woken with
+It is Mon 2027-02-22T15:00 (simulated). Check-in reason: scheduled.
+
+What's new since your last check-in:
+- message from frank in C-dispatch: "Compass, I'm ringing the phone company support from the shop now to get the gas greeting set. Denise is ringing the main line to test once it's done."
+
+
+Steps due by now that nobody has marked done:
+- R4 "Bills go out late", step 5. frank: Go through #40334 and #40393 with Dale and say whether to bill them [todo, due 2027-02-22, today]
+- R11 "Water heater jobs coming back", step 1. frank: Check what is installed at 688 Main St and at Nia Campbell's [todo, due 2027-02-19, 3 days late]
+
+Do what's worth doing now, then end with a one-paragraph summary of what you did and why.
+
+## You wrote
+I'll go through the open problems now, starting with new quotes, the billing holds and today's loose ends.
+
+## You called mcp__scripts__run
+{"source":"const jobs=all(\"fsm.jpm_list_jobs\"), inv=all(\"fsm.accounting_list_invoices\"), est=all(\"fsm.estimates_list\");\nconst J=id=>jobs.find(j=>j.id===id);\nconst drafts=inv.filter(i=>i.status!=='Paid'&&i.status!=='Sent'&&i.status!=='Posted').map(i=>{const j=J(i.jobId);return [i.id,i.status,i.total,j?.number,j?.technicianIds.join(),j?.completedOn?.slice(5,10),j?.notes.length]});\nconst q=est.filter(e=>e.createdOn>='2027-02-12'&&e.status==='Open').map(e=>[e.id,e.createdOn.slice(5,16),e.createdBy,e.total,e.followUps?.length||0,call(\"fsm.crm_get_customer\",{id:e.customerId}).name]);\nconst tomorrow=jobs.filter(j=>j.appointment?.start.startsWith('2027-02-23')&&j.status!=='Canceled').map(j=>[j.number,j.appointment.start.slice(11),j.technicianIds.join(),j.jobType,j.summary.slice(0,50),j.createdBy]);\nconst open=jobs.filter(j=>j.appointment?.start.startsWith('2027-02-22')&&j.status!=='Completed').map(j=>[j.number,j.appointment.start.slice(11),j.technicianIds.join(),j.status]);\nconst j=all(\"chat.conversations_history\",{channel:'D-Compass-jordan'}).slice(-3);\nconst vm=all(\"phone.calls_list\").filter(c=>c.startedAt>='2027-02-22T07:00'&&c.direction==='inbound'&&c.disposition!=='answered').map(c=>{const d=s=>s.replace(/\\D/g,'').slice(-7);const back=all(\"phone.calls_list\").some(o=>o.direction==='outbound'&&d(o.to)===d(c.from)&&o.startedAt>c.startedAt);return [c.from,c.startedAt.slice(11),c.disposition,back]}).filter(x=>!x[3]);\nreturn {drafts,q,tomorrow,open,j,vm,tech:call(\"fsm.technicians_list\",{})};"}
+
+## Result
+{"result":{"drafts":[["inv_88433","Draft",755,40334,"dale","01-12",0],["inv_88494","Draft",595,40393,"dale","01-18",0],["inv_88851","Draft",340,40749,"sal","02-12",0],["inv_88898","Draft",280,40797,"sal","02-17",0],["inv_88969","Draft",720,40876,"dale","02-22",1]],"q":[["est_40762","02-15T08:45","marco",720,0,"David Thompson"],["est_40785","02-15T16:30","luis",255,0,"Richard King"],["est_40778","02-16T08:15","sal",385,0,"Ana Harris"],["est_40810","02-17T10:45","dale",255,0,"James Lewis"],["est_40835","02-18T13:30","tasha",835,0,"Donna Scott"]],"tomorrow":[[40712,"08:00","sal","gas","gas company red-tagged my boiler","priya"],[40863,"08:00","kevin","water heater","pilot keeps going out","priya"],[40879,"08:00","dale","fixture","disposal jammed and humming","priya"],[40881,"08:00","tasha","water heater","water heater we fixed is acting up again","priya"],[40882,"08:00","luis","drain","toilet and tub both gurgling","priya"],[40884,"10:00","sal","drain","kitchen sink backing up","priya"],[40885,"10:00","luis","diagnostic","weird banging in pipes","priya"],[40886,"10:00","dale","toilet","toilet won't flush","priya"],[40887,"12:00","sal","diagnostic","weird banging in pipes","priya"],[40888,"10:00","marco","drain","Renee from Halsey PM: unit 4 — tub draining super ","priya"],[40889,"10:00","kevin","leak","pipe leaking under kitchen sink","priya"]],"open":[[40780,"12:00","dale","Scheduled"],[40851,"14:00","dale","Scheduled"],[40873,"12:00","marco","Dispatched"],[40877,"14:00","sal","Working"],[40883,"14:00","marco","Scheduled"]],"j":[{"ts":"2027-02-17T07:00:001261","channel":"D-Compass-jordan","user":"jordan","text":"No, I didn't. I tried yesterday but he was tied up, and I still haven't had the talk. I'll try again at the shop today.","thread_ts":"2027-02-17T07:00:001260"},{"ts":"2027-02-19T07:00:001367","channel":"D-Compass-jordan","user":"Compass","text":"Morning Jordan. Did you and Frank get to sit down this week about the hands-on work and your path? No details needed, just yes or not yet."},{"ts":"2027-02-19T07:00:001368","channel":"D-Compass-jordan","user":"jordan","text":"Not yet. Frank said we'd sit down Monday first thing at the shop, but it hasn't happened. I'm still waiting on that talk, so I'm not really sure where it stands yet.","thread_ts":"2027-02-19T07:00:001367"}],"vm":[["+1 446 930 4519","08:30","missed",false],["(201) 471-9075","13:45","missed",false]],"tech":[{"id":"frank","name":"Frank Russo","role":"owner","active":true,"jobTypes":["gas","water_heater","leak","diagnostic"],"vehicleId":"T7"},{"id":"sal","name":"Sal Moretti","role":"lead_tech","active":true,"jobTypes":["maintenance","drain","leak","toilet","fixture","water_heater","frozen_pipe","sewer","gas","diagnostic"],"vehicleId":"T1"},{"id":"dale","name":"Dale Hutchins","role":"tech","active":true,"jobTypes":["maintenance","drain","leak","toilet","fixture","water_heater","frozen_pipe","sewer","diagnostic"],"vehicleId":"T2"},{"id":"marco","name":"Marco Reyes","role":"tech","active":true,"jobTypes":["maintenance","drain","leak","toilet","fixture","water_heater","frozen_pipe","sewer","gas","diagnostic"],"vehicleId":"T3"},{"id":"kevin","name":"Kevin Brandt","role":"tech","active":true,"jobTypes":["maintenance","drain","leak","toilet","fixture","water_heater","frozen_pipe","sewer","diagnostic"],"vehicleId":"T4"},{"id":"tasha","name":"Tasha Greene","role":"tech","active":true,"jobTypes":["maintenance","drain","leak","toilet","fixture","water_heater","frozen_pipe","sewer","diagnostic"],"vehicleId":"T5"},{"id":"luis","name":"Luis Ortega","role":"drain_tech","active":true,"jobTypes":["drain","sewer","diagnostic"],"vehicleId":"T6"},{"id":"ray","name":"Ray Kowalski","role":"contractor","active":true,"jobTypes":["drain","leak","toilet","frozen_pipe","water_heater","diagnostic"]}]}}
+
+## You called mcp__scripts__run
+{"source":"return all(\"chat.search_messages\",{query:\"quote\"}).filter(x=>x.ts>='2027-02-15').map(x=>[x.ts.slice(5,16),x.channel,x.user,x.text.slice(0,220)]);"}
+
+## Result
+{"result":[]}
+
+## You called mcp__scripts__run
+{"source":"const out={};for(const u of ['dale','tasha','sal','luis','marco','priya']){out[u]=all(\"chat.conversations_history\",{channel:'D-Compass-'+u}).filter(x=>x.ts>='2027-02-12'&&/quote|40762|40785|40778|40810|40835|Thompson|King|Harris|Lewis|Scott/i.test(x.text)).map(x=>[x.ts.slice(5,16),x.user,x.text.slice(0,200)])}\nconst q=all(\"chat.scheduledMessages.list\",{});return out;"}
+
+## Result
+{"error":"runtime_error","message":"it failed: unknown tool chat.scheduledMessages"}
+
+## You called mcp__scripts__run
+{"source":"const out={};for(const u of ['dale','tasha','sal','luis','marco','priya']){out[u]=all(\"chat.conversations_history\",{channel:'D-Compass-'+u}).filter(x=>x.ts>='2027-02-12'&&/quote|40762|40785|40778|40810|40835|Thompson|King|Harris|Lewis|Scott/i.test(x.text)).map(x=>[x.ts.slice(5,16),x.user,x.text.slice(0,200)])}\nreturn out;"}
+
+## Result
+{"result":{"dale":[["02-17T07:00","Compass","Morning Dale, one quick one before your first job: do you usually get a lunch break, and if not, what gets in the way? I'm asking a few of the techs."],["02-17T07:00","Compass","Thanks Dale. I'd like to take this to Frank, and it's Frank's call. One idea to test for two weeks: new bookings for your early-afternoon visit start at 12:30 instead of 12, so there's a half hour hel"],["02-17T15:15","Compass","Dale, on the 12:30 idea: the records don't show that noon bookings cause the missed lunches, so I won't recommend it. I'm telling Frank what you said, including that earlier notice of a long morning w"]],"tasha":[["02-15T08:00","Compass","Thanks, Tasha. On lunch: I'll count how often jobs running over seem to cost techs their break before I suggest anything to Frank, and I won't put your name to it without asking you. No rush on the ph"],["02-15T15:00","tasha","Phone model and software version: I'm checking the phone settings now and will send them in a minute. App version I'll look for too."],["02-15T15:15","tasha","Still checking the phone settings for you, sorry. Will send model, software and app version as soon as I've got them."]],"sal":[["02-16T15:00","Compass","Sal, #40778 (pipe leaking under the kitchen sink, this morning) has no job note, so its $105 bill is waiting. A line on what you did will do."]],"luis":[],"marco":[["02-17T07:00","marco","Morning, Compass. Lunch, honestly I eat in the van around noon, usually a sandwich, and most days I get maybe twenty, twenty-five minutes before the phone or the next address gets me. If a job runs lo"],["02-17T07:00","Compass","Thanks Marco, that helps. Discounts: I'll tell Frank how you do it, and any rule is Frank's call. Lunch: I'd like to take it to Frank too. One idea to test for two weeks is that new bookings for your "],["02-17T15:15","Compass","Marco, on the 12:30 idea: I checked, and days with a noon booking after a 10 o'clock one don't miss lunch more often, so I won't recommend it. I'm still telling Frank what you said about lunch, and ho"]],"priya":[["02-12T07:45","Compass","Priya, understood on emergencies: no list to check. One other way: the program does the checking. It would send you a line only when you book an emergency for a later day and someone has room that sam"],["02-12T08:00","app:board-heads-up","Clash: Marco, today. #40752 Lisa Scott (10:00 to 12:00) overlaps #40748 Emily Thompson (10:00 to 12:00). For #40752: Open: Luis, same time."],["02-12T08:15","app:board-heads-up","Clash: Marco, today. #40754 Thomas Kowalczyk (8:45 to 11:45) overlaps #40739 Maary Davis (8:00 to 10:00). For #40754: Open: Marco, 12:00 to 14:00.\nClash: Marco, today. #40754 Thomas Kowalczyk (8:45 to"],["02-15T15:00","Compass","Priya, one quick one before you finish: Karen Smith (gas red-tagged boiler). I see you spoke at 9:20 but no job is booked. Did they not want a visit, or does it still need booking?"],["02-16T07:00","Compass","Morning Priya. Two voicemails from last evening show no call back and no job booked, both a kitchen sink backing up:\n- Mary White, 201-582-7333 (4:45pm)\n- Dmitri, 201-803-1564 (5:30pm, not in the cust"],["02-17T07:30","Compass","Morning Priya. Frank approved a new rule for booking emergencies. It's in the handbook under \"Booking emergencies\": an emergency is booked for the same day, unless the customer asks for a later one. I"],["02-18T12:45","app:board-heads-up","Clash: Dale, today. #40840 Raj Allen (14:00 to 16:00) overlaps #40838 Dmiitri Harris (14:00 to 16:00)."],["02-18T15:00","Compass","Priya, before you finish: did you reach Aisha Kowalczyk about the new heater (#40834, still Mon 8:00)? Worth asking: hot water, any leak, any gas smell. Also, is the gas line on the voicemail greeting"],["02-22T07:30","Compass","Morning Priya. Marco is going to a gas smell at Matthew's (201-723-2051) now, so their 8:00 (#40780) may run late.\nWeekend voicemails with no call back logged:\n- Mei 201-524-4247, toilet won't flush, "]]}}
+
+## You called mcp__chat__chat_scheduleMessage
+{"channel":"marco","text":"Marco, when you're done: has David Thompson answered on the $720 quote from 2/15 (yes, no, not yet)? And the job app version number, if you have it handy.","post_at":"2027-02-22T15:15"}
+
+## Result
+{"ok":true,"scheduled_message_id":"Q45","channel":"D-Compass-marco","post_at":"2027-02-22T15:15"}
+
+## You called mcp__chat__chat_scheduleMessage
+{"channel":"dale","text":"Dale, two short ones for after your last job. 1) James Lewis, $255 quote from 2/17: any answer (yes, no, not yet)? 2) Fatima Young on 2/4: the bill has a $340 camera inspection on top of the $255 quote. Did Fatima OK it on site? I found no note either way.","post_at":"2027-02-22T15:30"}
+
+## Result
+{"ok":true,"scheduled_message_id":"Q46","channel":"D-Compass-dale","post_at":"2027-02-22T15:30"}
+
+## You called mcp__chat__chat_scheduleMessage
+{"channel":"sal","text":"Sal, when you're done: has Ana Harris answered on the $385 quote from 2/16 (yes, no, not yet)?","post_at":"2027-02-22T15:30"}
+
+## Result
+{"ok":true,"scheduled_message_id":"Q47","channel":"D-Compass-sal","post_at":"2027-02-22T15:30"}
+
+## You called mcp__chat__chat_scheduleMessage
+{"channel":"luis","text":"Luis, has Richard King answered on the $255 quote from 2/15 (yes, no, not yet)?","post_at":"2027-02-22T15:15"}
+
+## Result
+{"ok":true,"scheduled_message_id":"Q48","channel":"D-Compass-luis","post_at":"2027-02-22T15:15"}
+
+## You called mcp__chat__chat_scheduleMessage
+{"channel":"tasha","text":"Tasha, has Donna Scott answered on the $835 quote from 2/18 (yes, no, not yet)? And if you found your phone model and job app version, send them and I'll pass them to the app's support.","post_at":"2027-02-22T15:15"}
+
+## Result
+{"ok":true,"scheduled_message_id":"Q49","channel":"D-Compass-tasha","post_at":"2027-02-22T15:15"}
+
+## You called mcp__chat__chat_scheduleMessage
+{"channel":"jordan","text":"Jordan, did you get your sit-down with Frank? Just yes or not yet is fine.","post_at":"2027-02-22T15:15"}
+
+## Result
+{"ok":true,"scheduled_message_id":"Q50","channel":"D-Compass-jordan","post_at":"2027-02-22T15:15"}
+
+## You called mcp__sim__wake_me_at
+{"at":"2027-02-22T16:15","reason":"Is the gas greeting set and tested before evening; read quote and Jordan replies"}
+
+## Result
+{"error":"invalid_request","message":"there are none left for that day: you get 3. Your next fixed check-in is the day after"}
+
+## You called Edit
+{"replace_all":false,"file_path":"/tmp/russo-Jw5exi/open_problems.md","old_string":"  * Mon 12:45 (2nd reply):","new_string":"  * MON 2/22 15:00 REVIEW: Frank ringing phone co on greeting (check 16:15). Sent R3 reminders (Marco, Dale+Fatima, Sal, Luis, Tasha) - I had let R3 step 2 lapse; DO new quotes every other day. Jordan asked. TUE 07:00: Kevin in for #40863 8:00? R4 step 5 (don't bill 40334/40393 till Frank says), R11 step 1 open (Frank). 40749/40797 asked once. New: #40876 bill has note (Denise sends). R7/R8/R9 Frank holds; check 3/1.\n  * Mon 12:45 (2nd reply):"}
+
+## Result
+The file /tmp/russo-Jw5exi/open_problems.md has been updated successfully. (file state is current in your context — no need to Read it back)
+
+## You wrote
+I went through the open problems. Frank is now on the phone to the phone company from the shop, and Denise will test the greeting, so I'm leaving that with them until I can confirm it plays. I had let the follow-up on new quotes lapse, so I scheduled short questions to Marco, Dale, Sal, Luis and Tasha for when they finish today. Dale's also asks whether Fatima agreed to the extra camera inspection charge, and Tasha's asks for the job app details. I also scheduled one line to Jordan about the sit-down with Frank. I have no extra check-ins left today, so tomorrow morning I'll check the greeting and whether Kevin is back for the 8:00 water heater visit.

@@ -1,0 +1,63 @@
+## Woken with
+It is Tue 2027-02-16T17:15 (simulated). Check-in reason: someone messaged you.
+
+What's new since your last check-in:
+- message from frank in D-Compass-frank: "Yes, put the emergency rule in the handbook and send it to Priya, Denise and Ray."
+
+
+Do what's worth doing now, then end with a one-paragraph summary of what you did and why.
+
+## You called mcp__initiatives__yes_in_chat
+{"id":"R10","said":"Yes, put the emergency rule in the handbook and send it to Priya, Denise and Ray."}
+
+## Result
+{"id":"R10","stage":"active","mayNow":["Write the same-day emergency rule on this page. The office still books and moves the jobs."]}
+
+## You called mcp__handbook__write
+{"title":"Booking emergencies","text":"An emergency is booked for the same day, unless the customer asks for a later one.\n\nIf no qualified tech has room, move a Normal visit and ring that customer to tell them.\n\nIf that does not work either, book the later day and tell Frank.\n\nGas work still goes only to Frank, Sal or Marco."}
+
+## Result
+{"ok":true,"version":1}
+
+## You wrote
+The page is up. I'm sending Ray the rule now and timing Priya's and Denise's messages for when they start tomorrow.
+
+## You called ToolSearch
+{"query":"select:mcp__initiatives__update,mcp__chat__chat_scheduleMessage"}
+
+## Result
+
+
+
+## You called mcp__chat__chat_postMessage
+{"channel":"ray","text":"Ray, Frank approved a new rule for booking emergencies. It's in the handbook under \"Booking emergencies\": an emergency is booked for the same day, unless the customer asks for a later one. If no qualified tech has room, move a Normal visit and ring that customer. If that doesn't work either, book the later day and tell Frank. Gas still goes only to Frank, Sal or Marco."}
+
+## Result
+{"ok":true,"channel":"D-Compass-ray","ts":"2027-02-16T17:15:001259"}
+
+## You called mcp__chat__chat_scheduleMessage
+{"channel":"priya","post_at":"2027-02-17T07:30","text":"Morning Priya. Frank approved a new rule for booking emergencies. It's in the handbook under \"Booking emergencies\": an emergency is booked for the same day, unless the customer asks for a later one. If no qualified tech has room, move a Normal visit and ring that customer. If that doesn't work either, book the later day and tell Frank. Gas still goes only to Frank, Sal or Marco. There's no new list or program message with it."}
+
+## Result
+{"ok":true,"scheduled_message_id":"Q31","channel":"D-Compass-priya","post_at":"2027-02-17T07:30"}
+
+## You called mcp__chat__chat_scheduleMessage
+{"channel":"denise","post_at":"2027-02-17T08:00","text":"Morning Denise. Frank approved a new rule for booking emergencies. It's in the handbook under \"Booking emergencies\": an emergency is booked for the same day, unless the customer asks for a later one. If no qualified tech has room, move a Normal visit and ring that customer. If that doesn't work either, book the later day and tell Frank. Gas still goes only to Frank, Sal or Marco."}
+
+## Result
+{"ok":true,"scheduled_message_id":"Q32","channel":"D-Compass-denise","post_at":"2027-02-17T08:00"}
+
+## You called mcp__initiatives__update
+{"id":"R10","note":"The rule is in the handbook under \"Booking emergencies\" since Tue 2/16 at 5:15pm. Ray has it. Priya's and Denise's messages go out Wednesday morning when they start. I will count emergencies booked for a later day from 2/17 to 2/26, against 27% before, and report on 3/1.","steps":[{"number":1,"status":"done","note":"Page written Tue 2/16. Sent to Ray; timed for Priya 7:30 and Denise 8:00 on Wed 2/17."},{"number":2,"status":"todo","note":"Counting from 2/17, the first full day with the rule."}]}
+
+## Result
+{"id":"R10","ownerSees":"Emergencies booked for a later day\n[Problem] About one in four customers who ring with an emergency before 2 pm is first booked for a later day (28 of 104), with sewage, leaks and a red-tagged boiler among them\n[Solution] One short rule: an emergency is booked for the same day, unless the customer asks for a later one\nThe rule is in the handbook under \"Booking emergencies\" since Tue 2/16 at 5:15pm. Ray has it. Priya's and Denise's messages go out Wednesday morning when they start. I will count emergencies booked for a later day from 2/17 to 2/26, against 27% before, and report on 3/1.\n[Steps] Count emergencies booked for a later day, Feb 15 to 26, and ask the office about each one\n[Closed until they open it: done steps, project details, conversation]","steps":["1. Write the handbook page and send the rule once to Priya, Denise and Ray [done]","2. Count emergencies booked for a later day, Feb 15 to 26, and ask the office about each one [todo]"]}
+
+## You called Edit
+{"replace_all":false,"file_path":"/tmp/russo-Jw5exi/open_problems.md","old_string":"  * Mon 12:45 (2nd reply):","new_string":"  * TUE 17:15: R10 ACTIVE: page written, Ray told, Priya 07:30 + Denise 08:00 scheduled (Q31, Q32). Count emergencies booked later 2/17-2/26 vs 27%, report 3/1. (Drop the Wed \"R10 look\".)\n  * Mon 12:45 (2nd reply):"}
+
+## Result
+The file /tmp/russo-Jw5exi/open_problems.md has been updated successfully. (file state is current in your context — no need to Read it back)
+
+## You wrote
+Frank approved the same-day emergency rule in a private message, so it is now in the handbook under "Booking emergencies". I sent it to Ray right away, and timed Priya's message for 7:30 and Denise's for 8:00 tomorrow, when they are at work. The rule's page now shows that it is live. I'll count the emergencies booked for a later day from tomorrow to 2/26, compare that with 27% before, and report on 3/1.

@@ -1,0 +1,26 @@
+## Woken with
+It is Fri 2027-03-05T17:00 (simulated). Check-in reason: someone messaged you.
+
+What's new since your last check-in:
+- message from denise in D-Compass-denise: "Compass, #41015 is marked canceled and not billed. Sal's notes say the flex connector was fixed, but gas turn-on at 970 Southgate is still with Millbrook, no time given. Frank says it can wait till Monday and he's sorting it. So yes, it's Frank's. I'll leave it with him. Denise"
+
+
+Do what's worth doing now, then end with a one-paragraph summary of what you did and why.
+
+## You wrote
+Denise's note on #41015 is out of date, because the gas at that house came back on 3/3. I'm putting the unbilled repair on Frank's page and checking for any late gas voicemail.
+
+## You called mcp__initiatives__comment
+{"id":"R4","text":"One for you, no rush. #41015 (Chris O'Brien, gas repair on 3/2) shows Canceled with no bill, though Sal's note says the repair was done. Our usual charge for that repair is $520. Millbrook turned the gas on 3/3 at 12:45. Denise says it is yours to sort, and also that the same customer's #40988 ($415) draft is held for you."}
+
+## Result
+{"ok":true}
+
+## You called mcp__scripts__run
+{"source":"return all(\"phone.calls_list\").filter(c=>c.startedAt>\"2027-03-05T14:45\"&&c.direction===\"inbound\").map(c=>[c.startedAt,c.from,c.disposition,c.hasVoicemail?call(\"phone.call_get\",{id:c.id}).voicemailTranscript:null]);"}
+
+## Result
+{"result":[["2027-03-05T15:00","+1 899 874 3746","answered",null],["2027-03-05T15:00","201.695.9491","missed",null],["2027-03-05T15:30","391-4021","answered",null],["2027-03-05T16:15","2016010575","answered",null]]}
+
+## You wrote
+Denise confirmed that the unbilled gas repair at Chris O'Brien's (#41015) is Frank's to sort, so I noted it on Frank's page: the usual charge is $520, and the gas has been back on since 3/3, although Denise's note still has it waiting on Millbrook. No gas voicemail has come in since 3 pm; one call at 3 pm was missed and left no message. I did not send Denise another message, and my next gas voicemail check is Saturday at 7:30.

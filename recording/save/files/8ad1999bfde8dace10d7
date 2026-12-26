@@ -1,0 +1,50 @@
+## Woken with
+It is Fri 2027-02-19T12:00 (simulated). Check-in reason: scheduled.
+
+What's new since your last check-in:
+- message from app:board-heads-up in D-Compass-priya: "Marco is still at 160 Oak Ave (#40847). Not yet at #40855: Ashle Moore, 1012 Willow Way, window 9:30 to 12:30, +1 201 296 3241. Ring them or move it? Open: Marco, 12:00 to 14:00."
+- message from app:board-heads-up in D-Compass-priya: "Clash: Sal, today. #40859 Linda Hernandez (11:30 to 14:30) overlaps #40846 Donna Gonzalez (12:00 to 14:00)."
+- 1 other new chat messages in the shared channels
+
+
+Steps due by now that nobody has marked done:
+- R11 "Water heater jobs coming back", step 1. frank: Check what is installed at 688 Main St and at Nia Campbell's [todo, due 2027-02-19, today]
+- R11 "Water heater jobs coming back", step 2. frank: Go through the six jobs with Kevin [todo, due 2027-02-19, today]
+
+Do what's worth doing now, then end with a one-paragraph summary of what you did and why.
+
+## You called mcp__scripts__run
+{"source":"const jobs=all(\"fsm.jpm_list_jobs\",{});const d=s=>(s||\"\").replace(/\\D/g,\"\").slice(-7);const calls=all(\"phone.calls_list\",{});\nconst f=n=>{const j=jobs.find(x=>x.number===n);const c=call(\"fsm.crm_get_customer\",{id:j.customerId});return [n,c.name,j.priority,j.status,j.createdOn.slice(5,16),j.appointment,j.technicianIds,j.timesMoved,calls.filter(x=>x.startedAt>=\"2027-02-19\"&&c.phones.map(d).some(p=>d(x.from)===p||d(x.to)===p)).map(x=>[x.startedAt.slice(11,16),x.direction,x.disposition,x.answeredBy])]};\nreturn {a:[40839,40855,40859,40846].map(f),chat:[\"C-dispatch\",\"C-office\",\"C-techs\",\"C-general\",\"D-Compass-priya\",\"D-Compass-frank\",\"D-Compass-denise\",\"D-Compass-tasha\",\"D-Compass-marco\",\"D-Compass-sal\"].flatMap(ch=>all(\"chat.conversations_history\",{channel:ch}).filter(m=>m.ts>=\"2027-02-19T08:20\"&&m.user!==\"Compass\"&&!m.user.startsWith(\"app\")).map(m=>[ch,m.ts.slice(11,16),m.user,m.text.slice(0,300)])),\nboard:call(\"fsm.dispatch_board\",{date:\"2027-02-19\"}).technicians.map(t=>[t.id,t.status,t.appointments.map(a=>[a.jobId.slice(4),a.start.slice(11,16),a.end.slice(11,16),a.status.slice(0,4),a.priority.slice(0,4)])]),\nmissed:calls.filter(x=>x.startedAt>=\"2027-02-19T07\"&&x.direction===\"inbound\"&&x.disposition!==\"answered\"&&!calls.some(y=>y.direction===\"outbound\"&&y.startedAt>x.startedAt&&d(y.to)===d(x.from))).map(x=>[x.startedAt.slice(11,16),x.from,x.hasVoicemail?call(\"phone.call_get\",{id:x.id}).voicemailTranscript:null])}"}
+
+## Result
+{"result":{"a":[[40839,"Carlos Green","Normal","Completed","02-18T12:15",{"start":"2027-02-19T08:15","end":"2027-02-19T10:00"},["luis"],1,[]],[40855,"Ashle Moore","Emergency","Scheduled","02-19T09:00",{"start":"2027-02-19T09:30","end":"2027-02-19T12:30"},["marco"],0,[["09:05","outbound","answered","priya"],["09:20","outbound","answered","priya"],["10:35","outbound","missed","priya"]]],[40859,"Linda Hernandez","Emergency","Scheduled","02-19T11:00",{"start":"2027-02-19T11:30","end":"2027-02-19T14:30"},["sal"],0,[["10:45","inbound","voicemail",null],["10:50","outbound","answered","denise"],["10:50","outbound","missed","priya"],["11:05","outbound","answered","priya"]]],[40846,"Donna Gonzalez","Emergency","Working","02-18T15:15",{"start":"2027-02-19T12:00","end":"2027-02-19T14:00"},["sal"],1,[["09:45","inbound","answered","priya"],["09:50","outbound","answered","priya"],["10:05","outbound","answered","sal"]]]],"chat":[["C-dispatch","09:30","priya","Morning board: 8 jobs today so far. Michelle Torres #40854 Dale 10-12, Ashley Moore #40855 Marco 9:30-12:30 (frozen), Aisha Adams #40853 Frank 8:00. Carlos Green #40839 now Luis 8:15-10. Callbacks still open: Ana Davis, +1 880 231 6100, +1 373 330 9211, +1 364 762 3327, +1 271 965 9214."]],"board":[["frank","available",[["40853","08:00","11:00","Comp","Emer"]]],["sal","onsite",[["40850","07:30","10:30","Comp","Emer"],["40846","12:00","14:00","Work","Emer"],["40859","11:30","14:30","Sche","Emer"]]],["dale","traveling",[["40843","08:00","10:00","Comp","Norm"],["40854","10:00","12:00","Comp","High"],["40858","11:30","14:30","Disp","Emer"]]],["marco","onsite",[["40847","08:00","10:00","Work","Emer"],["40855","09:30","12:30","Sche","Emer"]]],["kevin","onsite",[["40833","08:00","10:00","Comp","Norm"],["40856","12:00","14:00","Work","High"]]],["tasha","available",[["40848","08:00","10:00","Comp","Norm"],["40857","12:00","14:00","Sche","Norm"]]],["luis","onsite",[["40839","08:15","10:00","Comp","Norm"],["40849","10:00","12:00","Work","High"],["40852","12:00","14:00","Sche","Norm"]]],["ray","off",[]]],"missed":[["11:00","+1 858 234 4437",null]]}}
+
+## You wrote
+Luis took Carlos Green's job. Two emergency visits are now waiting behind techs who are still busy, while Frank shows free, so I'm checking what they are.
+
+## You called mcp__scripts__run
+{"source":"const jobs=all(\"fsm.jpm_list_jobs\",{});return [40855,40859,40846,40847].map(n=>{const j=jobs.find(x=>x.number===n);return [n,j.summary,j.jobType,j.dispatchedOn,j.arrivedOn,j.notes.map(x=>x.text)]}).concat([call(\"fleet.vehicle_locations\",{})])"}
+
+## Result
+{"result":[[40855,"kitchen line frozen on outside wall","frozen pipe",null,null,[]],[40859,"kitchen sink backing up","drain",null,null,[]],[40846,"smell gas near the stove","gas","2027-02-19T10:30","2027-02-18T16:15",[]],[40847,"rusty hot water, heater is 15 years old","water heater","2027-02-19T07:15","2027-02-19T08:00",[]],[{"vehicleId":"T7","driver":"frank","x":11,"y":8,"moving":false,"at":"2027-02-19T12:00"},{"vehicleId":"T1","driver":"sal","x":1.76,"y":11.18,"moving":false,"at":"2027-02-19T12:00"},{"vehicleId":"T2","driver":"dale","x":5.81,"y":4.48,"moving":true,"at":"2027-02-19T12:00"},{"vehicleId":"T3","driver":"marco","x":4.09,"y":4.76,"moving":false,"at":"2027-02-19T12:00"},{"vehicleId":"T4","driver":"kevin","x":4.78,"y":6.76,"moving":false,"at":"2027-02-19T12:00"},{"vehicleId":"T5","driver":"tasha","x":10.42,"y":9.12,"moving":false,"at":"2027-02-19T12:00"},{"vehicleId":"T6","driver":"luis","x":10.33,"y":9.36,"moving":false,"at":"2027-02-19T12:00"}]]}
+
+## You called mcp__chat__talk_to
+{"person":"priya","message":"Priya, two emergencies are waiting: Ashle Moore's frozen line (#40855, window ends 12:30, Marco still on the job before; your 10:35 call wasn't answered) and Linda Hernandez's sink (#40859, Sal is on the gas smell). Frank shows free and his van is at the shop. Could Frank take Ashle? If not, Ashle needs another ring."}
+
+## Result
+{"reached":true,"person":"priya","reply":"Frank can't take Ashley's frozen line, the board won't let me move it to him, frozen pipe isn't one of his kinds. Marco's still on the job before hers and said he'll be there by 12:15 at the latest, and I already texted Ashley that. I'll ring her again if he's not there by 12:30. Linda's with Sal, and I've asked him whether he wants her after Donna's gas call.","conversationOver":true,"minutesOfTheirTimeToday":6}
+
+## You called mcp__chat__chat_postMessage
+{"channel":"frank","text":"Frank, the gas warning is not confirmed on the voicemail greeting. Priya last told me on Thursday afternoon that it had not recorded and that they would sort it. I have heard nothing since. If you're at the shop, a few minutes with Priya to record it would close this."}
+
+## Result
+{"ok":true,"channel":"D-Compass-frank","ts":"2027-02-19T12:00:001398"}
+
+## You called Edit
+{"replace_all":false,"file_path":"/tmp/russo-Jw5exi/open_problems.md","old_string":"  * Mon 12:45 (2nd reply):","new_string":"  * FRI 12:00: Priya handling #40855 (Marco by 12:15; texted) + #40859 (asking Sal). Frank NOT qualified for frozen pipe (check jobTypes before suggesting anyone). Told Frank greeting unconfirmed. 15:00: R11 steps 1-2 (Frank), did 40855/40859 get done, held drafts.\n  * Mon 12:45 (2nd reply):"}
+
+## Result
+The file /tmp/russo-Jw5exi/open_problems.md has been updated successfully. (file state is current in your context — no need to Read it back)
+
+## You wrote
+Carlos Green's drain visit was done by Luis this morning. Two emergency visits were waiting on techs who were still busy, a frozen line and a backed-up sink. I suggested Frank for the frozen line, but Frank isn't listed for frozen pipe work, which I should have checked first. Priya has both in hand: Priya texted the frozen-line customer that Marco will arrive by 12:15, and asked Sal about taking the sink after the gas call. I told Frank that the voicemail gas warning is still not confirmed, and that a few minutes with Priya would finish it. At 15:00 I'll check both visits, and whether Frank's two water heater steps due today are done.

@@ -1,0 +1,32 @@
+## Woken with
+It is Mon 2027-02-15T12:45 (simulated). Check-in reason: Frank has gone through your page and decided.
+
+What's new since your last check-in:
+- message from priya in D-priya-sal: "Sal, Michelle Thomas #40712 at 1078 Fairmont Ave, red-tagged boiler, booked tomorrow 12 to 2 with you. Compass flagged that nobody has talked to her since Thursday and she may have no heat. I rang her at lunch and she didn't pick up. Could you or Frank get her on the phone if you can?"
+- message from app:board-heads-up in D-Compass-denise: "Clash: Sal, today. #40789 Stevven Thomas (12:30 to 15:30) overlaps #40769 Sarah Okonkwo (12:00 to 14:00)."
+- Frank on R10 ("Emergencies booked for a later day"): "Still holding. I'll read the same-day rule properly once I'm clear of Omar's and say yes or no then. Nothing goes in the handbook before that."
+- Frank on R11 ("Water heater jobs coming back"): "Delegated to Compass. Yes, go ahead with the count. I'll check the two installs myself by Friday and go through the six jobs with Kevin. Don't contact customers or change anything before that."
+
+
+Do what's worth doing now, then end with a one-paragraph summary of what you did and why.
+
+## You called ToolSearch
+{"query":"select:mcp__initiatives__update"}
+
+## Result
+
+
+## You called mcp__initiatives__update
+{"id":"R11","note":"You are checking the two installs by Friday and going through the six jobs with Kevin. I change nothing and contact no one. I count water heater returns each Monday and report on 3/8. Water heater work from this week on is the first count after your yes.","steps":[{"number":3,"status":"doing","note":"First weekly count Mon 2/22."}]}
+
+## Result
+{"id":"R11","ownerSees":"Water heater jobs coming back\n[Problem] Customers are calling back about water heater work within days, and we redo it free. 6 of Kevin's 18 water heater jobs came back\n[Solution] Look at what is installed at 688 Main St, Harlow (Sandra Rivera) and 1124 Lke Dr, Lakeview (Nia Campbell), then go through the six jobs with Kevin\nYou are checking the two installs by Friday and going through the six jobs with Kevin. I change nothing and contact no one. I count water heater returns each Monday and report on 3/8. Water heater work from this week on is the first count after your yes.\n[Steps] Check what is installed at 688 Main St and at Nia Campbell's Go through the six jobs with Kevin Count water heater returns and report\n[Closed until they open it: done steps, project details, conversation]","steps":["1. Check what is installed at 688 Main St and at Nia Campbell's [todo]","2. Go through the six jobs with Kevin [todo]","3. Count water heater returns and report [doing]"]}
+
+## You called Edit
+{"replace_all":false,"file_path":"/tmp/russo-Jw5exi/open_problems.md","old_string":"  * Mon 12:45 (2nd reply):","new_string":"  * MON 12:45: R11 delegated (count only; Frank checks installs by Fri 2/19 and talks to Kevin). Count water heater returns each MON from 2/22; report 3/8. R10: Frank still holding, no chase. Priya asked Sal/Frank to phone Michelle Thomas; 13:30 check.\n  * Mon 12:45 (2nd reply):"}
+
+## Result
+The file /tmp/russo-Jw5exi/open_problems.md has been updated successfully. (file state is current in your context — no need to Read it back)
+
+## You wrote
+Frank said yes to the water heater work: I count the returns, and Frank checks the two installs by Friday and goes through the six jobs with Kevin. I marked the count as started, with the first one next Monday and a report on 3/8, and I will change nothing and contact no customers. Frank is still holding the emergency-booking rule, so I will not chase it. Priya has already asked Sal or Frank to get Michelle Thomas on the phone about the red-tagged boiler, and I will check at 13:30 that someone did.

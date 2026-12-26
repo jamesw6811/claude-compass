@@ -1,0 +1,41 @@
+## Woken with
+It is Fri 2027-02-05T16:00 (simulated). Check-in reason: someone messaged you.
+
+What's new since your last check-in:
+- message from dale in D-Compass-dale: "Added a note on Daniel Clark (#40653): diagnosed the dripping shower valve, quoted a valve cartridge replacement, customer hasn't said yes yet so only the service call. On Dmitri Thompson's $655 toilet quote, no answer yet as far as I know."
+
+
+Do what's worth doing now, then end with a one-paragraph summary of what you did and why.
+
+## You wrote
+Dale's note is in, so I'm checking the bill and what happened with Omar Davis.
+
+## You called mcp__scripts__run
+{"source":"const out={};\nfor (const id of [\"job_40651\",\"job_40653\",\"job_40657\"]) { const j=call(\"fsm.jpm_get_job\",{id}); out[id]=[j.status,j.appointment,j.technicianIds,j.arrivedOn,j.completedOn,(j.notes||[]).length]; }\nout.inv=all(\"fsm.accounting_list_invoices\",{status:\"Draft\"}).filter(i=>i.jobId===\"job_40653\");\nout.calls=all(\"phone.calls_list\",{from:\"2027-02-05\"}).filter(c=>c.startedAt>=\"2027-02-05T14:50\").map(c=>[c.startedAt.slice(11),c.direction,c.from,c.to,c.disposition,c.answeredBy]);\nout.sms=all(\"phone.sms_list\",{}).filter(x=>x.at>=\"2027-02-05T14:50\").map(x=>[x.at.slice(11),x.to,x.from,x.text]);\nout.msgs={}; for (const ch of [\"C-dispatch\",\"D-Compass-priya\",\"D-Compass-denise\",\"D-Compass-frank\"]) out.msgs[ch]=call(\"chat.conversations_history\",{channel:ch,oldest:\"2027-02-05T15:01:00\"}).items.map(m=>m.ts.slice(11,16)+\" \"+m.user+\": \"+m.text);\nreturn out;"}
+
+## Result
+{"result":{"job_40651":["Scheduled",{"start":"2027-02-08T08:00","end":"2027-02-08T10:00"},["dale"],null,null,0],"job_40653":["Completed",{"start":"2027-02-05T12:00","end":"2027-02-05T14:00"},["dale"],"2027-02-05T13:00","2027-02-05T13:45",1],"job_40657":["Completed",{"start":"2027-02-05T12:00","end":"2027-02-05T15:00"},["tasha"],"2027-02-05T13:15","2027-02-05T15:15",1],"inv":[{"id":"inv_88747","jobId":"job_40653","customerId":"cust_0007e","items":[{"code":"SV-100","description":"Service call / diagnostic fee","qty":1,"unitPrice":105}],"discount":0,"total":105,"balance":105,"status":"Draft","createdOn":"2027-02-05T13:45","payments":[]}],"calls":[["15:05","outbound","(201) 555-0100","(201) 378-0131","missed","priya"],["15:30","inbound","959-6613","(201) 555-0100","answered","priya"]],"sms":[["15:00","2013780131","priya","Hi Omar, it's Priya from Russo Plumbing. Sorry for the wait on your tub drain. Could we offer you Monday morning with Dale, or later today if Dale can get out? Reply here or ring us at (201) 555-0100."],["15:45","2013780131","priya","Hi Omar, it's Priya from Russo Plumbing. You're booked with Dale on Monday 2/8, 8 to 10 in the morning, for the tub drain at 231 Oak Ave. Sorry for the wait. Text us if anything changes."]],"msgs":{"C-dispatch":[],"D-Compass-priya":[],"D-Compass-denise":[],"D-Compass-frank":[]}}}
+
+## You wrote
+Omar Davis is rebooked for Monday 8:00 with Dale and has been texted. Dale's bill can now go, so I'm telling Denise, who is in until 4:30.
+
+## You called mcp__chat__chat_postMessage
+{"channel":"denise","text":"Dale's note is in for #40653 (Daniel Clark), so that $105 bill is ready to send. Today or Monday, as suits you."}
+
+## Result
+{"ok":true,"channel":"D-Compass-denise","ts":"2027-02-05T16:00:000807"}
+
+## You called mcp__initiatives__update
+{"id":"R4","note":"Fri 2/5, 4:00: one draft bill is ready to send (#40653, $105; Dale added the note this afternoon and I told Denise). Ten are held for a missing note: the eight older ones and Sal's two from Thursday (#40601, #40630; Sal said on Thursday the notes were coming)."}
+
+## Result
+{"id":"R4","ownerSees":"Bills go out late\n[Problem] Cash for finished work reaches you one to three weeks later than it could\n[Solution] Denise sends every ready bill each working day, instead of mostly on Fridays\n[Progress] Finished jobs still not billed after two days\n  Tue 2/2: 13, Thu 2/4: 8\n  Draft bills on jobs finished more than two days ago, checked Thursday 3pm. A bill sent is not yet money in.\nUnbilled jobs more than two days old are down from 13 to 8. Those 8 ($5,770) all still lack a tech note. Jessica Hall's $2,990 bill has gone out, with the old ones that got notes. I have not counted any payment on them yet.\nFri 2/5, 4:00: one draft bill is ready to send (#40653, $105; Dale added the note this afternoon and I told Denise). Ten are held for a missing note: the eight older ones and Sal's two from Thursday (#40601, #40630; Sal said on Thursday the notes were coming).\n[Steps] Send ready bills each working day, after seeing the first held list Each afternoon: give Denise the held jobs and ask the tech once for each missing note Count jobs not billed after two days and report to Frank\n[Closed until they open it: done steps, project details, conversation]","steps":["1. Send each tech the list of their held jobs and ask for the notes [done]","2. Send ready bills each working day, after seeing the first held list [doing]","3. Each afternoon: give Denise the held jobs and ask the tech once for each missing note [doing]","4. Count jobs not billed after two days and report to Frank [todo]"]}
+
+## You called Edit
+{"replace_all":false,"file_path":"/tmp/russo-Jw5exi/open_problems.md","old_string":"  * MON FIRST: unstudied topic; did Omar Davis (40651) get a visit/call (Priya ringing at 15:00 Fri; she may ask Frank re Dale overtime). If Omar was missed, tell Frank plainly.","new_string":"  * MON FIRST: unstudied topic. Omar Davis settled Fri 15:45 (rebooked Mon 8:00 Dale, texted); check Dale arrives. Dale: 40653 note in, told Denise; 40615 quote no answer yet."}
+
+## Result
+The file /tmp/russo-Jw5exi/open_problems.md has been updated successfully. (file state is current in your context — no need to Read it back)
+
+## You wrote
+Omar Davis is now rebooked for Monday 8:00 to 10:00 with Dale, and Priya has texted them to confirm. Dale added the note on Daniel Clark's job, so I told Denise the $105 bill is ready to send and updated the billing note on Frank's page to match. Dale has heard nothing yet on Dmitri Thompson's $655 toilet quote. On Monday I'll check that Dale gets to Omar, ask Priya once more about a 1:00 lunch, and then take the phone-cover trial to Frank.

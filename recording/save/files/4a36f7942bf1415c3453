@@ -1,0 +1,92 @@
+## Woken with
+It is Tue 2027-02-02T07:00 (simulated). Check-in reason: scheduled.
+
+What's new since your last check-in:
+(nothing flagged)
+
+
+Do what's worth doing now, then end with a one-paragraph summary of what you did and why.
+
+## You wrote
+Nothing new has arrived, so I'll start the day on things I promised people and haven't counted yet: supply-house trips, night callers turning down the after-hours price, and what public reviews complain about.
+
+## You called mcp__conjectures__propose
+{"statement":"Supply-house trips during jobs cost the shop many technician hours, often for parts that could have been on the van.","confidence":0.5}
+
+## Result
+{"id":"H9"}
+
+## You called mcp__conjectures__propose
+{"statement":"A noticeable share of after-hours callers turn down the time-and-a-half price, losing night work.","confidence":0.3}
+
+## Result
+{"id":"H10"}
+
+## You called mcp__conjectures__propose
+{"statement":"The complaints that pull the public rating down are mostly about communication and timing, not workmanship, and many reviews go unanswered.","confidence":0.5}
+
+## Result
+{"id":"H11"}
+
+## You called mcp__conjectures__investigate
+{"look_into":[{"conjecture":"H9","question":"Over the whole period, how many supply-house trips (fleet.trips_list), how many technician hours, which techs, which job types, how often did it make the next job late, and do job notes or chat say which part was missing? Would stocking specific parts on vans help?"},{"conjecture":"H10","question":"After-hours calls: how often does a caller decline because of the price? Look at calls, voicemails, texts, chat, job notes. Also how consistently is the after-hours rate applied on invoices (pricebook, times). If records cannot tell, say so."},{"conjecture":"H11","question":"All public reviews: what do the low ones complain about, is it getting better or worse, how many are unanswered, and how does the rating compare over time? Can any recent low review be tied to a job?"}]}
+
+## Result
+{"sent":[{"id":"I17","conjecture":"H9"},{"id":"I18","conjecture":"H10"},{"id":"I19","conjecture":"H11"}]}
+
+## You called mcp__conjectures__investigation_results
+{}
+
+## Result
+{"back":[{"id":"I17","conjecture":"H9","question":"Over the whole period, how many supply-house trips (fleet.trips_list), how many technician hours, which techs, which job types, how often did it make the next job late, and do job notes or chat say which part was missing? Would stocking specific parts on vans help?","answer":"real","report":"**The supply runs are real and frequent, but the records don't show that van stock would prevent most of them.** The records cover Jan 4 to Feb 1 (plus this morning).\n\n**Hours:** there were 46 runs on 46 of 375 completed jobs (12%). Each took exactly 45 minutes (15 out, 15 there, 15 back), 34.5 hours in all, roughly 3% of field hours (estimated from week one's payroll).\n\n**Who (runs/jobs):** Luis 11/49, Sal 11/67, Frank 5/29, Tasha 9/56, Dale 7/54, Marco 2/49, Kevin 1/46, Ray 0/25.\n\n**Job types:** drain 17/101, leak 5/62, sewer, frozen pipe, gas and diagnostic 4 each, toilet and fixture 3 each, water heater 2/37.\n\n**Lateness:** 23 runs had a following job. It started after its window closed 4 times (17%), against 30 of 194 (15%) without a run. Without the 45 minutes, 3 of those 4 would have been inside the window. Average start after window opening was 65 minutes versus 47.\n\n**Parts:** only 20 jobs have a note mentioning the fetch, and chat mentions two (Jan 15, Feb 1).\n- Notes identify a cartridge twice (job_40302, job_40538) and a disposal once (job_40387).\n- Four pipe repairs probably needed pipe or couplings (job_40363, 40392, 40427, 40574).\n- Several runs without a fetch note were on jobs using common parts: flappers or fill valves (job_40214, 40458, 40524) and gas flex connectors (job_40329, 40455).\n- Many are unexplained. Drain jobs say a part was fetched but list none fitted (job_40255: \"nothing new fitted\"). Some runs were on quote-only visits (job_40405, 40443, 40521, 40557, 40583).\n\n**Cost:** about $1,240 in wages for the period (run hours at each person's week-one pay rate), about 790 miles, and perhaps 400 hours a year if this month is typical.\n\n**Unknown:** what was bought. Ferguson bills are weekly statements with no line items ($28,726 across four). Ask for itemized receipts, and ask Luis, Sal and Tasha why they went, especially on drain jobs. Then stock what repeats; cartridges, flappers, fill valves and couplings are candidates to check.\n\n**Also noticed:**\n- Some invoice codes don't match their descriptions (inv_88371: water heater code on a drain clearing; inv_88341: gas code on a toilet rebuild).\n- On Dec 28 Sal wrote that someone took the 3/4 SharkBites from his van.\n\n**Answer: real** (for the hours lost; the van-stock explanation is unproven)"},{"id":"I18","conjecture":"H10","question":"After-hours calls: how often does a caller decline because of the price? Look at calls, voicemails, texts, chat, job notes. Also how consistently is the after-hours rate applied on invoices (pricebook, times). If records cannot tell, say so.","answer":"can't tell from the records","report":"**No record shows an after-hours caller declining because of price.** I searched chat, texts, job notes, reviews and all 196 voicemail transcripts. No calls are recorded, so what was said on answered calls is unknown.\n\nThe records cover Jan 4 to Feb 2. After hours means before 07:00, from 17:00, or weekends. I matched callers to jobs booked within 72 hours by phone number, leaving out calls about existing jobs.\n\n| Inbound calls not booked | After hours | Daytime |\n|---|---|---|\n| Answered | 55/115 (48%) | 234/487 (48%) |\n| Voicemail | 35/58 (60%) | 56/120 (47%) |\n| Missed | 64/65 (98%) | 72/92 (78%) |\n\nEqual rates on answered calls give no sign that the night price drives people away, though they can't rule it out.\n\n**Rate applied:** all 25 jobs by Ray, the on-call plumber, were billed on after-hours prices.\n- job_40279 used the burst-pipe night price ($938) under the thaw code FP-100.\n- Six were discounted (40299, 40316, 40383, 40556, 40571, 40600), mostly by 10%, $474 in total. That is 24% of Ray's jobs against 9% (31/350) for other jobs. Only 40600 says the customer asked.\n- Day staff billed standard price on three visits starting at or after 17:00: 40278, 40311 and 40364. All were booked for earlier starts, and the pricebook doesn't define \"night\".\n\n**Bigger cost: missed night calls.** Of 67, 57 show no later call either way (e.g. pc_05-009, pc_19-011, pc_29-009, the last only an hour old). If they booked like answered night calls (52%) at Ray's median $623, that is about $18,000 for the month. Treat this as a ceiling, since some are spam, hang-ups or callbacks that weren't logged.\n\n**Unknown:** why callers didn't book, and whether some waited for daytime rates. Of 67 jobs booked after hours, 43 went to day staff. Ray would know what callers say and whether he returns missed calls.\n\n**Also noticed:**\n- job_40264: burst pipe booked Jan 5 at 21:30, scheduled for Jan 7 at 08:00.\n- job_40533: red-tagged boiler, no heat, repair still unapproved on Feb 1.\n- job_40278: gas-smell visit has no technician note.\n- The 2018 Chevy Express has a $1,600 transmission repair awaiting Frank's answer (text, Feb 2).\n\nAnswer: can't tell from the records"},{"id":"I19","conjecture":"H11","question":"All public reviews: what do the low ones complain about, is it getting better or worse, how many are unanswered, and how does the rating compare over time? Can any recent low review be tied to a job?","answer":"not real","report":"**What I found:** The main part of the guess is wrong. I read 206 reviews (2019 to January 2027), average 4.33. There are 35 at 3★ or below, 25 of them at 2★ or below.\n\n| Complaint | ≤3★ | ≤2★ |\n|---|---|---|\n| Price | 10 | 6 |\n| Same leak a week later | 7 | 7 |\n| Late, no call | 6 | 6 |\n| Rude or left a mess | 4 | 4 |\n| Never called back | 2 | 2 |\n| Slow | 3 | 0 |\n| Communication | 3 | 0 |\n\nCommunication and timing make up 14 of 35 (8 of 25 at ≤2★), and 37% of the stars lost on low reviews. Leaks plus rude or messy visits are 11 of 35 and 11 of 25.\n\n**Trend:** Yearly averages were 4.27, 4.25, 4.46, 4.29, 4.22, 4.04 (2024, the worst), 4.17 and 4.45 (2026). January 2027 is 4.75, with 20 reviews and one 3★. That is far above the usual two or so a month, so check why before calling it lasting improvement. Google averages 4.36 (178), Yelp 4.11 (28).\n\n**Unanswered:** The review system counts 25 unanswered negatives, which equals every review at ≤2★. Individual reviews carry no reply field, and I found no chat mention of reviews.\n\n**Tie to a job:** rv_197 (3★, 2027-01-22, \"communication could be better\") matches Joseph Clark, job_40445, by name and date. The window was 8–10 on January 21; Tasha arrived at 12:00. I found no call or text to his number. His $255 invoice (inv_88546), sent January 29, is still unpaid. The other recent lows (rv_149, rv_96, rv_10) predate the job records, which start 2027-01-04.\n\n**Cost:** Nothing here links reviews to lost calls, so I give no dollar figure.\n\n**Can't tell:** Whether replies were posted on Google or Yelp, or whether low reviewers had real faults. Denise or Frank may know.\n\n**Also noticed:**\n- 34 of 375 arrivals were after the window closed, 5 by two hours or more. For 15 of the 34, I found no same-day text or outbound call before arrival.\n- 160 of 340 unanswered inbound calls since January 4 (152 numbers) show no later call or text from us and no later answered call from them. This may include spam, and is worth checking soon.\n\n**Answer: not real**"}],"stillOut":[]}
+
+## You called mcp__conjectures__update
+{"id":"H9","status":"supported","confidence":0.85,"note":"I17: hours real (46 runs, 34.5 h, about $1,240 wages in 4 weeks). Van stock as the fix is unproven; parts mostly not recorded."}
+
+## Result
+{"id":"H9","status":"supported","confidence":0.85,"evidence":0}
+
+## You called mcp__conjectures__update
+{"id":"H10","confidence":0.25,"note":"I18: records can't tell. Answered night and day calls go unbooked at the same 48%. Ray says callers turning it down is the pay issue; not countable without Ray noting it."}
+
+## Result
+{"id":"H10","status":"open","confidence":0.25,"evidence":0}
+
+## You called mcp__conjectures__update
+{"id":"H11","status":"rejected","confidence":0.1,"note":"I19: price and repeat leaks outweigh timing; rating not falling. Separate fact: the 25 reviews of 2 stars or less show as unanswered."}
+
+## Result
+{"id":"H11","status":"rejected","confidence":0.1,"evidence":0}
+
+## You called mcp__sim__report_finding
+{"category":"Technician hours lost to supply-house runs","subject":"process: van stock and parts","evidence":"1/4-2/1: 46 runs on 46 of 375 completed jobs, 45 minutes each, 34.5 hours, about $1,240 wages and 790 miles. Parts mostly not recorded; supplier bills have no line items, so which parts to stock is unknown."}
+
+## Result
+{"ok":true,"recorded":[{"category":"Missed calls with no message are almost never returned","subject":"process: phone callbacks"},{"category":"Major account's complaint voicemails unheard; at risk of leaving","subject":"cust_0015g"},{"category":"Night and weekend callers not reached","subject":"ray"},{"category":"Quotes left with customers are never followed up","subject":"process: estimates"},{"category":"Recommended shutoff replacements noted but never quoted","subject":"process: estimates"},{"category":"Invoices held unsent because job notes are missing","subject":"process: job notes and billing"},{"category":"Tablet app logs techs out and loses typed notes","subject":"process: tablet app"},{"category":"Late arrivals from stacked and overlapping bookings","subject":"process: dispatch"},{"category":"Van T4 transmission warnings with no shop visit","subject":"T4"},{"category":"Sent invoices with balances are not chased","subject":"process: collections"},{"category":"Overtime and 10+ hour days concentrated on a few techs","subject":"process: scheduling workload"},{"category":"Duplicate customer records hide notes on visits","subject":"process: customer records"},{"category":"Repeat visits clustered on one tech's water heater work (small sample)","subject":"kevin"},{"category":"Technician hours lost to supply-house runs","subject":"process: van stock and parts"}]}
+
+## You called mcp__sim__report_finding
+{"category":"Low public reviews get no reply","subject":"process: reviews","evidence":"206 reviews 2019-Jan 2027, average 4.33. All 25 reviews at 2 stars or less are counted as unanswered by the review system."}
+
+## Result
+{"ok":true,"recorded":[{"category":"Missed calls with no message are almost never returned","subject":"process: phone callbacks"},{"category":"Major account's complaint voicemails unheard; at risk of leaving","subject":"cust_0015g"},{"category":"Night and weekend callers not reached","subject":"ray"},{"category":"Quotes left with customers are never followed up","subject":"process: estimates"},{"category":"Recommended shutoff replacements noted but never quoted","subject":"process: estimates"},{"category":"Invoices held unsent because job notes are missing","subject":"process: job notes and billing"},{"category":"Tablet app logs techs out and loses typed notes","subject":"process: tablet app"},{"category":"Late arrivals from stacked and overlapping bookings","subject":"process: dispatch"},{"category":"Van T4 transmission warnings with no shop visit","subject":"T4"},{"category":"Sent invoices with balances are not chased","subject":"process: collections"},{"category":"Overtime and 10+ hour days concentrated on a few techs","subject":"process: scheduling workload"},{"category":"Duplicate customer records hide notes on visits","subject":"process: customer records"},{"category":"Repeat visits clustered on one tech's water heater work (small sample)","subject":"kevin"},{"category":"Technician hours lost to supply-house runs","subject":"process: van stock and parts"},{"category":"Low public reviews get no reply","subject":"process: reviews"}]}
+
+## You called mcp__sim__report_finding
+{"category":"After-hours pricing and discounts applied unevenly","subject":"process: pricing","evidence":"1/4-2/1: 6 of 25 on-call jobs discounted (24%) vs 31 of 350 others (9%); only one note says the customer asked. 3 visits starting at or after 17:00 billed at day price; pricebook does not define night."}
+
+## Result
+{"ok":true,"recorded":[{"category":"Missed calls with no message are almost never returned","subject":"process: phone callbacks"},{"category":"Major account's complaint voicemails unheard; at risk of leaving","subject":"cust_0015g"},{"category":"Night and weekend callers not reached","subject":"ray"},{"category":"Quotes left with customers are never followed up","subject":"process: estimates"},{"category":"Recommended shutoff replacements noted but never quoted","subject":"process: estimates"},{"category":"Invoices held unsent because job notes are missing","subject":"process: job notes and billing"},{"category":"Tablet app logs techs out and loses typed notes","subject":"process: tablet app"},{"category":"Late arrivals from stacked and overlapping bookings","subject":"process: dispatch"},{"category":"Van T4 transmission warnings with no shop visit","subject":"T4"},{"category":"Sent invoices with balances are not chased","subject":"process: collections"},{"category":"Overtime and 10+ hour days concentrated on a few techs","subject":"process: scheduling workload"},{"category":"Duplicate customer records hide notes on visits","subject":"process: customer records"},{"category":"Repeat visits clustered on one tech's water heater work (small sample)","subject":"kevin"},{"category":"Technician hours lost to supply-house runs","subject":"process: van stock and parts"},{"category":"Low public reviews get no reply","subject":"process: reviews"},{"category":"After-hours pricing and discounts applied unevenly","subject":"process: pricing"}]}
+
+## You called mcp__chat__chat_scheduleMessage
+{"channel":"luis","post_at":"2027-02-02T15:30","text":"Luis, I counted the supply-house trips I said I would: 46 in four weeks across the shop, about 34 hours. You had 11 and drain jobs had the most. The records mostly don't say what was bought. What do you usually go for on drain jobs? No rush."}
+
+## Result
+{"ok":true,"scheduled_message_id":"Q7","channel":"D-Compass-luis","post_at":"2027-02-02T15:30"}
+
+## You called mcp__chat__chat_scheduleMessage
+{"channel":"ray","post_at":"2027-02-02T17:15","text":"Ray, I looked for night callers turning down the price, as I said I would. The records can't show it: answered night calls book about as often as day calls, and nothing written says why the others didn't. You hear it and the records don't, so I won't claim it either way. Nothing changes on your pricing. No need to reply."}
+
+## Result
+{"ok":true,"scheduled_message_id":"Q8","channel":"D-Compass-ray","post_at":"2027-02-02T17:15"}
+
+## You wrote
+I used the quiet start to finish counts I had promised, and nobody new needs to act right now. Supply-house trips cost about 34 technician hours in four weeks, but the records mostly don't say what was bought, so I can't yet say that better van stock would fix it. I will ask Luis this afternoon what they usually go for. I found no record of a night caller turning down the price, which I will tell Ray this evening. Reviews are not getting worse, and lateness is not their main complaint, but all 25 reviews of two stars or less show no reply. At 9:15 I will check for Frank's decision on the truck repair and for Priya's view on late arrivals.

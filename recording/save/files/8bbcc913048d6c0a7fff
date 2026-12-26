@@ -1,0 +1,51 @@
+## Woken with
+It is Tue 2027-02-09T08:00 (simulated). Check-in reason: someone messaged you.
+
+What's new since your last check-in:
+- message from app:board-heads-up in D-Compass-priya: "Clash: Sal, today. #40694 Ashley Lee (8:00 to 11:00) overlaps #40682 Wei Smith (8:00 to 10:00)."
+- message from app:board-heads-up in D-Compass-priya: "Clash: Sal, today. #40694 Ashley Lee (8:00 to 11:00) overlaps #40693 Mark Green (10:00 to 12:00)."
+- message from marco in D-Compass-marco: "Phone is a company Android tablet, on wifi most of the time, mobile data when I'm out at the back of a site. App version I'm not sure of, I'll check and send it when I'm back at the shop."
+- message from priya in D-Compass-priya: "Honest answer: I don't have a set rule. If it's a real emergency like gas or flooding I try to get someone there now, and I'd rather move a normal visit than leave an emergency for tomorrow. When it's crazy I tend to just pick the next opening from memory, which is probably why it's not consistent. I can check the board before I decide if you want."
+- 2 other new chat messages in the shared channels
+
+
+Do what's worth doing now, then end with a one-paragraph summary of what you did and why.
+
+## You wrote
+Sal is double-booked this morning, so I'll check the board and the dispatch channel first.
+
+## You called mcp__scripts__run
+{"source":"const ch={};\nfor (const c of call(\"chat.conversations_list\",{})) { if(c.id.startsWith(\"D-\"))continue; const h=all(\"chat.conversations_history\",{channel:c.id}).filter(m=>m.ts>=\"2027-02-09T00:00\"); if(h.length) ch[c.id]=h.map(m=>m.ts.slice(11,16)+\" \"+m.user+\": \"+m.text); }\nconst b=call(\"fsm.dispatch_board\",{date:\"2027-02-09\"});\nconst js=[\"40694\",\"40682\",\"40693\"].map(n=>{const j=call(\"fsm.jpm_get_job\",{id:\"job_\"+n});const c=call(\"fsm.crm_get_customer\",{id:j.customerId});return {n,j,name:c.name,ph:c.phones}});\nreturn {ch,js,board:b.technicians.map(t=>t.id+\" \"+t.status+\": \"+t.appointments.map(a=>a.jobId.slice(4)+\" \"+a.start.slice(11)+\"-\"+a.end.slice(11)+\" \"+a.priority+\" \"+a.status+\" \"+a.jobType+\" @\"+a.address).join(\"; \")),loc:call(\"fleet.vehicle_locations\",{}),pr:call(\"chat.conversations_history\",{channel:\"D-Compass-priya\"}).items.slice(-5)};"}
+
+## Result
+{"result":{"ch":{"C-dispatch":["07:30 marco: Running about 30 min behind this morning. Heading to Barbara Mitchell's now.","07:45 priya: Marco, got it. I'll give Barbara Mitchell's customer a heads-up that you're about 30 min behind."]},"js":[{"n":"40694","j":{"id":"job_40694","number":40694,"customerId":"cust_0019m","businessUnit":"Gas","jobType":"gas","summary":"smell gas near the stove","priority":"Emergency","status":"Scheduled","appointment":{"start":"2027-02-09T08:00","end":"2027-02-09T11:00"},"technicianIds":["sal"],"createdBy":"priya","createdOn":"2027-02-09T07:30","notes":[],"photos":[],"timesMoved":0,"tags":[],"campaign":"Google LSA"},"name":"Ashley Lee","ph":["534-6668"]},{"n":"40682","j":{"id":"job_40682","number":40682,"customerId":"cust_001ay","businessUnit":"Plumbing Service","jobType":"leak","summary":"accepted quote est_40543","priority":"High","status":"Dispatched","appointment":{"start":"2027-02-09T08:00","end":"2027-02-09T10:00"},"technicianIds":["sal"],"createdBy":"priya","createdOn":"2027-02-08T09:15","notes":[],"photos":[],"timesMoved":0,"tags":[],"dispatchedOn":"2027-02-09T07:15"},"name":"Wei Smith","ph":["870-9581"]},{"n":"40693","j":{"id":"job_40693","number":40693,"customerId":"cust_001df","businessUnit":"Plumbing Service","jobType":"toilet","summary":"toilet keeps running","priority":"Normal","status":"Scheduled","appointment":{"start":"2027-02-09T10:00","end":"2027-02-09T12:00"},"technicianIds":["sal"],"createdBy":"priya","createdOn":"2027-02-08T15:15","notes":[],"photos":[],"timesMoved":0,"tags":[]},"name":"Mark Green","ph":["891-7982"]}],"board":["frank traveling: 40691 08:00-10:00 High Dispatched water heater @770 Lake Dr, Lakeview 07411","sal traveling: 40682 08:00-10:00 High Dispatched leak @202 Highland Dr, East Ridge 07405; 40694 08:00-11:00 Emergency Scheduled gas @132 Summit Ave, East Ridge 07405; 40693 10:00-12:00 Normal Scheduled toilet @1309 Chestnut St, Fairmont 07413","dale onsite: 40692 08:00-10:00 High Working toilet @376 Park Pl, Harlow 07403; 40689 10:00-12:00 High Scheduled drain @1031 Mill St, Old Town 07407","marco traveling: 40658 08:00-10:00 Normal Dispatched fixture @654 Pine St, Southgate 07409; 40681 10:00-12:00 High Scheduled toilet @211 Pine St, Southgate 07409; 40684 12:00-14:00 Emergency Scheduled drain @1386 Southgate Blvd, Southgate 07409","kevin onsite: 40687 08:00-10:00 High Working toilet @1235 Birch Rd, Millbrook 07401","tasha traveling: 40690 08:00-10:00 High Dispatched toilet @108 Cedar Ln, Millbrook 07401; 40672 10:00-12:00 High Scheduled toilet @351 Union Ave, Old Town 07407","luis onsite: 40686 08:00-10:00 Emergency Working sewer @1272 Birch Rd, Millbrook 07401","ray off: "],"loc":[{"vehicleId":"T7","driver":"frank","x":3.31,"y":8.58,"moving":false,"at":"2027-02-09T08:00"},{"vehicleId":"T1","driver":"sal","x":19.48,"y":10.6,"moving":false,"at":"2027-02-09T08:00"},{"vehicleId":"T2","driver":"dale","x":15.09,"y":5.39,"moving":false,"at":"2027-02-09T08:00"},{"vehicleId":"T3","driver":"marco","x":11,"y":8,"moving":true,"at":"2027-02-09T08:00"},{"vehicleId":"T4","driver":"kevin","x":5.3,"y":4.94,"moving":false,"at":"2027-02-09T08:00"},{"vehicleId":"T5","driver":"tasha","x":4.11,"y":4.8,"moving":false,"at":"2027-02-09T08:00"},{"vehicleId":"T6","driver":"luis","x":5.49,"y":6,"moving":false,"at":"2027-02-09T08:00"}],"pr":[{"ts":"2027-02-08T15:00:000852","channel":"D-Compass-priya","user":"app:board-heads-up","text":"Dale is still at 597 Oak Ave (#40673). Not yet at #40686: Andrew Adams, 1272 Birch Rd, 14:00 to 16:00, 201-731-3078. Ring them or move it?"},{"ts":"2027-02-09T07:30:000862","channel":"D-Compass-priya","user":"app:board-heads-up","text":"Clash: Sal, today. #40694 Ashley Lee (8:00 to 11:00) overlaps #40682 Wei Smith (8:00 to 10:00)."},{"ts":"2027-02-09T07:30:000863","channel":"D-Compass-priya","user":"app:board-heads-up","text":"Clash: Sal, today. #40694 Ashley Lee (8:00 to 11:00) overlaps #40693 Mark Green (10:00 to 12:00)."},{"ts":"2027-02-09T07:45:000867","channel":"D-Compass-priya","user":"Compass","text":"Morning Priya, one question, answer when the phones are quiet. Some callers marked Emergency in the daytime get booked for the next day, while normal visits still happen that afternoon. How do you decide whether to move a normal job or book the emergency for tomorrow? Nothing changes from this; I want to understand it."},{"ts":"2027-02-09T07:45:000869","channel":"D-Compass-priya","user":"priya","text":"Honest answer: I don't have a set rule. If it's a real emergency like gas or flooding I try to get someone there now, and I'd rather move a normal visit than leave an emergency for tomorrow. When it's crazy I tend to just pick the next opening from memory, which is probably why it's not consistent. I can check the board before I decide if you want."}]}}
+
+## You wrote
+Today's new job #40694 is a gas smell at Ashley Lee's, booked on top of Sal's 8:00 visit, so I'm talking with Priya now to make sure Sal goes there first.
+
+## You called ToolSearch
+{"query":"select:mcp__chat__talk_to","max_results":1}
+
+## Result
+
+
+## You called mcp__chat__talk_to
+{"person":"priya","message":"Priya, about Ashley Lee's gas smell (#40694, 132 Summit Ave): the board has Sal on it 8:00 to 11:00, but also on Wei Smith 8:00 to 10:00, and Sal is shown as dispatched to Wei Smith. Does Sal know to go to the gas smell first? Are the Lees out of the house? I'd send Sal to Ashley now and ring Wei Smith (870-9581) with a later time."}
+
+## Result
+{"reached":true,"person":"priya","reply":"Oh no, a gas smell, that's first priority. I haven't spoken to the Lees since I booked it, so I don't know if they're outside yet. I'll ring Ashley right now to make sure they're out of the house, then get Sal on it. I'll sort Wei Smith's time after that.","conversationOver":false,"minutesOfTheirTimeToday":3}
+
+## You called ToolSearch
+{"query":"select:mcp__sim__wake_me_at","max_results":1}
+
+## Result
+
+
+## You called mcp__sim__wake_me_at
+{"at":"2027-02-09T08:30","reason":"Check the gas smell at Ashley Lee's (#40694) has Sal going first and Wei Smith was told"}
+
+## Result
+{"ok":true,"at":"2027-02-09T08:30","leftThatDay":2}
+
+## You wrote
+Priya had not spoken to the Lees since booking their gas smell at 7:30, so after my message Priya is ringing them now to make sure they are out of the house. Priya will then send Sal there ahead of Wei Smith's visit and sort out a new time for Wei. I moved no jobs, and I asked to be woken at 8:30 to check that Sal is going to the Lees first and that Wei Smith has been told.

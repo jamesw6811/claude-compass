@@ -1,0 +1,29 @@
+## Woken with
+It is Fri 2027-02-26T07:45 (simulated). Check-in reason: you asked to be woken: Are Friday 8:00 doubles (40944, 40935) fixed, and Betty Okonkwo gas line booked? If not, ask Priya.
+
+What's new since your last check-in:
+- message from frank in D-frank-priya: "Priya, Compass says Steveen O'Brien (#40944, Dale, 201-317-8850) and Dmmitri Thomas (#40935, Tasha, 201-730-1309) are still at 8 with Dale and Tasha. Can you ring them and offer 10:00? Also Betty Okonkwo's dryer gas line from yesterday has no job yet, can you book it?"
+
+
+Do what's worth doing now, then end with a one-paragraph summary of what you did and why.
+
+## You wrote
+Frank has asked Priya to handle both 8:00 jobs and the gas line, so I won't repeat that. I'll check the overnight Halsey quote.
+
+## You called mcp__scripts__run
+{"source":"return {j:[\"job_40949\",\"job_40932\",\"job_40944\",\"job_40935\"].map(id=>{const x=call(\"fsm.jpm_get_job\",{id});return [x.number,x.status,x.appointment,x.arrivedOn,x.technicianIds,x.notes]}),calls:all(\"phone.calls_list\",{from:'2027-02-26T07:00'}).map(c=>[c.startedAt.slice(11),c.direction,c.from,c.to,c.disposition,c.answeredBy])}"}
+
+## Result
+{"result":{"j":[[40949,"Completed",{"start":"2027-02-25T23:15","end":"2027-02-26T01:45"},"2027-02-25T23:45",["ray"],[{"by":"ray","on":"2027-02-26T01:00","text":"Halsey Property Management (Renee Halsey), 120 Union Ave, unit 11. Water heater leaking from bottom. Diagnosed leaking water heater. Quoted replacement with 50 gal gas water heater, $2,990 pricebook (after-hours time and a half applies if booked for nights/weekends). Customer has not yet said yes, so no replacement done. Service call only. Follow up with customer for decision."}]],[40932,"Dispatched",{"start":"2027-02-26T08:00","end":"2027-02-26T10:00"},"2027-02-25T14:15",["frank"],[]],[40944,"Scheduled",{"start":"2027-02-26T10:00","end":"2027-02-26T12:00"},null,["dale"],[]],[40935,"Scheduled",{"start":"2027-02-26T10:00","end":"2027-02-26T12:00"},null,["tasha"],[]]],"calls":[["07:35","outbound","(201) 555-0100","201-317-8850","missed","priya"],["07:38","outbound","(201) 555-0100","+1 201 730 1309","answered","priya"],["07:41","outbound","(201) 555-0100","201-317-8850","answered","priya"]]}}
+
+## You wrote
+Both second visits are now moved to 10:00. I'll send Priya one note about Halsey once the morning rush is over.
+
+## You called mcp__chat__chat_scheduleMessage
+{"channel":"priya","post_at":"2027-02-26T09:00","text":"Priya, one for Renee at Halsey. Ray was out last night: unit 11's water heater is leaking from the bottom, and the $2,990 replacement has no yes yet, so it's still leaking as far as Ray's note goes. Worth a call this morning. Unit 9's slow tub from Monday also still has no job that I can see."}
+
+## Result
+{"ok":true,"scheduled_message_id":"Q63","channel":"D-Compass-priya","post_at":"2027-02-26T09:00"}
+
+## You wrote
+Steveen O'Brien and Dmmitri Thomas are now booked for 10:00, so Dale and Tasha are no longer double-booked at 8:00. Betty Okonkwo's gas line isn't settled yet; Frank has asked Priya to book it, and I'll check again at noon. I scheduled one note to Priya for 9:00 about Halsey, because unit 11's water heater leak has a $2,990 replacement quote with no yes and unit 9 still has no job.

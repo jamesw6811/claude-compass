@@ -1,0 +1,38 @@
+## Woken with
+It is Tue 2027-02-16T13:00 (simulated). Check-in reason: you asked to be woken: Check #40795 and #40804 (Kevin running late) have a tech or a call to the customer.
+
+What's new since your last check-in:
+(nothing flagged)
+
+
+Do what's worth doing now, then end with a one-paragraph summary of what you did and why.
+
+## You called mcp__scripts__run
+{"source":"const jobs=all(\"fsm.jpm_list_jobs\",{});const b=call(\"fsm.dispatch_board\",{date:\"2027-02-16\"});\nreturn {board:b.technicians.filter(t=>[\"tasha\",\"kevin\",\"dale\",\"marco\"].includes(t.id)).map(t=>[t.id,t.status,t.appointments.map(a=>[a.jobId.slice(4),a.start.slice(11,16),a.end.slice(11,16),a.status])]),j:[40774,40795,40804].map(n=>{const j=jobs.find(x=>x.number===n);return [n,j.status,j.appointment,j.arrivedOn,j.technicianIds,j.notes,j.timesMoved]}),calls:all(\"phone.calls_list\",{}).filter(x=>x.startedAt>=\"2027-02-16T11:00\"&&/8649355|2610962/.test((x.from+x.to).replace(/\\D/g,\"\"))).map(x=>[x.startedAt,x.direction,x.disposition,x.answeredBy,x.to,x.from]),chat:[\"C-dispatch\",\"C-office\",\"D-Compass-priya\",\"D-Compass-frank\",\"D-Compass-denise\",\"D-Compass-kevin\"].flatMap(ch=>all(\"chat.conversations_history\",{channel:ch}).filter(m=>m.ts>=\"2027-02-16T12:00:001239\").map(m=>[ch,m.ts,m.user,m.text]))}"}
+
+## Result
+{"result":{"board":[["dale","onsite",[["40779","08:00","10:00","Completed"],["40793","10:00","12:00","Working"]]],["marco","onsite",[["40782","08:00","10:00","Completed"],["40787","10:00","12:00","Completed"],["40796","12:00","14:00","Working"],["40795","14:00","16:00","Scheduled"]]],["kevin","onsite",[["40774","08:00","10:00","Working"],["40804","12:00","14:00","Scheduled"]]],["tasha","available",[["40784","08:00","10:00","Completed"],["40788","14:00","16:00","Scheduled"]]]],"j":[[40774,"Working",{"start":"2027-02-16T08:00","end":"2027-02-16T10:00"},"2027-02-16T08:15",["kevin"],[],0],[40795,"Scheduled",{"start":"2027-02-16T14:00","end":"2027-02-16T16:00"},null,["marco"],[],1],[40804,"Scheduled",{"start":"2027-02-16T12:00","end":"2027-02-16T14:00"},null,["kevin"],[],0]],"calls":[["2027-02-16T11:05","outbound","missed","priya","864-9355","(201) 555-0100"]],"chat":[["D-Compass-denise","2027-02-16T12:45:001241","Compass","Denise, Frank says keep #40334 (Michael Green) and #40393 (Joseph Jackson) held. Frank and Dale will go through them on Monday."]]}}
+
+## You wrote
+Priya has moved Mary Campbell's visit to Marco at 2–4pm, but the log shows no call or text to Mary since the missed one at 11:05. I'm checking texts before I flag it.
+
+## You called mcp__scripts__run
+{"source":"return all(\"phone.sms_list\",{}).filter(m=>m.at>=\"2027-02-16T09:00\"&&/8649355|2610962/.test(String(m.to+m.from).replace(/\\D/g,\"\"))).map(m=>[m.at,m.from,m.to,m.text])"}
+
+## Result
+{"result":[["2027-02-16T11:00","priya","2018649355","Hi Mary, it's Priya from Russo Plumbing. Kevin is running behind, so not at you yet. Will call with a real time shortly."]]}
+
+## You called mcp__chat__chat_postMessage
+{"channel":"priya","text":"Priya, two calls I don't see in the phone log yet:\n1. Mary Campbell, 201-864-9355: your 11:00 text promised a real time. #40795 now shows Marco, 2 to 4.\n2. Matthew Gonzalez, 201-261-0962 (#40804, water meter leak, 12 to 2): Kevin still shows on the heater at Shore Rd, so Matthew will likely need a new time.\nIf you've already told them another way, ignore this."}
+
+## Result
+{"ok":true,"channel":"D-Compass-priya","ts":"2027-02-16T13:00:001243"}
+
+## You called mcp__sim__wake_me_at
+{"at":"2027-02-16T14:15","reason":"Check Mary Campbell and Matthew Gonzalez were told their times and the emergency has a tech; Frank greeting answer"}
+
+## Result
+{"ok":true,"at":"2027-02-16T14:15","leftThatDay":0}
+
+## You wrote
+Priya moved Mary Campbell's visit to Marco for 2–4pm, but I see no call or text to Mary with that new time. Kevin also still shows on the morning water heater with Matthew Gonzalez's water meter leak due between 12 and 2. I sent Priya both names and numbers in one message so the two calls can be made. I'll check at 2:15pm that both customers have been told and that the leak has a tech.

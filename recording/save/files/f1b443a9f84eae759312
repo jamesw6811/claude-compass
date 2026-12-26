@@ -1,0 +1,26 @@
+## Woken with
+It is Wed 2027-02-17T12:00 (simulated). Check-in reason: scheduled.
+
+What's new since your last check-in:
+(nothing flagged)
+
+
+Do what's worth doing now, then end with a one-paragraph summary of what you did and why.
+
+## You wrote
+I'm checking whether last night's four voicemail callers were rung back, and how today's emergencies were booked.
+
+## You called mcp__scripts__run
+{"source":"const calls=all(\"phone.calls_list\",{});const jobs=all(\"fsm.jpm_list_jobs\",{});const sms=all(\"phone.sms_list\",{});\nconst nums={Nancy:\"2018267365\",Mei:\"2014644403\",Matthew:\"2016144386\",Anthony:\"2012594146\"};const d=s=>(s||\"\").replace(/\\D/g,\"\").slice(-10);\nconst cust=all(\"fsm.crm_list_customers\",{});\nconst out={};for(const [n,p] of Object.entries(nums)){const cs=cust.filter(c=>(c.phones||[]).some(x=>d(x)===p));out[n]={calls:calls.filter(c=>(d(c.from)===p||d(c.to)===p)&&c.startedAt>=\"2027-02-16T12\").map(c=>[c.startedAt.slice(5,16),c.direction,c.disposition,c.answeredBy]),sms:sms.filter(c=>(d(c.from)===p||d(c.to)===p)&&c.at>=\"2027-02-16T12\").map(c=>[c.at.slice(5,16),d(c.from)===p?\"in\":\"out\",c.text.slice(0,90)]),jobs:jobs.filter(j=>cs.some(c=>c.id===j.customerId)&&(j.createdOn>=\"2027-02-16T12\"||j.appointment?.start>=\"2027-02-17\")).map(j=>[j.number,j.priority,j.createdOn.slice(5,16),j.appointment?.start.slice(5,16),j.status,j.summary])}}\nreturn {out,today:jobs.filter(j=>j.createdOn>=\"2027-02-16T17:15\").map(j=>[j.number,j.priority,j.createdOn.slice(5,16),j.createdBy,j.appointment?.start.slice(5,16),j.summary]),missed:calls.filter(c=>c.startedAt>=\"2027-02-17T00\"&&c.direction===\"inbound\"&&c.disposition!==\"answered\").map(c=>[c.startedAt.slice(11,16),c.from,c.disposition,c.hasVoicemail])}"}
+
+## Result
+{"result":{"out":{"Nancy":{"calls":[["02-16T16:45","inbound","voicemail",null],["02-17T07:41","outbound","answered","priya"],["02-17T08:11","outbound","missed","priya"]],"sms":[],"jobs":[]},"Mei":{"calls":[["02-16T17:15","inbound","voicemail",null],["02-17T07:38","outbound","answered","priya"]],"sms":[],"jobs":[]},"Matthew":{"calls":[["02-16T17:45","inbound","missed",null],["02-16T19:00","inbound","voicemail",null],["02-17T07:35","outbound","answered","priya"]],"sms":[["02-16T18:00","out","Russo Plumbing: sorry we missed your call. We'll call you back. If water is running, pleas"]],"jobs":[]},"Anthony":{"calls":[["02-16T21:15","inbound","voicemail",null],["02-17T08:08","outbound","answered","denise"],["02-17T08:08","outbound","missed","priya"]],"sms":[],"jobs":[]}},"today":[[40817,"Normal","02-16T17:15","ray","02-17T10:00","tub draining super slow"],[40818,"Normal","02-16T17:15","ray","02-17T12:00","disposal jammed and humming"],[40819,"Normal","02-17T07:45","priya","02-17T12:00","toilet rocking and leaking at base"],[40820,"High","02-17T08:45","priya","02-17T10:00","leak at the water meter"],[40821,"High","02-17T10:00","priya","02-17T12:00","pilot keeps going out"],[40822,"Normal","02-17T10:15","priya","02-18T08:00","shower valve dripping"],[40823,"Normal","02-17T10:45","priya","02-17T14:00","toilet keeps running"],[40824,"Emergency","02-17T11:45","priya","02-17T12:15","Renee from Halsey PM: unit 10 — kitchen sink backing up"]],"missed":[["04:45","201-586-0910","missed",false],["08:00","(201) 750-7024","voicemail",true],["08:00","201-441-3642","missed",false],["09:30","201.829.6839","missed",false],["09:30","(201) 657-9934","missed",false],["09:45","201-501-6861","voicemail",true]]}}
+
+## You called mcp__scripts__run
+{"source":"const calls=all(\"phone.calls_list\",{});const d=s=>(s||\"\").replace(/\\D/g,\"\").slice(-10);\nreturn [\"2017507024\",\"2014413642\",\"2015860910\",\"2018296839\",\"2016579934\",\"2015016861\"].map(p=>[p,calls.filter(c=>(d(c.from)===p||d(c.to)===p)&&c.startedAt>=\"2027-02-17\").map(c=>[c.startedAt.slice(11,16),c.direction,c.disposition,c.answeredBy,c.id])])"}
+
+## Result
+{"result":[["2017507024",[["08:00","inbound","voicemail",null,"pc_44-N006"],["08:05","outbound","answered","priya","pc_out_44-N006"],["08:05","outbound","missed","denise","pc_out_C10196_4256_denise_2305"]]],["2014413642",[["08:00","inbound","missed",null,"pc_44-N013"],["08:20","outbound","answered","priya","pc_out_44-N013"]]],["2015860910",[["04:45","inbound","missed",null,"pc_44-N005"],["08:35","outbound","answered","priya","pc_out_44-N005"]]],["2018296839",[["09:30","inbound","missed",null,"pc_44-N007"],["09:35","outbound","answered","priya","pc_out_44-N007"]]],["2016579934",[["09:30","inbound","missed",null,"pc_44-N016"]]],["2015016861",[["09:45","inbound","voicemail",null,"pc_44-010"],["09:50","outbound","answered","denise","pc_out_44-010"]]]]}
+
+## You wrote
+I sent nothing. All four people who left voicemails last night were rung back by about 08:10 today. The new same-day emergency rule worked on the one emergency since this morning: Renee's backed-up kitchen sink (#40824) was booked at 11:45 for a 12:15 visit. Priya and Denise have rung back all but one of today's missed callers that I checked: 201-657-9934, who rang at 09:30 and left no voicemail. It's lunch time and the office has its own call-back list, so I'll check that number at the mid-afternoon check-in before raising it.

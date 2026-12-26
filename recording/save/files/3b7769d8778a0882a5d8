@@ -1,0 +1,25 @@
+## Woken with
+It is Mon 2027-02-15T13:30 (simulated). Check-in reason: you asked to be woken: Michelle Thomas red-tagged boiler (#40712): see if Priya/Sal answered while there is still time to send Frank or Sal at 14:00; if not, tell Frank..
+
+What's new since your last check-in:
+- message from app:board-heads-up in D-Compass-priya: "Frank is still at 128 Overlook Ter (#40781). Not yet at #40786: Andrew O'Brien, 925 Willow Way, window 12:00 to 14:00, 201.684.9430. Ring them or move it? Open: Marco, same time."
+- message from sal in D-Compass-sal: "Michelle Thomas #40712 is waiting on Millbrook to clear the red tag, not on a part. Flex connector has held. Booked tomorrow 12 to 2."
+- 1 other new chat messages in the shared channels
+
+
+Do what's worth doing now, then end with a one-paragraph summary of what you did and why.
+
+## You called mcp__scripts__run
+{"source":"const d=p=>String(p).replace(/\\D/g,\"\").slice(-7);\nconst dm=[\"priya\",\"frank\",\"sal\"].map(u=>[u,all(\"chat.conversations_history\",{channel:\"D-Compass-\"+u}).filter(m=>m.ts>=\"2027-02-15T12:00\").map(m=>[m.ts.slice(11,16),m.user,m.text.slice(0,300)])]);\nlet ps;try{ps=all(\"chat.conversations_history\",{channel:\"D-priya-sal\"}).slice(-4).map(m=>[m.ts,m.user,m.text])}catch(e){ps=String(e)}\nreturn {dm,ps,sh:[\"C-dispatch\",\"C-techs\",\"C-general\",\"C-office\"].flatMap(c=>all(\"chat.conversations_history\",{channel:c}).filter(m=>m.ts>=\"2027-02-15T12\").map(m=>[c,m.user,m.text])),calls:all(\"phone.calls_list\",{from:\"2027-02-15T12:00\"}).filter(c=>d(c.to)===\"4604606\"||d(c.from)===\"4604606\"||d(c.from)===\"3274920\"||d(c.to)===\"3274920\").map(c=>[c.startedAt,c.direction,c.disposition,c.answeredBy,c.to])};"}
+
+## Result
+{"result":{"dm":[["priya",[["12:00","Compass","Priya, one to look at today: Michelle Thomas, #40712, boiler red-tagged, rang last Wed. Sal started Thu, and it has been moved three times since, now Tue 12:00. The call log shows no call to or from them since Thursday (their number on file is 460-4606). Could you check they know the time and whethe"],["13:00","app:board-heads-up","Frank is still at 128 Overlook Ter (#40781). Not yet at #40786: Andrew O'Brien, 925 Willow Way, window 12:00 to 14:00, 201.684.9430. Ring them or move it? Open: Marco, same time."]]],["frank",[]],["sal",[["12:00","Compass","Sal, when you're between jobs: is #40712 (Michelle Thomas, red-tagged boiler) waiting on a part or something else? It's on Tue 12:00 now. Also, #40756 (Betty Torrse, Friday, $655) has no job note yet, so its bill is held."],["13:00","sal","Michelle Thomas #40712 is waiting on Millbrook to clear the red tag, not on a part. Flex connector has held. Booked tomorrow 12 to 2."]]]],"ps":"Error: channel_not_found: D-priya-sal","sh":[["C-dispatch","marco","Done with my list. David Thompson, Karen Baker and Raj Gonzalez all closed. Heading back to the shop in T3."]],"calls":[["2027-02-15T12:11","outbound","missed","priya","201.460.4606"],["2027-02-15T12:50","outbound","answered","priya","201-460-4606"]]}}
+
+## You called Edit
+{"replace_all":false,"file_path":"/tmp/russo-Jw5exi/open_problems.md","old_string":"  * Mon 12:45 (2nd reply):","new_string":"  * MON 13:30: #40712 ok: Priya reached customer 12:50; Sal: waiting on Millbrook to clear tag (flex connector held). Tue: check the 12:00 visit happens. 15:00: Karen Smith booking; #40756 note.\n  * Mon 12:45 (2nd reply):"}
+
+## Result
+The file /tmp/russo-Jw5exi/open_problems.md has been updated successfully. (file state is current in your context — no need to Read it back)
+
+## You wrote
+Michelle Thomas is in hand: Priya reached them at 12:50, and Sal says the job is waiting on Millbrook to clear the red tag, not on a part, with Sal's temporary fix holding. So I did not need to take it to Frank, and I sent no one anything. Tomorrow I will check that the 12:00 visit happens, and at 15:00 today I will look at whether Karen's red-tagged boiler has been booked and whether the missing job note has come in.

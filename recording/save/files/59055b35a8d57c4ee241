@@ -1,0 +1,70 @@
+## Woken with
+It is Thu 2027-02-18T15:00 (simulated). Check-in reason: scheduled.
+
+What's new since your last check-in:
+- message from app:board-heads-up in D-Compass-priya: "Clash: Dale, today. #40840 Raj Allen (14:00 to 16:00) overlaps #40838 Dmiitri Harris (14:00 to 16:00)."
+- 1 other new chat messages in the shared channels
+- 2 new public review(s): 5★, 5★
+
+
+Do what's worth doing now, then end with a one-paragraph summary of what you did and why.
+
+## You wrote
+This is the afternoon pass through open items, starting with Aisha's heater, the voicemail greeting and the Dale double booking.
+
+## You called mcp__scripts__run
+{"source":"const jobs=all(\"fsm.jpm_list_jobs\",{});const inv=all(\"fsm.accounting_list_invoices\",{});const d=s=>(s||\"\").replace(/\\D/g,\"\").slice(-10);const calls=all(\"phone.calls_list\",{});\nconst f=n=>{const j=jobs.find(x=>x.number===n);const c=call(\"fsm.crm_get_customer\",{id:j.customerId});return [n,c.name,j.priority,j.status,j.createdOn.slice(5,16),j.createdBy,j.appointment,j.technicianIds,j.notes.map(x=>x.text),calls.filter(x=>x.startedAt>=\"2027-02-18T12\"&&c.phones.map(d).includes(d(x.direction===\"inbound\"?x.from:x.to))).map(x=>[x.startedAt.slice(11,16),x.direction,x.disposition,x.answeredBy])]};\nreturn {a:[40834,40838,40840].map(f),chat:[\"C-dispatch\",\"C-office\",\"C-techs\",\"C-general\",\"D-Compass-priya\",\"D-Compass-tasha\",\"D-Compass-marco\",\"D-Compass-sal\",\"D-Compass-denise\",\"D-Compass-frank\",\"D-Compass-ray\"].flatMap(ch=>all(\"chat.conversations_history\",{channel:ch}).filter(m=>m.ts>=\"2027-02-18T12:05\"&&m.user!==\"Compass\").map(m=>[ch,m.ts.slice(11,16),m.user,m.text.slice(0,300)])),\nrv:all(\"reviews.list_reviews\",{}).slice(-2).map(r=>[r.rating,r.author,r.text]),\nunb:jobs.filter(j=>j.status===\"Completed\"&&j.completedOn>=\"2027-02-01\").map(j=>[j,inv.find(i=>i.jobId===j.id)]).filter(([j,i])=>!i||i.status===\"Draft\").map(([j,i])=>[j.number,j.completedOn.slice(5,16),i?.total,i?.status,j.technicianIds,j.notes.length]),\nboard:call(\"fsm.dispatch_board\",{date:\"2027-02-18\"}).technicians.map(t=>[t.id,t.status,t.appointments.map(a=>[a.jobId.slice(4),a.start.slice(11,16),a.status.slice(0,4),a.priority.slice(0,4)])]),\nfri:call(\"fsm.dispatch_board\",{date:\"2027-02-19\"}).technicians.map(t=>[t.id,t.appointments.map(a=>[a.jobId.slice(4),a.start.slice(11,16)])]),\nmissed:calls.filter(x=>x.startedAt>=\"2027-02-18T12\"&&x.direction===\"inbound\"&&x.disposition!==\"answered\"&&!calls.some(y=>y.direction===\"outbound\"&&y.startedAt>x.startedAt&&d(y.to)===d(x.from))).map(x=>[x.startedAt.slice(11,16),x.from])}"}
+
+## Result
+{"result":{"a":[[40834,"Aisha Kowalczyk","High","Scheduled","02-18T10:00","denise",{"start":"2027-02-22T08:00","end":"2027-02-22T10:00"},["kevin"],[],[]],[40838,"Dmiitri Harris","High","Working","02-18T12:00","denise",{"start":"2027-02-18T14:00","end":"2027-02-18T16:00"},["dale"],[],[["12:00","inbound","answered","denise"]]],[40840,"Raj Allen","High","Scheduled","02-18T12:30","priya",{"start":"2027-02-18T14:00","end":"2027-02-18T16:00"},["marco"],[],[]]],"chat":[["C-office","14:00","frank","Denise, Priya: Donna Gonzalez, 648 Lake Dr, gas smell. I'm mid-job at Daniel Rossi's till about 4. I've asked Sal to go now. If Sal's not free, tell me and I'll sort it. Don't book gas on Luis."],["D-Compass-priya","12:45","app:board-heads-up","Clash: Dale, today. #40840 Raj Allen (14:00 to 16:00) overlaps #40838 Dmiitri Harris (14:00 to 16:00)."]],"rv":[[5,"Jennifer R.","Great tech, explained everything."],[5,"Richard B.","Showed up on time and fixed it fast. Fair price."]],"unb":[[40749,"02-12T14:30",340,"Draft",["sal"],0],[40797,"02-17T08:30",280,"Draft",["sal"],0]],"board":[["frank","onsite",[["40841","14:00","Work","High"]]],["sal","available",[["40828","08:00","Comp","Emer"],["40832","09:45","Comp","Emer"],["40837","12:15","Comp","Emer"]]],["dale","onsite",[["40822","08:00","Comp","Norm"],["40825","10:00","Comp","High"],["40838","14:00","Work","High"]]],["marco","onsite",[["40826","08:00","Comp","High"],["40827","10:00","Comp","Norm"],["40836","12:00","Work","High"],["40840","14:00","Sche","High"]]],["kevin","onsite",[["40829","10:00","Comp","High"],["40831","12:00","Work","High"],["40842","14:00","Sche","High"]]],["tasha","onsite",[["40830","10:00","Comp","High"],["40835","12:00","Comp","High"],["40844","14:00","Work","Emer"]]],["luis","available",[]],["ray","off",[]]],"fri":[["frank",[]],["sal",[["40839","08:00"]]],["dale",[["40843","08:00"]]],["marco",[]],["kevin",[["40833","08:00"]]],["tasha",[]],["luis",[]],["ray",[]]],"missed":[["12:00","+1 880 231 6100"]]}}
+
+## You called mcp__scripts__run
+{"source":"const jobs=all(\"fsm.jpm_list_jobs\",{});const d=s=>(s||\"\").replace(/\\D/g,\"\").slice(-10);const calls=all(\"phone.calls_list\",{});\nconst cust=all(\"fsm.crm_list_customers\",{}).filter(c=>/Donna Gonzalez/i.test(c.name));\nreturn {donna:cust.map(c=>({a:c.addresses||c.address,p:c.phones,j:jobs.filter(j=>j.customerId===c.id).slice(-3).map(j=>[j.number,j.summary,j.status,j.createdOn,j.appointment?.start,j.technicianIds,j.arrivedOn,j.notes.map(n=>n.text)]),calls:calls.filter(x=>x.startedAt>=\"2027-02-18T12\"&&c.phones.map(d).includes(d(x.direction===\"inbound\"?x.from:x.to))).map(x=>[x.startedAt.slice(11,16),x.direction,x.disposition,x.answeredBy])})),\nn:[40841,40842,40844].map(n=>{const j=jobs.find(x=>x.number===n);return [n,j.summary,j.priority,j.createdOn.slice(5,16),j.createdBy,j.technicianIds]}),\nloc:call(\"fleet.vehicle_locations\",{}),office:all(\"chat.conversations_history\",{channel:\"C-office\"}).slice(-3).map(m=>[m.ts.slice(5,16),m.user,m.text.slice(0,300)])}"}
+
+## Result
+{"result":{"donna":[],"n":[[40841,"not sure what's wrong, noise in wall","High","02-18T12:45","priya",["frank"]],[40842,"the water heater you fixed is acting up again","High","02-18T13:00","priya",["kevin"]],[40844,"kitchen line frozen on outside wall","Emergency","02-18T13:30","priya",["tasha"]]],"loc":[{"vehicleId":"T7","driver":"frank","x":6.24,"y":13.8,"moving":false,"at":"2027-02-18T15:00"},{"vehicleId":"T1","driver":"sal","x":11,"y":8,"moving":false,"at":"2027-02-18T15:00"},{"vehicleId":"T2","driver":"dale","x":15.61,"y":12.12,"moving":false,"at":"2027-02-18T15:00"},{"vehicleId":"T3","driver":"marco","x":7.98,"y":11.78,"moving":false,"at":"2027-02-18T15:00"},{"vehicleId":"T4","driver":"kevin","x":17.36,"y":7.37,"moving":false,"at":"2027-02-18T15:00"},{"vehicleId":"T5","driver":"tasha","x":21.01,"y":7.85,"moving":false,"at":"2027-02-18T15:00"},{"vehicleId":"T6","driver":"luis","x":11,"y":8,"moving":false,"at":"2027-02-18T15:00"}],"office":[["02-05T08:00","denise","Morning all. Kenji Okonkwo (130 Park Pl) and Lisa Flores (877 Southgate) sorted themselves out, nothing to book. Frank, Compass says Ferguson $7,786 shows paid 1/31 in the books. Can you check the bank before I pay anything?"],["02-16T16:00","frank","Compass, I've read the same-day emergency rule. Yes, put it on the handbook page and send it once to Priya, Denise and Ray. Gas still goes only to me, Sal or Marco."],["02-18T14:00","frank","Denise, Priya: Donna Gonzalez, 648 Lake Dr, gas smell. I'm mid-job at Daniel Rossi's till about 4. I've asked Sal to go now. If Sal's not free, tell me and I'll sort it. Don't book gas on Luis."]]}}
+
+## You wrote
+Frank asked at 14:00 for Sal to go to a gas smell at Donna Gonzalez's. I see no job, no reply, and Sal's van is at the shop, so I'm asking Sal now.
+
+## You called mcp__chat__talk_to
+{"person":"sal","message":"Sal, quick safety check: Frank asked at 2pm for you to go to a gas smell at Donna Gonzalez, 648 Lake Dr. Have you been or are you going? If you can't, Frank wants to know so someone else goes. I can't see a job for it."}
+
+## Result
+{"reached":true,"person":"sal","reply":"Going now, Compass. I'm about ten minutes out from Lake Dr. Donna's out on the front step with the windows open, smell's still there by the stove but fading. I'll look at it, make it safe, and get Millbrook involved if it's a leak. Tell Frank I've got it, and I'll ring the office once I'm there.","conversationOver":true,"minutesOfTheirTimeToday":3}
+
+## You called mcp__chat__chat_postMessage
+{"channel":"frank","text":"Frank, Sal has the Donna Gonzalez gas smell. At 3pm Sal told me they were about ten minutes away, and will ring the office from there. Nothing for you to do now."}
+
+## Result
+{"ok":true,"channel":"D-Compass-frank","ts":"2027-02-18T15:00:001354"}
+
+## You called mcp__scripts__run
+{"source":"const jobs=all(\"fsm.jpm_list_jobs\",{});const j=jobs.find(x=>x.number===40842);const c=call(\"fsm.crm_get_customer\",{id:j.customerId});const a=jobs.find(x=>x.number===40834);const d=s=>(s||\"\").replace(/\\D/g,\"\").slice(-10);\nreturn {c:[c.name,c.phones,c.address||c.addresses],ap:j.appointment,sameAsAisha:j.customerId===a.customerId,hist:jobs.filter(x=>x.customerId===j.customerId&&x.number!==40842).slice(-3).map(x=>[x.number,x.completedOn?.slice(0,10),x.technicianIds,x.summary,x.notes.map(n=>n.text.slice(0,120))]),aisha:(()=>{const u=call(\"fsm.crm_get_customer\",{id:a.customerId});return [u.phones,all(\"phone.calls_list\",{}).filter(x=>x.startedAt>=\"2027-02-18\"&&u.phones.map(d).some(p=>p===d(x.from)||p===d(x.to))).map(x=>[x.startedAt.slice(11,16),x.direction,x.disposition,x.answeredBy])]})()}"}
+
+## Result
+{"result":{"c":["Jones, Sofia",["824-3508"],"1452 Shore Rd, Lakeview 07411"],"ap":{"start":"2027-02-18T14:00","end":"2027-02-18T16:00"},"sameAsAisha":false,"hist":[],"aisha":[["+1 201 737 1992"],[["10:00","inbound","voicemail",null],["10:05","outbound","answered","denise"],["10:08","outbound","missed","priya"]]]}}
+
+## You wrote
+Sal is handling the gas smell. Aisha's heater visit still shows Monday and I see no call to Aisha since noon, so I'm checking with Priya before they finish at 16:00.
+
+## You called mcp__chat__talk_to
+{"person":"priya","message":"Priya, before you finish: did you reach Aisha Kowalczyk about the new heater (#40834, still Mon 8:00)? Worth asking: hot water, any leak, any gas smell. Also, is the gas line on the voicemail greeting yet?"}
+
+## Result
+{"reached":true,"person":"priya","reply":"Honestly, no, I haven't reached Aisha Kowalczyk. Her heater return visit is #40834 on Monday at 8, and I haven't checked with her about hot water, leaks or gas. I'll ring her now while the line's quiet. On the greeting, no, it isn't on yet. I read the gas wording out loud earlier but the recording didn't change, and I told Denise. I'll get that sorted before close and let you know.","conversationOver":false,"minutesOfTheirTimeToday":3}
+
+## You called mcp__sim__wake_me_at
+{"at":"2027-02-18T15:45","reason":"Before Priya leaves at 16:00: did Priya reach Aisha (#40834, gas heater) and move it if urgent; is the gas voicemail greeting live; did Sal ring in from Donna Gonzalez"}
+
+## Result
+{"ok":true,"at":"2027-02-18T15:45","leftThatDay":1}
+
+## You called Edit
+{"replace_all":false,"file_path":"/tmp/russo-Jw5exi/open_problems.md","old_string":"  * Mon 12:45 (2nd reply):","new_string":"  * THU 15:00 REVIEW. Donna Gonzalez gas smell: Sal going (told Frank). Aisha #40834: Priya ringing now; greeting not live, Priya fixing before close; CHECK 15:45 (if moving to Fri, Marco free; gas heater). #40842 Sofia Jones also \"heater you fixed\" (no prior record): check for Mon R11 count. Clash Dale fixed (Raj->Marco). Held drafts 40749, 40797 unchanged (asked; no repeat). FRI: unstudied topic; R6 report (+ earlier long-morning warning), ask Jordan about talk, Frank's install checks.\n  * Mon 12:45 (2nd reply):"}
+
+## Result
+The file /tmp/russo-Jw5exi/open_problems.md has been updated successfully. (file state is current in your context — no need to Read it back)
+
+## You wrote
+Sal told me they are on the way to the gas smell at Donna Gonzalez's and will ring the office from there; I told Frank that Sal has it. Priya had not yet reached Aisha Kowalczyk about the new heater and is ringing now. The voicemail gas warning is still not on the greeting, because reading it aloud did not change the recording; Priya says they will sort it before closing. I'll check both, and Sal's call from Donna's, at 15:45, while Priya is still at work. The double booking for Dale is already fixed, and the two bills waiting on Sal's job notes have been asked for, so I didn't ask again.

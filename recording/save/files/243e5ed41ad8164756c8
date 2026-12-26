@@ -1,0 +1,20 @@
+## Woken with
+It is Mon 2027-03-08T12:00 (simulated). Check-in reason: scheduled.
+
+What's new since your last check-in:
+(nothing flagged)
+
+
+Steps due by now that nobody has marked done:
+- R4 "Bills go out late", step 5. frank: Go through #40334 and #40393 with Dale and say whether to bill them [doing, due 2027-02-22, 14 days late]
+
+Do what's worth doing now, then end with a one-paragraph summary of what you did and why.
+
+## You called mcp__scripts__run
+{"source":"const b=call(\"fsm.dispatch_board\",{date:\"2027-03-08\"}); print(b.technicians.map(t=>[t.id,t.status,t.appointments.map(a=>`${a.jobId} ${a.start.slice(11)}-${a.end.slice(11)} ${a.status} ${a.jobType}`)]));\nconst calls=all(\"phone.calls_list\",{}).filter(c=>c.startedAt>=\"2027-03-08T10:00\");\nprint(calls.filter(c=>c.hasVoicemail).map(c=>[c.startedAt,c.from,call(\"phone.call_get\",{id:c.id}).voicemailTranscript]));\nprint(calls.filter(c=>c.disposition!==\"answered\").map(c=>[c.startedAt,c.direction,c.from,c.to,c.disposition]));\nreturn all(\"chat.conversations_history\",{channel:\"C-dispatch\"}).filter(m=>m.ts>=\"2027-03-08T09:01\");"}
+
+## Result
+{"result":[],"printed":["[[\"frank\",\"pto\",[]],[\"sal\",\"available\",[\"job_41091 08:00-11:00 Completed drain\",\"job_41054 14:00-16:00 Scheduled frozen pipe\"]],[\"dale\",\"onsite\",[\"job_41079 08:00-10:00 Completed drain\",\"job_41089 10:00-12:00 Working leak\",\"job_41098 12:00-14:00 Scheduled drain\"]],[\"marco\",\"onsite\",[\"job_41070 08:00-10:00 Completed drain\",\"job_41090 08:00-11:00 Completed diagnostic\",\"job_41078 10:00-12:00 Working drain\"]],[\"kevin\",\"traveling\",[\"job_41088 07:30-10:30 Completed leak\",\"job_41080 12:00-14:00 Dispatched diagnostic\"]],[\"tasha\",\"traveling\",[\"job_41074 10:00-12:00 Completed leak\",\"job_41093 12:00-14:00 Dispatched water heater\"]],[\"luis\",\"pto\",[]],[\"ray\",\"off\",[]]]","[]","[[\"2027-03-08T10:30\",\"inbound\",\"201-841-8417\",\"(201) 555-0100\",\"missed\"]]"]}
+
+## You wrote
+Nothing needed doing at noon, so I sent nothing. There are no new voicemails since 10:00, every visit due by noon that I checked is finished or under way, and the one missed call at 10:30 falls to the usual call-back list. The only overdue step is Frank's decision on the two January bills; Frank already said they will go through them with Dale tomorrow, so I will not chase today. At the mid-afternoon check-in I will go through all the open problems, check the frozen kitchen line visit at 2:00, and ask Tasha about this morning's Thomas Miller visit once they are off the job.

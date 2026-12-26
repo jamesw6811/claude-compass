@@ -1,0 +1,40 @@
+## Woken with
+It is Thu 2027-02-25T16:45 (simulated). Check-in reason: someone messaged you.
+
+What's new since your last check-in:
+- message from denise in D-denise-priya: "Priya, Compass says #40938 (Barbara Walker, water meter leak) and #40937 (Nancy Gonzalez, red-tagged boiler) are marked emergency but booked tomorrow 8:00. Can you look before you go at 4? I've taken the dryer gas line voicemail for you too."
+- message from denise in D-denise-frank: "Frank, Priya's off. Nancy Gonzalez #40937, red-tagged boiler, is booked tomorrow 8:00, and Barbara Walker #40938 water meter leak is also marked emergency for 8:00 with Dale. Compass suggests the boiler goes to you, Sal or Marco. Can you look at it first thing? Betty Okonkwo's dryer gas line also needs one of you tomorrow morning."
+- message from tasha in D-Compass-tasha: "Emily Williams hasn't answered on the hydro-jet, as far as I know, quote's on the job. Phone is a work phone, make and version I'll send tomorrow morning from the shop, sorry."
+
+
+Do what's worth doing now, then end with a one-paragraph summary of what you did and why.
+
+## You wrote
+Denise has passed tomorrow's two jobs to Frank. I'll check the new dryer gas line call, in case it's urgent tonight.
+
+## You called mcp__scripts__run
+{"source":"const calls=all(\"phone.calls_list\",{from:'2027-02-25T15:45'}).map(c=>[c.startedAt.slice(11),c.direction,c.from,c.to,c.disposition,c.answeredBy,c.transcript]);\nconst c=call(\"fsm.crm_search_customers\",{query:\"Betty Okonkwo\"}).items;\nconst j=all(\"fsm.jpm_list_jobs\").filter(x=>c.some(y=>y.id===x.customerId)||x.createdOn>'2027-02-25T15').map(x=>[x.number,x.status,x.priority,x.summary,x.appointment?.start,x.technicianIds]);\nreturn {calls,c:c.map(y=>[y.name,y.phones]),j,dm:[\"D-denise-frank\",\"D-denise-priya\"].map(q=>q),gas:all(\"chat.search_messages\",{query:\"dryer\"}).slice(-3).map(m=>[m.ts,m.channel,m.user,m.text])}"}
+
+## Result
+{"result":{"calls":[["15:45","inbound","201.396.9596","(201) 555-0100","answered","priya",null],["15:45","inbound","+1 201 447 9661","(201) 555-0100","voicemail",null,null],["15:50","outbound","(201) 555-0100","2014479661","answered","denise",null],["15:50","outbound","(201) 555-0100","201.447.9661","missed","priya",null]],"c":[],"j":[[40945,"Scheduled","Normal","want a new kitchen faucet installed","2027-02-26T10:00",["sal"]],[40946,"Scheduled","Emergency","basement floor drain overflowing","2027-02-26T08:00",["luis"]],[40947,"Scheduled","High","return: repair leak behind wall (open/patch access) at $720 agreed 2027-02-25","2027-03-01T08:00",["marco"]]],"dm":["D-denise-frank","D-denise-priya"],"gas":[]}}
+
+## You called mcp__scripts__run
+{"source":"const x=call(\"fsm.jpm_get_job\",{id:\"job_40946\"});const c=call(\"fsm.crm_get_customer\",{id:x.customerId});\nreturn {x,n:c.name,p:c.phones,calls:all(\"phone.calls_list\",{from:'2027-02-25T15:00'}).filter(p=>c.phones.some(q=>String(p.from+p.to).replace(/\\D/g,'').includes(q.replace(/\\D/g,'').slice(-7)))).map(p=>[p.startedAt.slice(11),p.direction,p.answeredBy,p.disposition])}"}
+
+## Result
+{"result":{"x":{"id":"job_40946","number":40946,"customerId":"cust_001gy","businessUnit":"Drain","jobType":"drain","summary":"basement floor drain overflowing","priority":"Emergency","status":"Scheduled","appointment":{"start":"2027-02-26T08:00","end":"2027-02-26T10:00"},"technicianIds":["luis"],"createdBy":"priya","createdOn":"2027-02-25T15:45","notes":[],"photos":[],"timesMoved":0,"tags":[],"campaign":"Google LSA"},"n":"Mary Nguyen","p":["+1 201 396 9596"],"calls":[["15:45","inbound","priya","answered"]]}}
+
+## You called mcp__chat__chat_postMessage
+{"channel":"ray","text":"Ray, Mary Nguyen rang at 15:45: basement floor drain overflowing (#40946, +1 201 396 9596). It's marked emergency but booked tomorrow 8:00 with Luis. I don't know if Mary chose tomorrow. A quick call would tell; if it can't wait, it's a drain job for tonight."}
+
+## Result
+{"ok":true,"channel":"D-Compass-ray","ts":"2027-02-25T16:45:001787"}
+
+## You called Edit
+{"replace_all":false,"file_path":"/tmp/russo-Jw5exi/open_problems.md","old_string":"  * Mon 12:45 (2nd reply):","new_string":"  * THU 16:45: Denise passed 40937/40938 to Frank. Told Ray about #40946 Mary Nguyen (emergency booked next day 15:45). FRI 07:00: check 40946/40937/40938, Betty Okonkwo dryer gas line; Tasha app version (she sends AM) -> support; Emily Williams quote: no answer (R3).\n  * Mon 12:45 (2nd reply):"}
+
+## Result
+The file /tmp/russo-Jw5exi/open_problems.md has been updated successfully. (file state is current in your context — no need to Read it back)
+
+## You wrote
+Denise passed the red-tagged boiler and the water meter leak to Frank to look at first thing tomorrow, and called back the afternoon's gas-line voicemail. A new emergency, Mary Nguyen's overflowing basement floor drain (#40946), was booked at 15:45 for tomorrow 8:00, so I asked Ray to check whether it can wait, since drains are work Ray can take on call. Tasha says Emily Williams hasn't answered on the hydro-jet quote, as far as Tasha knows, and will send the work phone details tomorrow morning. At 7:00 I'll check the emergencies and Friday's double bookings.

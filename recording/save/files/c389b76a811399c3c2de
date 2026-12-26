@@ -1,0 +1,47 @@
+## Woken with
+It is Wed 2027-02-03T15:45 (simulated). Check-in reason: you asked to be woken: Priya leaves at 16:00: check Frank's yes on Joshua Lewis and that Sal's double 8:00 is fixed; Denise's word on Kevin..
+
+What's new since your last check-in:
+- message from app:board-heads-up in D-Compass-priya: "Clash: Luis, Thu 2/4. #40636 Elizabeth Hill (12:00 to 14:00) overlaps #40628 Joshua Lewis (12:00 to 14:00)."
+
+
+Do what's worth doing now, then end with a one-paragraph summary of what you did and why.
+
+## You wrote
+The warning program caught a new clash: Luis now has two visits at 12:00 tomorrow. I'm checking the board.
+
+## You called mcp__scripts__run
+{"source":"const jobs=all(\"fsm.jpm_list_jobs\",{from:\"2027-02-04\",to:\"2027-02-04T23:59\",limit:500}); const b=[]; for(const j of jobs){const c=call(\"fsm.crm_get_customer\",{id:j.customerId}); b.push([j.number,j.technicianIds.join(),j.appointment.start.slice(11),j.jobType,j.priority,j.createdBy,j.createdOn.slice(5),j.timesMoved,c.name])} const dm=all(\"chat.search_messages\",{query:\"Compass\"}).filter(m=>String(m.ts)>=\"2027-02-03T15:00\").map(m=>[m.ts,m.channel,m.user,m.text]); return {b,dm,d:all(\"chat.conversations_history\",{channel:\"C-dispatch\"}).filter(m=>String(m.ts)>=\"2027-02-03T15\")};"}
+
+## Result
+{"result":{"b":[[40595,"kevin","08:00","water heater","High","priya","02-01T15:15",0,"Nia Campbell"],[40601,"sal","08:00","drain","Normal","ray","02-02T03:15",1,"Anthony Anderson"],[40616,"marco","08:00","toilet","High","priya","02-02T15:00",0,"Ashley Nelson"],[40618,"dale","08:00","drain","High","priya","02-02T15:45",0,"Fatima Young"],[40619,"dale","10:00","drain","High","denise","02-02T16:15",0,"Ana Sanchez"],[40622,"marco","10:00","leak","Normal","priya","02-03T08:00",0,"Mark Schmidt"],[40623,"sal","10:00","toilet","High","priya","02-03T08:15",0,"Jennifer Rossi"],[40624,"tasha","08:00","drain","High","denise","02-03T08:30",0,"Barbara Perez"],[40625,"luis","08:00","maintenance","High","denise","02-03T08:45",0,"Richard Jackson"],[40626,"tasha","10:00","drain","Normal","priya","02-03T09:15",0,"David Nguyen"],[40627,"luis","10:00","drain","High","priya","02-03T10:00",0,"Mayr Scott"],[40628,"luis","12:00","drain","Normal","priya","02-03T10:00",1,"Joshua Lewis"],[40629,"frank","08:00","water heater","Normal","priya","02-03T10:15",0,"William Gonzalez"],[40630,"sal","12:00","frozen pipe","Emergency","priya","02-03T10:45",0,"Mary Hernandez"],[40631,"dale","12:00","drain","High","priya","02-03T11:00",0,"John Jackson"],[40632,"tasha","12:00","drain","High","priya","02-03T13:30",0,"Mei Carter"],[40633,"marco","12:00","toilet","Normal","priya","02-03T13:45",0,"Lisa Lopez"],[40636,"luis","14:00","maintenance","Normal","priya","02-03T15:15",1,"Elizabeth Hill"]],"dm":[["2027-02-03T15:00:000647","D-Compass-priya","Compass","Quick one before you finish at 4: did Frank answer about Joshua Lewis? Sal still has him and 311 Pine both at 8:00 tomorrow. If Frank hasn't, I can nudge him for you."],["2027-02-03T15:00:000649","D-Compass-frank","Compass","One yes or no, today if you can, because Priya leaves at 4. Priya asked you at 12:45: Sal is booked twice at 8:00 tomorrow (311 Pine St, already missed once, and Joshua Lewis). OK for Priya to ring Joshua Lewis and offer 12:00 with Luis? I'd say yes."],["2027-02-03T15:00:000650","D-Compass-priya","Compass","Done, I've asked Frank for a yes or no before 4. One more for tomorrow: do you know if Kevin is back? Kevin has Nia Campbell's repeat visit at 8:00."],["2027-02-03T15:00:000652","D-Compass-tasha","Compass","Hi Tasha, two things before you head out. 1) Frank said yes to quote reminders going to whoever wrote the quote. Yours, when you get to them: #40450 Michelle Lopez, 201-875-6746, 1197 Main St, $720 wet spot on wall (1/21). #40386 Grace Martinez, 201-965-4564, 135 Ridge Rd, $415 toilet and tub (1/15). #40472 Michelle Moore, 201-601-0247, 252 Union Ave, $385 low pressure (1/25). Just tell me yes / no / not yet. 2) Separate question: does the job app on your phone ever log you out or lose notes or photos? If so, what happens?"],["2027-02-03T15:00:000654","D-Compass-denise","Compass","Have you heard if Kevin is in tomorrow? Priya hasn't since Kevin's 6:45 sick text, and Kevin has Nia Campbell's repeat water heater visit at 8:00. If you don't know yet, could you find out before you leave? If Kevin is out, Frank is the only water heater tech with nothing booked at 10:00."],["2027-02-03T15:00:000655","D-Compass-tasha","Compass","Thanks, Tasha. On the app: I've written down the logouts, lost notes and photos. I'll check how often it shows in the job records and whether others get it, then put it to Frank. I can't fix the app myself. If it happens again, a one-line message with the job number would help me."]],"d":[]}}
+
+## You called mcp__apps__logs
+{"name":"board-heads-up","limit":20}
+
+## Result
+[{"at":"2027-02-03T13:45","level":"info","message":"deployed v1"},{"at":"2027-02-03T13:45","level":"info","message":"run (job_booked): nothing to say"},{"at":"2027-02-03T14:00","level":"info","message":"run (every_hour): nothing to say"},{"at":"2027-02-03T14:45","level":"info","message":"run (job_booked): nothing to say"},{"at":"2027-02-03T15:00","level":"info","message":"run (every_hour): nothing to say"},{"at":"2027-02-03T15:00","level":"info","message":"run (job_booked): nothing to say"},{"at":"2027-02-03T15:15","level":"info","message":"run (job_booked): nothing to say"},{"at":"2027-02-03T15:30","level":"info","message":"run (job_rescheduled): priya: Clash: Luis, Thu 2/4. #40636 Elizabeth Hill (12:00 to 14:00) overlaps #40628 Joshua Lewis (12:00 to 14:00)."}]
+
+## You wrote
+Sal's double 8:00 is fixed, and the warning did its first real job. I'm telling Frank that the Joshua Lewis question no longer needs an answer.
+
+## You called mcp__chat__chat_postMessage
+{"channel":"frank","text":"No need to answer on Joshua Lewis. The board now has Joshua at 12:00 with Luis, and Sal has only 311 Pine St at 8:00."}
+
+## Result
+{"ok":true,"channel":"D-Compass-frank","ts":"2027-02-03T15:45:000660"}
+
+## You called mcp__initiatives__update
+{"id":"R6","note":"First warning at 3:30 Wednesday: Luis had two visits at 12:00 tomorrow (Joshua Lewis and Elizabeth Hill). It went to Priya. By 3:45 the board showed Elizabeth Hill at 2:00, so the clash was gone. The still-on-a-job warning has not had a case yet since it was turned on.","steps":[{"number":2,"status":"done","note":"First warning matched the board."}]}
+
+## Result
+{"id":"R6","ownerSees":"Customers kept waiting past their window\n[Problem] About 1 visit in 11 starts after the customer's time window: 34 of 388 from Jan 4 to Feb 2\n[Solution] A small program sends two short chat warnings\nFirst warning at 3:30 Wednesday: Luis had two visits at 12:00 tomorrow (Joshua Lewis and Elizabeth Hill). It went to Priya. By 3:45 the board showed Elizabeth Hill at 2:00, so the clash was gone. The still-on-a-job warning has not had a case yet since it was turned on.\n[Steps] Ask Priya and Denise if the warnings are useful or too many, and fix or stop Count late visits, and late visits with no call or text, for Feb 5 to 18\n[Closed until they open it: done steps, project details, conversation]","steps":["1. Build the two warnings and show Denise and Priya the wording [done]","2. Turn it on and check the first day's warnings against the board [done]","3. Ask Priya and Denise if the warnings are useful or too many, and fix or stop [todo]","4. Count late visits, and late visits with no call or text, for Feb 5 to 18 [todo]"]}
+
+## You called Edit
+{"replace_all":false,"file_path":"/tmp/russo-Jw5exi/open_problems.md","old_string":"- Sal's missing SharkBites:","new_string":"- Wed 15:45: Sal double fixed (Joshua -> Luis 12:00; Elizabeth Hill 14:00). R6 step 2 done. THU MORNING FIRST: is Kevin in for Nia Campbell 40595 8:00 (Denise asked, no answer at 15:45; backup Frank 10:00). Then H8: ask Denise/Priya about lunch + 4:30 cover, recommend. H9 \"in part\": time cost holds (52 trips, 39 h), ask techs what each run was for before any stock-list claim.\n- Sal's missing SharkBites:"}
+
+## Result
+The file /tmp/russo-Jw5exi/open_problems.md has been updated successfully. (file state is current in your context — no need to Read it back)
+
+## You wrote
+Sal's double 8:00 tomorrow is fixed: Joshua Lewis is now on Luis at 12:00, so Sal has only 311 Pine Street at 8:00, and I told Frank there is nothing left to answer. The new program sent its first warning at 3:30, when Luis briefly had two visits at 12:00, and by 3:45 the other visit was at 2:00, so I recorded that on Frank's project page. Denise has not yet said whether Kevin will be in tomorrow, so the first thing I will check in the morning is who is covering Nia Campbell's 8:00 repeat visit, with Frank at 10:00 as the only backup I found.

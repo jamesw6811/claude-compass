@@ -1,0 +1,30 @@
+## Woken with
+It is Wed 2027-02-24T12:45 (simulated). Check-in reason: Frank has gone through your page and decided.
+
+What's new since your last check-in:
+- message from denise in D-Compass-denise: "Not confirmed. I rang the main line at 10:30 and the greeting plays and takes a message, but I couldn't tell from it whether the gas line is in there. Frank or Priya need to check the recording itself."
+- Frank on R4 ("Bills go out late"): "#40334 ($755) and #40393 ($595) are still unsent drafts. What should happen with them? Go through them with Dale Thursday morning. Compass, agreed. Keep #40334 and #40393 held. Dale and I will go through all three with Fatima's #40618 Thursday morning. Nothing goes out on them till then."
+
+
+Do what's worth doing now, then end with a one-paragraph summary of what you did and why.
+
+## You called mcp__initiatives__update
+{"id":"R4","steps":[{"number":5,"status":"doing","note":"Frank and Dale go through #40334, #40393 and Fatima Young's #40618 on Thursday morning, 2/25. Nothing goes out on them until then."}]}
+
+## Result
+{"id":"R4","ownerSees":"Bills go out late\n[Problem] Cash for finished work reaches you one to three weeks later than it could\n[Solution] Denise sends every ready bill each working day, instead of mostly on Fridays\n[Progress] Finished jobs still not billed after two days\n  Tue 2/2: 13, Thu 2/4: 8, Tue 2/16: 3\n  Draft bills on jobs finished more than two days ago. A bill sent is not yet money in.\nFinished jobs unbilled after two days: 3 ($1,690), down from 13 ($9,748). Target met. Jobs from 2/2 to 2/12 were mostly billed within a day (20 of 25 sent bills; before, 19 of 97). Of 11 older bills sent since 2/2 ($8,398), $3,778 is paid so far.\nYou said hold #40334 and #40393 until you and Dale go through them on Monday. I have told Denise. Sal's #40749 ($340) is still waiting on a note, and that one stays Denise's call. I keep giving Denise the held list each afternoon.\n[Steps] Send ready bills each working day, after seeing the first held list Each afternoon: give Denise the held jobs and ask the tech once for each missing note Go through #40334 and #40393 with Dale and say whether to bill them\n[Closed until they open it: done steps, project details, conversation]","steps":["1. Send each tech the list of their held jobs and ask for the notes [done]","2. Send ready bills each working day, after seeing the first held list [doing]","3. Each afternoon: give Denise the held jobs and ask the tech once for each missing note [doing]","4. Count jobs not billed after two days and report to Frank [done]","5. Go through #40334 and #40393 with Dale and say whether to bill them [doing]"]}
+
+## You called mcp__chat__chat_postMessage
+{"channel":"frank","text":"Frank, the gas line on the voicemail greeting is still not confirmed. Denise rang the main line at 10:30: a greeting plays and takes a message, but Denise couldn't tell whether the gas line is in it. Denise says you or Priya need to check the recording itself. The line you approved: \"If you smell gas, get out and call your gas company from outside. Don't wait for our call.\""}
+
+## Result
+{"ok":true,"channel":"D-Compass-frank","ts":"2027-02-24T12:45:001671"}
+
+## You called mcp__scripts__run
+{"source":"return {j:[\"job_40917\",\"job_40907\"].map(id=>{const x=call(\"fsm.jpm_get_job\",{id});return [x.number,x.status,x.arrivedOn,x.dispatchedOn,x.appointment,x.notes]}),calls:all(\"phone.calls_list\",{from:'2027-02-24T11:45'}).filter(c=>/2305689/.test(String(c.from+c.to).replace(/\\D/g,'')))}"}
+
+## Result
+{"result":{"j":[[40917,"Dispatched",null,"2027-02-24T12:30",{"start":"2027-02-24T12:00","end":"2027-02-24T14:00"},[]],[40907,"Completed","2027-02-24T10:45","2027-02-24T10:15",{"start":"2027-02-24T10:00","end":"2027-02-24T12:00"},[{"by":"dale","on":"2027-02-24T12:15","text":"Pinhole leak in supply line. Cut out and replaced short length of pipe with two couplings. Tested ok, no leaks."}]]],"calls":[{"id":"pc_51-014","from":"(201) 230-5689","to":"(201) 555-0100","startedAt":"2027-02-24T11:45","durationSec":144,"direction":"inbound","disposition":"answered","answeredBy":"denise","tags":[],"hasRecording":false,"hasVoicemail":false}]}}
+
+## You wrote
+Frank will go through the two held bills and Fatima Young's $595 bill with Dale on Thursday morning, and nothing goes out on them until then. I recorded that on the billing project. Denise rang the main line and the greeting plays, but Denise couldn't tell whether the gas line is in it, so I asked Frank to have the recording checked by Frank or Priya and repeated the approved wording. Dale was dispatched to the Thomas Nelson burst pipe at 12:30, and I'll confirm at mid-afternoon that Dale arrived.

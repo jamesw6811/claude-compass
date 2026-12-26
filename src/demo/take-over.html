@@ -1,0 +1,69 @@
+<dialog id="take">
+  <h2>Take over as Frank</h2>
+  <p id="take-when" class="quiet"></p>
+  <p>
+    The simulation will run live from this moment. You make Frank's decisions, and Compass and the employees react to
+    them. Claude plays everyone else, which costs about $7 for each simulated day. The recording doesn't change.
+  </p>
+  <form data-pay="code">
+    <h3>Use an access code</h3>
+    <label>Access code<input name="code" autocomplete="off" spellcheck="false" placeholder="ABCD-EFGH-JKMN" /></label>
+    <p class="err" role="alert"></p>
+    <div class="btns"><button class="b main">Start as Frank</button></div>
+  </form>
+  <form data-pay="key">
+    <h3>Use your own Claude API key</h3>
+    <p class="quiet" style="margin: 0">
+      Anthropic charges you for what you use. Your key stays in memory until your session ends, or for up to 14 days
+      after you leave it. It is never saved, and it goes only to Anthropic.
+    </p>
+    <label
+      >API key<input name="key" type="password" autocomplete="off" spellcheck="false" placeholder="sk-ant-" /></label
+    ><label>Spending limit in dollars<input name="limit" type="number" min="5" max="500" value="20" /></label>
+    <p class="err" role="alert"></p>
+    <div class="btns">
+      <button class="b main">Start with my key</button><button class="b" type="button" data-close>Cancel</button>
+    </div>
+  </form>
+</dialog>
+<script>
+  {
+    const dialog = document.getElementById("take"),
+      said = iso => `${longDate(iso)}, ${timeOf(iso)}`;
+    let at;
+    window.whenText = said;
+    window.takeOver = t => {
+      at = t;
+      document.getElementById("take-when").textContent = `${said(t)}.`;
+      dialog.showModal();
+    };
+    // someone who comes back with the browser's Back button can start again
+    addEventListener("pageshow", e => e.persisted && location.reload());
+    dialog.querySelector("[data-close]").onclick = () => dialog.close();
+    for (const f of dialog.querySelectorAll("form"))
+      f.onsubmit = async e => {
+        e.preventDefault();
+        const v = Object.fromEntries(new FormData(f)),
+          err = f.querySelector(".err"),
+          b = f.querySelector(".main");
+        err.textContent = "";
+        const label = b.textContent;
+        b.disabled = true;
+        b.innerHTML = 'Starting the simulation<i class="spin" aria-hidden="true"></i>';
+        try {
+          const r = await fetch("/take-over", {
+              method: "POST",
+              headers: { "content-type": "application/json" },
+              body: JSON.stringify({ at, ...v, ...(v.limit ? { limit: +v.limit } : {}) }),
+            }),
+            d = await r.json();
+          if (!r.ok) throw new Error(d.error);
+          location.href = `/s/${d.id}/`;
+        } catch (x) {
+          err.textContent = x.message;
+          b.disabled = false;
+          b.textContent = label;
+        }
+      };
+  }
+</script>

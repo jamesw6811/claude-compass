@@ -1,0 +1,74 @@
+## Woken with
+It is Mon 2027-02-01T08:15 (simulated). Check-in reason: you asked to be woken: Priya and Denise are in: talk to them, check the callbacks (Nia Campbell, Halsey, Donna Lee) happened, prepare Frank's 1pm page..
+
+What's new since your last check-in:
+(nothing flagged)
+
+
+Do what's worth doing now, then end with a one-paragraph summary of what you did and why.
+
+## You wrote
+I'm checking whether the callbacks and the van swap happened, then getting the two biggest problems reviewed for Frank's 1 pm sitting.
+
+## You called mcp__scripts__run
+{"source":"const o={};for(const c of [\"D-Compass-frank\",\"D-Compass-kevin\",\"D-Compass-priya\",\"C-dispatch\"]) o[c]=all(\"chat.conversations_history\",{channel:c,oldest:\"2027-02-01T08:01\"}).map(m=>m.ts.slice(11,16)+\" \"+m.user+\": \"+m.text.slice(0,400));\no.loc=call(\"fleet.vehicle_locations\").filter(v=>[\"T4\",\"T7\"].includes(v.vehicleId));\no.calls=call(\"phone.calls_list\",{from:\"2027-02-01T07:45\"}).items.map(c=>[c.startedAt.slice(11),c.direction,c.disposition,c.direction===\"inbound\"?c.from:c.to,c.answeredBy]);return o"}
+
+## Result
+{"result":{"D-Compass-frank":[],"D-Compass-kevin":[],"D-Compass-priya":[],"C-dispatch":[],"loc":[{"vehicleId":"T7","driver":"frank","x":11,"y":8,"moving":true,"at":"2027-02-01T08:15"},{"vehicleId":"T4","driver":"kevin","x":3.47,"y":10.66,"moving":false,"at":"2027-02-01T08:15"}],"calls":[["07:45","inbound","answered","+1 201 301 8785","priya"],["08:00","inbound","answered","+1 771 557 4524","priya"]]}}
+
+## You called mcp__conjectures__update
+{"id":"H1","statement":"Between 1/4 and 2/1, most first-time missed calls that left no voicemail never got a call or text back, while voicemails were almost all returned; no one keeps a list of missed calls to ring back."}
+
+## Result
+{"id":"H1","status":"open","confidence":0.8,"evidence":3}
+
+## You called mcp__conjectures__update
+{"id":"H2","statement":"Quotes recorded in the system between 1/4 and 1/30 got no logged follow-up, and there is no agreed owner of follow-up: nothing is written down, Frank does not know who does it, Denise says it is the tech's."}
+
+## Result
+{"id":"H2","status":"open","confidence":0.8,"evidence":3}
+
+## You called mcp__chat__talk_to
+{"person":"kevin","message":"Kevin, quick one: did Priya reach you? Frank said this morning that you shouldn't drive T4 today and that you can take T7, but Frank seems to be out in T7 now. Please don't just drive T4 on from Shore Rd: ring Frank first to agree how you get to your next job and what happens to T4."}
+
+## Result
+{"reached":false,"person":"kevin","why":"Kevin is driving","message":"left in their chat, and they'll see it when they next look"}
+
+## You called mcp__conjectures__critique
+{"id":"H1"}
+
+## You called mcp__conjectures__critique
+{"id":"H2"}
+
+## Result
+{"critique":"**The pattern holds, but the counts and value are overstated.** I used calls from 1/4 to 2/1, matching numbers on their last seven digits.\n\n- **Missed:** 113 numbers had a missed, no-voicemail first call. Only 9 got a later outbound call or text. Another 12 called again and were answered. That leaves 92 never reached, not 113.\n- **Voicemail:** 131 of 134 were called or texted.\n- **Not reproduced:** your 7/131 and 148/155.\n- **Bookings:** none of the 92 has a job booked within 7 days under that number, including 22 existing customers. Booking rates were 4/9 after contact, 4/12 after calling again, and 66/131 for contacted voicemails.\n- **Value:** 92 × 38–50% × $385–568 is about $13–26k per four weeks, still a ceiling. Hang-ups, spam and people who hired elsewhere weren't removed; 20 calls lasted under 10 seconds.\n- **After hours:** 53 of the 92, 51 of them forwarded to Ray.\n- **No list:** I found no Denise message saying this in chat. Ask Priya and Denise what they see, and Ray about nights and personal-phone callbacks.\n- **Not checked:** the 9% versus 98% busy-line figures.\n\n**Importance:** a lot, for revenue and for customers left without a reply. I saw no handbook pages or chat messages showing a fix or awareness.\n\nVerdict: holds up in part","verdict":"holds up in part"}
+
+## Result
+{"critique":"**What I checked**\n- There are 23 estimates from 1/4 to 1/30, totalling $12,060. All are Open with empty follow-up lists.\n- No matched customer or duplicate record has a later job for the quoted work.\n- The handbook has no pages, and my chat searches found no follow-up rule.\n\n**Where the claim is wrong or too broad**\n- Donna Lee's $520 quote (est_40533) was followed up. Frank called and texted on 2/1 and noted it on the job. It isn't in the estimate's follow-up field.\n- On 1/8, Denise texted Ashley Jackson that Luis \"will follow up with you\" on his quote. This supports \"it's the tech's\", but I found no record that he did. Priya also called Ashley on 1/12, purpose unrecorded.\n\n**Not checked**\n- Frank's and Denise's 2/1 remarks aren't in what I can see.\n- Techs' own phones and in-person follow-ups leave no record here.\n- Unsold doesn't mean lost. There is no conversion rate, so $12,060 is a ceiling.\n\n**How much it matters:** some, to money and customers. One $2,990 quote is for a water heater noted as still leaking. Donna had a red-tagged boiler and no heat. Frank's text apologises for being slow, so the company knows about that case. I found no sign of a general fix.\n\n**Cheapest check:** ask Luis, then the other techs and Priya, whether they chased their quotes.\n\nVerdict: holds up in part","verdict":"holds up in part"}
+
+## You called mcp__phone__send_sms
+{"to":"Route 9 Truck & Transmission","text":"Russo Plumbing again, same Chevy Express. It's now at 1071 Shore Rd, Lakeview. Could you tow it in from there today or tomorrow, and what would the tow cost? Not ordering yet, just asking."}
+
+## Result
+{"ok":true,"company":"Route 9 Truck & Transmission","reply":"I can't arrange a tow by text, and nothing is booked in for that van. Ring us with the van, the address at 1071 Shore Rd, and the day you want it moved, and we'll sort the tow and the cost from there."}
+
+## You called mcp__chat__talk_to
+{"person":"priya","message":"Priya, did you reach Kevin about T4? GPS has T4 at 1071 Shore Rd. Kevin has no other job on the board today now that Frank has Summit Ave, so T4 doesn't need to go anywhere else. If they want it towed, Route 9 needs a phone call (they told me by text they can't arrange it that way)."}
+
+## Result
+{"reached":true,"person":"priya","reply":"No, not yet. He didn't pick up, he's driving, so I texted him and Frank. If T4's at Shore Rd and he's stopped there, that's the van sorted. I'll ring Route 9 about a tow if Frank says it needs one. I'm going to get back to the phones now.","conversationOver":true,"minutesOfTheirTimeToday":9}
+
+## You called mcp__chat__chat_postMessage
+{"channel":"frank","text":"Frank, two short things about T4 when you're between jobs. (1) Please reply \"yes, book T4 Tuesday\" so I can book it. (2) T4 is at 1071 Shore Rd with Kevin, who has no other job today. Should it be towed to Route 9? If yes, Priya has offered to ring them. Priya couldn't reach Kevin yet and texted you both."}
+
+## Result
+{"ok":true,"channel":"D-Compass-frank","ts":"2027-02-01T08:15:000401"}
+
+## You called mcp__conjectures__update
+{"id":"H1","evidence":[{"direction":"context","what":"Reviewer recount: 113 numbers with a missed first call and no voicemail; 92 never reached (9 called or texted back, 12 called again); 53 of the 92 after hours. None of the 92 booked within 7 days. Upper bound $13-26k per 4 weeks.","source":"reviewer critique of call log","basis":"fact"}]}
+
+## Result
+{"id":"H1","status":"open","confidence":0.8,"evidence":4}
+
+## You wrote
+The callbacks happened: Priya reached Nia Campbell at 7:41 along with the other three voicemail callers, Frank had a call with Halsey at 7:05, and Frank's call to Donna Lee at 7:08 was missed, so Frank sent a text. T4 is still an open safety matter. GPS showed it at Kevin's 1071 Shore Rd job, neither Priya nor I had reached Kevin, and Frank has not yet confirmed the booking on his page, so T4 is not booked. I asked Route 9 about a tow (it takes a phone call), and asked Frank to confirm the booking and decide on towing. I also had the reviewer check the missed-call and quote problems. Both held up in part, and the honest figure for missed callers never reached is 92, not the 113 I first recorded, worth at most about $13–26k over four weeks. At noon I will check T4, ask Priya, Denise and others about proposed fixes for missed calls and quotes, and then put those on Frank's page before the 1 pm sitting.

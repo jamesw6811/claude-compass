@@ -1,0 +1,18 @@
+{
+  "commit": "d60fd1e8d4663bdb2120ca0ea4426ba57315a232",
+  "seed": 7,
+  "days": 42,
+  "historyDays": 28,
+  "plain": false,
+  "workdir": "/tmp/russo-Jw5exi",
+  "options": {
+    "model": "claude-sonnet-5-6",
+    "max-turns": "120",
+    "budget": "320",
+    "people-budget-usd": "320"
+  },
+  "settings": {
+    "maxExtraPerDay": 4,
+    "maxSelfWakesPerDay": 3
+  }
+}

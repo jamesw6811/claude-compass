@@ -1,0 +1,61 @@
+## Woken with
+It is Thu 2027-02-18T12:00 (simulated). Check-in reason: scheduled.
+
+What's new since your last check-in:
+(nothing flagged)
+
+
+Do what's worth doing now, then end with a one-paragraph summary of what you did and why.
+
+## You wrote
+I'm checking the voicemail greeting, the one caller still not rung back, and anything that came in this morning.
+
+## You called mcp__scripts__run
+{"source":"const jobs=all(\"fsm.jpm_list_jobs\",{});const inv=all(\"fsm.accounting_list_invoices\",{});const d=s=>(s||\"\").replace(/\\D/g,\"\").slice(-10);const calls=all(\"phone.calls_list\",{});\nreturn {chat:[\"C-dispatch\",\"C-office\",\"C-techs\",\"C-general\",\"D-Compass-priya\",\"D-Compass-tasha\",\"D-Compass-sal\",\"D-Compass-denise\",\"D-Compass-frank\",\"D-Compass-marco\"].flatMap(ch=>all(\"chat.conversations_history\",{channel:ch}).filter(m=>m.ts>=\"2027-02-18T08:05\"&&m.user!==\"Compass\").map(m=>[ch,m.ts.slice(11,16),m.user,m.text.slice(0,300)])),\nc952:calls.filter(x=>x.startedAt>=\"2027-02-17T16\"&&(d(x.from)===\"2019529554\"||d(x.to)===\"2019529554\")).map(x=>[x.startedAt.slice(5,16),x.direction,x.disposition,x.answeredBy]),\nmissed:calls.filter(x=>x.startedAt>=\"2027-02-18T07\"&&x.direction===\"inbound\"&&x.disposition!==\"answered\"&&!calls.some(y=>y.direction===\"outbound\"&&y.startedAt>x.startedAt&&d(y.to)===d(x.from))).map(x=>[x.startedAt.slice(11,16),x.from,x.hasVoicemail?call(\"phone.call_get\",{id:x.id}).voicemailTranscript:null]),\nnew:jobs.filter(j=>j.createdOn>=\"2027-02-17T16:15\").map(j=>[j.number,j.priority,j.createdOn.slice(5,16),j.appointment?.start.slice(5,16),j.status,j.summary]),\nheld:jobs.filter(j=>[40749,40797].includes(j.number)).map(j=>[j.number,j.notes.length,inv.find(i=>i.jobId===j.id)?.status])}"}
+
+## Result
+{"result":{"chat":[["D-Compass-tasha","08:45","tasha","Sorry, the phone details didn't go through. I'll send the actual make and app version once I'm back from Carlos Green's."]],"c952":[["02-17T16:30","inbound","missed",null],["02-18T08:35","outbound","missed","denise"],["02-18T09:35","outbound","answered","priya"],["02-18T09:50","outbound","answered","priya"]],"missed":[],"new":[[40829,"High","02-18T07:45","02-18T10:00","Completed","low water pressure whole house"],[40830,"High","02-18T08:15","02-18T10:00","Completed","wet spot on wall getting bigger"],[40831,"High","02-18T09:00","02-18T12:00","Scheduled","tree roots in sewer line"],[40832,"Emergency","02-18T09:15","02-18T09:45","Working","no water at all, pipes frozen"],[40833,"Normal","02-18T10:00","02-19T08:00","Scheduled","no hot water this morning"],[40834,"High","02-18T10:00","02-22T08:00","Scheduled","the water heater you fixed is acting up again"],[40835,"High","02-18T10:00","02-18T12:00","Scheduled","tree roots in sewer line"],[40836,"High","02-18T10:15","02-18T12:00","Scheduled","kitchen sink backing up"],[40837,"Emergency","02-18T11:45","02-18T12:15","Scheduled","no water at all, pipes frozen"]],"held":[[40749,0,"Draft"],[40797,0,"Draft"]]}}
+
+## You called mcp__scripts__run
+{"source":"const jobs=all(\"fsm.jpm_list_jobs\",{});const j=jobs.find(x=>x.number===40834);const c=call(\"fsm.crm_get_customer\",{id:j.customerId});const d=s=>(s||\"\").replace(/\\D/g,\"\").slice(-10);\nreturn {j:[j.createdBy,j.technicianIds,j.appointment,j.notes],name:c.name,hist:jobs.filter(x=>x.customerId===j.customerId&&x.number!==40834).slice(-4).map(x=>[x.number,x.completedOn?.slice(0,10),x.technicianIds,x.summary,x.notes.map(n=>n.text)]),calls:all(\"phone.calls_list\",{}).filter(x=>x.startedAt>=\"2027-02-18\"&&c.phones.map(d).includes(d(x.from))).map(x=>x.startedAt.slice(11,16)),boards:[\"2027-02-18\",\"2027-02-19\"].map(dt=>[dt,call(\"fsm.dispatch_board\",{date:dt}).technicians.map(t=>[t.id,t.status,t.appointments.map(a=>a.start.slice(11,13)+\"-\"+a.end.slice(11,13))])])}"}
+
+## Result
+{"result":{"j":["denise",["kevin"],{"start":"2027-02-22T08:00","end":"2027-02-22T10:00"},[]],"name":"Aisha Kowalczyk","hist":[[40677,"2027-02-08",["kevin"],"water heater leaking from bottom",["Tank leaking at seam, 50 gal gas water heater replaced. Fitted new water heater, relief valve and discharge pipe, gas connector, drip leg, shutoff valve, vent pipe, expansion tank. Tested ok, no leaks."]]],"calls":["10:00"],"boards":[["2027-02-18",[["frank","available",[]],["sal","onsite",["08-10","09-12","12-15"]],["dale","onsite",["08-10","10-12"]],["marco","onsite",["08-10","10-12","12-14"]],["kevin","available",["10-12","12-14"]],["tasha","available",["10-12","12-14"]],["luis","available",[]],["ray","off",[]]]],["2027-02-19",[["frank",null,[]],["sal",null,[]],["dale",null,[]],["marco",null,[]],["kevin",null,["08-10"]],["tasha",null,[]],["luis",null,[]],["ray",null,[]]]]]}}
+
+## You wrote
+A new gas water heater fitted on 8 February is "acting up again", and the return visit is four days out although Friday is nearly empty. I'm asking Denise, who booked it.
+
+## You called mcp__chat__talk_to
+{"person":"denise","message":"Denise, quick one on Aisha Kowalczyk (#40834, heater we replaced 2/8 acting up), booked Monday 8:00. Did Aisha pick Monday, and is there hot water and no leak or gas smell? If it wasn't Aisha's choice, the board shows room tomorrow."}
+
+## Result
+{"reached":true,"person":"denise","reply":"Compass, I rang Aisha back this morning and the Monday 8am with Kevin is what got booked during the call, so I didn't ask her to choose between days. I didn't check on hot water, leak or gas with her, and I don't know whether it's still running. If you want tomorrow instead, that's a move for Priya, and Aisha needs to be told either way. I'll pass it to Priya now.","conversationOver":false,"minutesOfTheirTimeToday":3}
+
+## You called ToolSearch
+{"query":"select:mcp__initiatives__list,mcp__initiatives__get,mcp__initiatives__comment","max_results":3}
+
+## Result
+
+
+
+
+## You called mcp__initiatives__list
+{"stage":"active"}
+
+## Result
+[{"id":"R2","title":"Missed calls go unreturned","stage":"active","version":2,"stepsDone":"2/3","openSteps":["2. priya: Ring people on the list when the line is free [doing, ongoing]"],"waitingOnOwner":false,"openQuestions":[],"lastFromOwner":"The two-week trial is over. Keep the call-back list and the sorry-we-missed-you text on? Keep both on. Keep both on. Target missed, but no cost and no complaints, so leave them running and we'll look again later."},{"id":"R3","title":"Open quotes get no follow-up","stage":"active","version":1,"stepsDone":"2/4","openSteps":["2. claude: Remind the writer two days after each new quote and record the answer [doing, ongoing]","4. claude: Report how many quotes got an answer and how many were booked [todo, due 2027-03-01]"],"waitingOnOwner":false,"openQuestions":[],"lastFromOwner":"Dale and Marco don't want to call their own open quotes. Should Priya take those five ($2,115)? Priya takes all five. Yes, Priya takes all five. Dale and Marco don't need to chase theirs. Priya, do them when the phones are quiet, not mornings."},{"id":"R4","title":"Bills go out late","stage":"active","version":1,"stepsDone":"2/5","openSteps":["2. denise: Send ready bills each working day, after seeing the first held list [doing, ongoing]","3. claude: Each afternoon: give Denise the held jobs and ask the tech once for each missing note [doing, ongoing]","5. frank: Go through #40334 and #40393 with Dale and say whether to bill them [todo, due 2027-02-22]"],"waitingOnOwner":false,"openQuestions":[],"lastFromOwner":"Dale cannot remember two January jobs ($1,350). How should Denise bill them? Keep holding. Hold both. Dale and I go through them Monday, so don't bill $755 or $255 before then."},{"id":"R6","title":"Customers kept waiting past their window","stage":"active","version":1,"stepsDone":"4/5","openSteps":["4. claude: Count late visits, and late visits with no call or text, for Feb 5 to 18 [todo, due 2027-02-19]"],"waitingOnOwner":false,"openQuestions":[],"lastFromOwner":"Can I change the board warnings so they name a free time, and send fewer of them? Yes, turn it on. Yes, go ahead. Priya's right that the free time saves her a look at the board. Keep the overlap warning for anything over 30 minutes, as Denise asked. Don't contact customers or move jobs."},{"id":"R10","title":"Emergencies booked for a later day","stage":"active","version":1,"stepsDone":"1/2","openSteps":["2. claude: Count emergencies booked for a later day, Feb 15 to 26, and ask the office about each one [todo, due 2027-03-01]"],"waitingOnOwner":false,"openQuestions":[],"lastFromOwner":"Delegated to Compass. In chat: \"Yes, put the emergency rule in the handbook and send it to Priya, Denise and Ray.\""},{"id":"R11","title":"Water heater jobs coming back","stage":"active","version":2,"stepsDone":"0/3","openSteps":["1. frank: Check what is installed at 688 Main St and at Nia Campbell's [todo, due 2027-02-19]","2. frank: Go through the six jobs with Kevin [todo, due 2027-02-19]","3. claude: Count water heater returns and report [doing, due 2027-03-08]"],"waitingOnOwner":false,"openQuestions":[],"lastFromOwner":"Delegated to Compass. Yes, go ahead with the count. I'll check the two installs myself by Friday and go through the six jobs with Kevin. Don't contact customers or change anything before that."}]
+
+## You called mcp__initiatives__comment
+{"id":"R11","text":"Before your checks tomorrow: there is a possible new return. Aisha Kowalczyk rang today: \"the water heater you fixed is acting up again\". Kevin replaced the gas heater there on 2/8 (#40677). The visit (#40834) is booked with Kevin for Mon 2/22 at 8:00. Denise did not ask what is wrong, or whether Aisha chose Monday. Denise is passing it to Priya to check, and to move it to tomorrow if needed. I don't know yet what the fault is."}
+
+## Result
+{"ok":true}
+
+## You called Edit
+{"replace_all":false,"file_path":"/tmp/russo-Jw5exi/open_problems.md","old_string":"  * Mon 12:45 (2nd reply):","new_string":"  * THU 12:00: #40834 Aisha Kowalczyk, heater replaced 2/8 by Kevin \"acting up\", booked Mon 2/22 with Kevin: Denise passing to Priya (check hot water/leak/gas smell, move to Fri if needed). CHECK 15:00. Commented on R11. Greeting still not live (Priya will tell); check 15:00.\n  * Mon 12:45 (2nd reply):"}
+
+## Result
+The file /tmp/russo-Jw5exi/open_problems.md has been updated successfully. (file state is current in your context — no need to Read it back)
+
+## You wrote
+A returning customer may have a problem with a new gas water heater: Aisha Kowalczyk rang to say the one Kevin replaced on 8 February is acting up, and the visit was booked for Monday without asking whether there is hot water, a leak or a gas smell. Denise is passing it to Priya to check, and to move it to tomorrow if needed; I'll confirm that at 15:00. I also noted it on Frank's water heater page, since Frank is checking these installs by tomorrow. Otherwise, I see no missed call from this morning left unreturned, both emergencies were booked for today, and I've had no word yet that the gas warning is on the voicemail greeting.

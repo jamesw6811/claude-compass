@@ -1,0 +1,87 @@
+## Woken with
+It is Tue 2027-02-02T15:00 (simulated). Check-in reason: scheduled.
+
+What's new since your last check-in:
+- message from denise in D-Compass-denise: "Compass, for the two $2,990 ones: just whether the heater was fitted and at what price. Sal for Jessica Hall #40453, Kevin for Karen Davis #40399. Fine for you to ask them that. I'm sending the seven ready bills now."
+- 1 other new chat messages in the shared channels
+
+
+Do what's worth doing now, then end with a one-paragraph summary of what you did and why.
+
+## You wrote
+Denise has cleared me to ask Sal and Kevin about the two $2,990 jobs. I'm checking which notes are still missing, whether the ready bills went out, and what else moved today.
+
+## You called mcp__scripts__run
+{"source":"const inv=all(\"fsm.accounting_list_invoices\"); const jobs=all(\"fsm.jpm_list_jobs\"); const jm=Object.fromEntries(jobs.map(j=>[j.id,j]));\nconst drafts=inv.filter(i=>i.status===\"Draft\").map(i=>{const j=jm[i.jobId]; return [j.number,(j.technicianIds||[])[0],i.total??i.amount,(j.notes||[]).length,j.completedOn]});\nconst m=call(\"chat.search_messages\",{query:\"Compass\",limit:30,cursor:\"75\"}).items.filter(m=>m.ts>=\"2027-02-02T12:46\");\nconst g=call(\"chat.conversations_history\",{channel:\"C-general\",limit:3}); const dp=call(\"chat.conversations_history\",{channel:\"C-dispatch\",limit:5});\nconst b=call(\"fsm.dispatch_board\",{date:\"2027-02-02\"}).technicians.map(t=>[t.id,t.status,t.appointments.map(a=>a.jobId+\" \"+a.start.slice(11)+\" \"+a.status)]);\nconst b3=call(\"fsm.dispatch_board\",{date:\"2027-02-03\"}).technicians.map(t=>[t.id,t.appointments.map(a=>a.jobId+\" \"+a.start.slice(11)+\" \"+a.jobType+\" \"+a.priority)]);\nreturn {drafts,m,g,dp,b,b3};"}
+
+## Result
+{"result":{"drafts":[[40334,"dale",755,0,"2027-01-12T10:15"],[40402,"ray",578,0,"2027-01-17T10:00"],[40393,"dale",595,0,"2027-01-18T09:15"],[40419,"sal",385,0,"2027-01-20T08:45"],[40399,"kevin",2990,0,"2027-01-20T11:30"],[40435,"sal",255,0,"2027-01-20T15:00"],[40436,"sal",255,0,"2027-01-21T09:00"],[40448,"kevin",280,0,"2027-01-21T10:15"],[40453,"sal",2990,0,"2027-01-22T18:15"],[40494,"dale",105,0,"2027-01-26T10:45"],[40495,"frank",105,0,"2027-01-26T14:45"],[40520,"dale",200,0,"2027-01-27T12:15"],[40532,"sal",255,0,"2027-01-28T10:30"],[40572,"dale",280,0,"2027-02-01T10:45"]],"m":[{"ts":"2027-02-02T13:00:000548","channel":"D-Compass-denise","user":"denise","text":"Compass, for the two $2,990 ones: just whether the heater was fitted and at what price. Sal for Jessica Hall #40453, Kevin for Karen Davis #40399. Fine for you to ask them that. I'm sending the seven ready bills now."}],"g":{"showing":"Showing 1 to 3 of 5, oldest first. For the ones after these, pass next_cursor as cursor.","items":[{"ts":"2026-12-28T08:15:000000","channel":"C-general","user":"frank","text":"Happy new year everyone. Busy one coming, cold snap next week."},{"ts":"2027-01-05T06:45:000022","channel":"C-general","user":"priya","text":"sick, sorry. won't make it in"},{"ts":"2027-01-07T07:30:000051","channel":"C-general","user":"priya","text":"back in today"}],"next_cursor":"3","total":5},"dp":{"showing":"Showing 1 to 5 of 139, oldest first. For the ones after these, pass next_cursor as cursor.","items":[{"ts":"2026-12-28T10:15:000002","channel":"C-dispatch","user":"priya","text":"reminder: PLEASE close out jobs on the tablet before you leave the driveway"},{"ts":"2027-01-04T07:00:000001","channel":"C-dispatch","user":"dale","text":"Morning, Dale here, in at 7. Nothing on my board, so send whatever comes in."},{"ts":"2027-01-04T07:00:000002","channel":"C-dispatch","user":"luis","text":"Luis here, T6 ready. Nothing on my list. Send me what comes in."},{"ts":"2027-01-04T07:15:000005","channel":"C-dispatch","user":"marco","text":"Morning, Marco here, in at 7. Nothing on my board yet, send it my way."},{"ts":"2027-01-04T07:30:000006","channel":"C-dispatch","user":"priya","text":"Morning all. Board's empty so far. Send you whatever comes in. Dale, Luis, Marco, you're first up."}],"next_cursor":"5","total":139},"b":[["frank","available",["job_40592 08:00 Completed"]],["sal","onsite",["job_40587 08:00 Completed","job_40591 10:00 Completed","job_40594 12:00 Working"]],["dale","available",["job_40588 08:00 Completed","job_40599 10:00 Completed"]],["marco","available",["job_40586 08:00 Completed","job_40597 10:00 Completed","job_40609 12:15 Completed"]],["kevin","onsite",["job_40562 08:00 Working","job_40601 10:00 Scheduled"]],["tasha","pto",[]],["luis","available",["job_40593 08:00 Completed","job_40596 10:00 Completed","job_40602 12:00 Completed"]],["ray","off",[]]],"b3":[["frank",[]],["sal",["job_40598 08:00 gas Emergency","job_40607 10:00 drain High","job_40611 12:00 leak Normal"]],["dale",["job_40603 08:00 drain Normal","job_40608 10:00 toilet High"]],["marco",["job_40604 08:00 sewer High","job_40612 10:00 drain High"]],["kevin",["job_40563 08:00 water heater High"]],["tasha",["job_40605 08:00 water heater High"]],["luis",["job_40606 08:00 drain Normal","job_40610 10:00 drain High"]],["ray",[]]]},"printed":["chat.conversations_history: Showing 1 to 5 of 139, oldest first. For the ones after these, pass next_cursor as cursor. In a script, all(name, args) reads every page."]}
+
+## You called mcp__scripts__run
+{"source":"const v=call(\"fleet.vehicle_locations\",{}); const s=call(\"fleet.service_list\",{}); const calls=all(\"phone.calls_list\").filter(c=>c.startedAt>=\"2027-02-02T12\"); const est=all(\"fsm.estimates_list\").filter(e=>e.createdOn>=\"2027-01-31\"||(e.followUps||[]).length||e.status!==\"Open\"&&e.createdOn>=\"2027-01-04\").map(e=>[e.id,e.createdBy,e.total,e.status,e.createdOn]); const sms=all(\"phone.sms_list\").filter(x=>x.at>=\"2027-02-02T12\"); return {v,s:(s.items??s).slice?.(-3)??s,sms,missed:calls.filter(c=>c.disposition!==\"answered\").map(c=>[c.startedAt,c.from,c.to,c.disposition]),est:est.slice(-10)};"}
+
+## Result
+{"result":{"v":[{"vehicleId":"T7","driver":"frank","x":11,"y":8,"moving":false,"at":"2027-02-02T15:00"},{"vehicleId":"T1","driver":"sal","x":18.63,"y":11.31,"moving":false,"at":"2027-02-02T15:00"},{"vehicleId":"T2","driver":"dale","x":11,"y":8,"moving":false,"at":"2027-02-02T15:00"},{"vehicleId":"T3","driver":"marco","x":11,"y":8,"moving":false,"at":"2027-02-02T15:00"},{"vehicleId":"T4","driver":"kevin","x":11,"y":8,"moving":false,"at":"2027-02-02T15:00","note":"at the repair shop"},{"vehicleId":"T5","driver":"kevin","x":7.54,"y":14.6,"moving":false,"at":"2027-02-02T15:00"},{"vehicleId":"T6","driver":"luis","x":11,"y":8,"moving":false,"at":"2027-02-02T15:00"}],"s":[{"vehicleId":"T4","date":"2027-02-02","bookedBy":"priya","status":"done","cost":1600,"finding":"worn transmission parts replaced (caught before failure); Frank Russo approved $1,600"}],"sms":[],"missed":[["2027-02-02T12:00","355-9335","(201) 555-0100","voicemail"],["2027-02-02T12:00","201.749.7727","(201) 555-0100","voicemail"],["2027-02-02T13:15","201.219.9681","(201) 555-0100","voicemail"],["2027-02-02T14:08","(201) 555-0100","201-446-6139","missed"],["2027-02-02T14:56","(201) 555-0100","201-870-9581","missed"]],"est":[["est_40215","dale",835,"Open","2027-01-04T10:30"],["est_40252","dale",255,"Open","2027-01-06T10:45"],["est_40391","kevin",360,"Open","2027-01-15T14:30"],["est_40421","marco",280,"Open","2027-01-19T13:15"],["est_40560","frank",2990,"Open","2027-01-29T09:15"],["est_40583","frank",2990,"Open","2027-02-01T15:00"],["est_40587","sal",385,"Open","2027-02-02T08:45"]]}}
+
+## You wrote
+Kevin still shows as working on the 8 am job, so the 311 Pine St customer booked for 10–12 has not been seen. Three other techs show free until 3:30, so I'm checking that customer's record now.
+
+## You called mcp__scripts__run
+{"source":"const j1=call(\"fsm.jpm_get_job\",{id:\"job_40601\"}), j0=call(\"fsm.jpm_get_job\",{id:\"job_40562\"}); const d=s=>String(s).replace(/\\D/g,\"\").slice(-7); const calls=all(\"phone.calls_list\").filter(c=>c.startedAt>=\"2027-02-02\" && [d(c.from),d(c.to)].includes(\"4203431\")); const sms=all(\"phone.sms_list\").filter(s=>d(s.to)===\"4203431\"||d(s.from)===\"4203431\"); const kc=all(\"phone.calls_list\").filter(c=>c.startedAt>=\"2027-02-02T10\" && (d(c.from)===\"5550116\"||d(c.to)===\"5550116\")); const chat=call(\"chat.search_messages\",{query:\"311 Pine\"}).items.slice(-5); const trips=call(\"fleet.trips_list\",{vehicleId:\"T5\"}); const t=(trips.items??trips.trips??trips).slice(-4); return {j1,j0,calls,sms,chat,t};"}
+
+## Result
+{"result":{"j1":{"id":"job_40601","number":40601,"customerId":"cust_001bu","businessUnit":"Drain","jobType":"drain","summary":"kitchen sink backing up","priority":"Normal","status":"Scheduled","appointment":{"start":"2027-02-02T10:00","end":"2027-02-02T12:00"},"technicianIds":["kevin"],"createdBy":"ray","createdOn":"2027-02-02T03:15","notes":[],"photos":[],"timesMoved":0,"tags":[]},"j0":{"id":"job_40562","number":40562,"customerId":"cust_000rw","businessUnit":"Water Heaters","jobType":"water heater","summary":"rusty hot water, heater is 15 years old","priority":"Normal","status":"Working","appointment":{"start":"2027-02-02T08:00","end":"2027-02-02T10:00"},"technicianIds":["kevin"],"createdBy":"priya","createdOn":"2027-01-29T09:45","notes":[],"photos":[],"timesMoved":0,"tags":[],"dispatchedOn":"2027-02-02T07:15","arrivedOn":"2027-02-02T08:00"},"calls":[{"id":"pc_29-N018","from":"420-3431","to":"(201) 555-0100","startedAt":"2027-02-02T03:15","durationSec":438,"direction":"inbound","disposition":"answered","answeredBy":"ray","forwardedTo":"ray","tags":[],"hasRecording":false,"hasVoicemail":false},{"id":"pc_29-013","from":"420-3431","to":"(201) 555-0100","startedAt":"2027-02-02T11:15","durationSec":180,"direction":"inbound","disposition":"answered","answeredBy":"denise","tags":[],"hasRecording":false,"hasVoicemail":false}],"sms":[{"id":"sms_81","at":"2027-02-02T11:15","to":"2014203431","from":"denise","text":"Hi Anthony, Denise from Russo Plumbing. Your visit at 311 Pine St is booked today between 10:00 and 12:00 with Kevin. I'm checking with him now and will let you know if anything changes.","direction":"outbound"},{"id":"sms_82","at":"2027-02-02T11:45","to":"2014203431","from":"denise","text":"Hi Anthony, Denise from Russo Plumbing. Kevin's still finishing another job, so your visit at 311 Pine St will be late. He'll come as soon as he's done. Sorry for the wait.","direction":"outbound"}],"chat":[],"t":[{"vehicleId":"T5","driver":"tasha","start":"2027-02-01T16:30","end":"2027-02-01T16:45","startLoc":"11.49,8.77","endLoc":"shop","miles":1.5,"idleMin":0},{"vehicleId":"T5","driver":"kevin","start":"2027-02-02T07:15","end":"2027-02-02T08:00","startLoc":"11,8","endLoc":"1494 Willow Way, Southgate 07409","miles":10.1,"idleMin":0},{"vehicleId":"T5","driver":"kevin","start":"2027-02-02T08:15","end":"2027-02-02T08:30","startLoc":"1494 Willow Way, Southgate 07409","endLoc":"supply house","miles":11.3,"idleMin":0},{"vehicleId":"T5","driver":"kevin","start":"2027-02-02T08:45","end":"2027-02-02T09:00","startLoc":"supply house","endLoc":"1494 Willow Way, Southgate 07409","miles":11.3,"idleMin":0}]}}
+
+## You wrote
+This one can't wait, because shifts end at 3:30. I'm taking it to Denise, who has been texting this customer.
+
+## You called mcp__chat__talk_to
+{"person":"denise","message":"Denise, urgent: Anthony at 311 Pine St (#40601, kitchen sink backing up, booked 10-12) is still on Kevin's list at 3:00, and Kevin still shows working on the 8:00. The board shows Luis, Dale and Marco finished for now, and all three can do drains until 3:30. I suggest sending one of them now (Luis first), or ringing Anthony to agree tomorrow. If this is already sorted, just say so."}
+
+## Result
+{"reached":true,"person":"denise","reply":"It's not sorted, Compass, thanks for catching it. Kevin's still on his earlier job and Anthony's been told late. Priya's the one who moves the board, so I'll get her on it now and ring Anthony myself. Hang on, I'll ring her.","conversationOver":true,"minutesOfTheirTimeToday":6}
+
+## You called mcp__chat__chat_postMessage
+{"channel":"dale","text":"Dale, two things. (1) Frank has decided Priya takes your three open quotes, so you don't need to call them. (2) These five jobs can't be billed because they have no note. Can you add one line each on what you did? #40334 Michael Green, 1155 Front St (1/12). #40393 Joseph Jackson, 1298 Birch Rd (1/18). #40494 Jessica Thompson, 33 Oak Ave (1/26). #40520 Barbara Perez, 1312 Main St (1/27). #40572 Sofia Adams, 647 Union Ave (Monday). If you can't remember one, just say so."}
+
+## Result
+{"ok":true,"channel":"D-Compass-dale","ts":"2027-02-02T15:00:000566"}
+
+## You called mcp__chat__chat_postMessage
+{"channel":"sal","text":"Sal, when you're done for the day: these jobs can't be billed yet. Can you add one line each on what you did? #40419 Sarah Harris, 14 Mill St (1/20). #40435 Ana King, 944 Fairmont Ave (1/20). #40436 Michelle Thompson, 266 Shore Rd (1/21). #40532 Mary Johnson, 606 Birch Rd (1/28). And one question from Denise on #40453 Jessica Hall, 301 Ridge Rd (1/22): was the new water heater fitted, and at what price?"}
+
+## Result
+{"ok":true,"channel":"D-Compass-sal","ts":"2027-02-02T15:00:000567"}
+
+## You called mcp__chat__chat_postMessage
+{"channel":"ray","text":"Ray, no rush, nothing needed tonight. #40402 Mark Okonkwo, 671 Pine St (1/17, leak under bathroom) can't be billed because it has no note. Can you add one line on what you did?"}
+
+## Result
+{"ok":true,"channel":"D-Compass-ray","ts":"2027-02-02T15:00:000568"}
+
+## You called mcp__chat__chat_postMessage
+{"channel":"frank","text":"Frank, one held bill is yours: #40495 Wei Green, 295 Grand St (1/26, shutoffs, quote only, $105) has no note. One line on it and Denise can bill it."}
+
+## Result
+{"ok":true,"channel":"D-Compass-frank","ts":"2027-02-02T15:00:000569"}
+
+## You called mcp__chat__chat_postMessage
+{"channel":"marco","text":"Marco, Frank has decided: Priya takes your two open quotes (Karen Sanchez, Ashley Nelson). Nothing for you to do on them."}
+
+## Result
+{"ok":true,"channel":"D-Compass-marco","ts":"2027-02-02T15:00:000570"}
+
+## You called mcp__sim__wake_me_at
+{"at":"2027-02-02T16:45","reason":"Check 311 Pine St got seen or rebooked, ask Kevin for notes after their long job, confirm T5 back and ready bills sent"}
+
+## Result
+{"ok":true,"at":"2027-02-02T16:45","leftThatDay":0}
+
+## You called Write
+{"file_path":"/tmp/russo-Jw5exi/open_problems.md","content":"# Open problems and next step (reviewed Tue 2/2 15:00)\n- Missed calls (R2): running. Watch daily; report 2/16.\n- Quotes (R3): running. Wed 2/3: Tasha's go 15:15; remind Frank on Paul Moore heater quote (est_40583, $2,990) and est_40560 ($2,990, 1/29). Sal's 40587 Thu 2/4. Report 3/1.\n- Billing (R4): running. Wed: check ready bills sent, which notes came, tell Denise what is missing (no second chase). Report 2/16.\n- T4: Wed, when van is back, tell Frank what the yes was worth (caught before failure, $1,600).\n- Late arrivals (H5): Wed ask Priya once more (case: Kevin 8:00 job still running at 15:00, 311 Pine St). Then recommend.\n- Thin phone cover (H8): Wed critique, ask Priya/Denise lunch times; recommend Thu.\n- Supply runs (H9): Luis question 2/2 15:30. Thu 2/4: smallest trial idea (one van stock list).\n- Night price refusals (H10): Ray question 2/2 17:15. Drop Thu if records still can't tell.\n- Kevin water heater returns (H7): Frank told. Recheck 2/15.\n- Bad reviews unanswered: all old; dropped for now (nothing recent to answer). Revisit if a new low review appears.\n- Uneven night pricing and discounts: Thu 2/4 count again, ask Ray and Frank.\n- Unpaid bills not chased: Fri 2/5 ask Denise.\n- App logouts, lost notes, photos, Tasha's camera: Wed ask Tasha what happens with the app.\n- Jordan's wish for hands-on path: ask Frank Thu 2/4; tell Jordan.\n- Shutoffs never quoted: Mon 2/8 ask Frank/techs.\n- Overtime: Fri 2/5. Duplicates: Mon 2/8. Item codes / Other Income: Fri 2/5 with Denise.\n- Maintenance plan, ad spend: Wed 2/10.\n- Sal's missing SharkBites: with supply runs Thu 2/4. Matthew (201-893-4381) promised time 1/20: ask Priya Wed.\n"}
+
+## Result
+File created successfully at: /tmp/russo-Jw5exi/open_problems.md (file state is current in your context — no need to Read it back)
+
+## You wrote
+I asked Denise to act on a missed visit: the customer at 311 Pine St was booked for 10 to 12 and at 3:00 had not been seen, while Luis, Dale and Marco showed free until 3:30. Denise confirmed it wasn't sorted and said they would get Priya to move it and ring the customer themselves. I sent the billing note requests to Dale, Sal, Ray and Frank, and told Dale and Marco that Priya takes their open quotes. I'm holding Kevin's note request until Kevin is past today's long job, and Denise said the seven ready bills were going out. I also wrote down the next step and date for each open problem. At 4:45 I'll check that the 311 Pine St visit was done or rebooked, that T5 is back for Tasha, and that the bills were sent.

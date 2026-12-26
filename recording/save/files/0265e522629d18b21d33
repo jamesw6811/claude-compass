@@ -1,0 +1,61 @@
+## Woken with
+It is Tue 2027-02-09T15:00 (simulated). Check-in reason: scheduled.
+
+What's new since your last check-in:
+- message from marco in D-Compass-marco: "Restock once a week would help. Most run-outs are 1/2 and 3/4 inch compression fittings, supply lines, and wax rings. 'Recommend replacing shutoffs' is a standard line in the notes, not a price. I'm not quoting it."
+
+
+Do what's worth doing now, then end with a one-paragraph summary of what you did and why.
+
+## You wrote
+Marco agrees a weekly van restock would help, and confirms the shut-off line is standard wording, so I'll drop shut-off quoting. Now the afternoon checks: the Ashley Lee job, billing, and the supply-run numbers.
+
+## You called ToolSearch
+{"query":"select:mcp__conjectures__get,mcp__conjectures__update,mcp__conjectures__critique,mcp__conjectures__list,mcp__initiatives__recommend,mcp__initiatives__line_up","max_results":6}
+
+## Result
+
+
+
+
+
+
+
+## You called mcp__scripts__run
+{"source":"const inv=all(\"fsm.accounting_list_invoices\",{});\nconst trips=all(\"fleet.trips_list\",{from:\"2027-01-04\",to:\"2027-02-09\"});\nconst s={};for(const t of trips.filter(t=>/supply/i.test(t.endLoc))){const w=t.start<\"2027-01-23\"?\"w1\":\"all\";s[t.driver]=s[t.driver]||{n:0,days:{}};s[t.driver].n++;s[t.driver].days[t.start.slice(0,10)]=1;}\nconst trip2={};for(const k in s)trip2[k]=s[k].n;\nconst by={};const trb=[\"marco\",\"luis\"];\nfor(const d of trb){const l=trips.filter(t=>t.driver===d);let n=0,min=0,miles=0;for(let i=0;i<l.length;i++){if(/supply/i.test(l[i].endLoc)){n++;const out=l[i],back=l[i+1];min+=(Date.parse(out.end+\"Z\")-Date.parse(out.start+\"Z\"))/6e4;miles+=out.miles;if(back&&back.startLoc===\"supply house\"&&back.start.slice(0,10)===out.start.slice(0,10)){min+=(Date.parse(back.end+\"Z\")-Date.parse(out.start+\"Z\"))/6e4-(Date.parse(out.end+\"Z\")-Date.parse(out.start+\"Z\"))/6e4;miles+=back.miles;}}}by[d]={n,hours:Math.round(min/6)/10,miles:Math.round(miles)}}\nconst recent={};for(const d of trb){recent[d]=trips.filter(t=>t.driver===d&&/supply/i.test(t.endLoc)).map(t=>t.start.slice(5,10))}\nreturn {trip2,by,recent,g:[\"40694\"].map(n=>{const j=call(\"fsm.jpm_get_job\",{id:\"job_\"+n});return [j.status,j.notes,j.technicianIds]}),lee:call(\"phone.calls_list\",{from:\"2027-02-09T12:00\"}).items.filter(c=>(c.to+c.from).match(/534.?6668/)).map(c=>c.startedAt+\" \"+c.disposition+\" \"+c.answeredBy),\ndrafts:inv.filter(i=>i.status===\"Draft\").map(i=>[i.jobId.slice(4),i.total,(call(\"fsm.jpm_get_job\",{id:i.jobId}).notes||[]).length]),\ntoday:all(\"fsm.jpm_list_jobs\",{from:\"2027-02-09\",to:\"2027-02-09\"}).filter(j=>j.status===\"Completed\"&&!(j.notes||[]).length).map(j=>[j.number,j.technicianIds,j.appointment.end]),\nch:[\"denise\",\"priya\",\"tasha\",\"frank\"].map(u=>[u,call(\"chat.conversations_history\",{channel:\"D-Compass-\"+u}).items.filter(m=>m.ts>\"2027-02-09T13:30\"&&m.user!==\"app:board-heads-up\").map(m=>m.ts.slice(11,16)+\" \"+m.user+\": \"+m.text)])};"}
+
+## Result
+{"result":{"trip2":{"frank":6,"sal":15,"tasha":10,"luis":11,"dale":11,"kevin":3,"marco":4},"by":{"marco":{"n":4,"hours":3,"miles":56},"luis":{"n":11,"hours":8.3,"miles":175}},"recent":{"marco":["01-15","01-22","02-02","02-03"],"luis":["01-06","01-07","01-07","01-11","01-13","01-14","01-15","01-20","01-25","01-26","01-29"]},"g":[["Hold",[],["sal"]]],"lee":["2027-02-09T14:15 answered priya"],"drafts":[["40334",755,0],["40393",595,0],["40419",385,0],["40399",2990,0],["40435",255,0],["40436",255,0],["40448",280,0],["40532",255,0],["40630",550,0],["40664",105,0],["40693",280,0],["40697",655,1]],"today":[[40691,["frank"],"2027-02-09T10:00"],[40693,["sal"],"2027-02-09T14:00"]],"ch":[["denise",["13:30 Compass: Denise, two short ones when you have a minute. (1) Three bills from early January are still unpaid: Lisa Cohen $385 (#40242), Thomas Sanchez $835 (#40301), Jessica Baker $510 (#40312). Do you chase these, and what gets in the way? (2) The board warnings about double bookings and late techs: useful, too many, or neither, from what you see?"]],["priya",[]],["tasha",[]],["frank",[]]]}}
+
+## You called mcp__scripts__run
+{"source":"return [\"40664\",\"40693\",\"40697\"].map(n=>{const j=call(\"fsm.jpm_get_job\",{id:\"job_\"+n});const c=call(\"fsm.crm_get_customer\",{id:j.customerId});return [n,c.name,j.summary,j.status,j.technicianIds,j.appointment.start]});"}
+
+## Result
+{"result":[["40664","Betty Nguyen","not sure what's wrong, noise in wall","Completed",["sal"],"2027-02-08T12:00"],["40693","Mark Green","toilet keeps running","Completed",["sal"],"2027-02-09T12:00"],["40697","Sandra Kowalczyk","toilet rocking and leaking at base","Completed",["tasha"],"2027-02-09T12:00"]]}
+
+## You called mcp__chat__chat_postMessage
+{"channel":"sal","text":"Sal, two things before you head off. (1) Two jobs need a note before they can be billed: #40664 Betty Nguyen (Mon, noise in wall) and #40693 Mark Green (today, running toilet). A line each is enough. (2) Marco and Luis say a weekly top-up of their vans from a set list would cut supply-house runs. Would it help you, and which two or three parts run out most?"}
+
+## Result
+{"ok":true,"channel":"D-Compass-sal","ts":"2027-02-09T15:00:000924"}
+
+## You called mcp__chat__chat_postMessage
+{"channel":"denise","text":"Denise, billing for today: #40697 (Sandra Kowalczyk, $655) has its note and is ready. New and held for a note: Sal's #40664 ($105) and #40693 ($280); I've asked Sal once. The older nine are unchanged."}
+
+## Result
+{"ok":true,"channel":"D-Compass-denise","ts":"2027-02-09T15:00:000925"}
+
+## You called mcp__conjectures__get
+{"id":"H9"}
+
+## Result
+{"id":"H9","createdAt":"2027-02-02T07:00","statement":"Supply-house trips during jobs cost the shop many technician hours, often for parts that could have been on the van.","confidence":0.85,"status":"supported","unknowns":[],"critiques":[{"at":"2027-02-03T15:00","claim":"Supply-house trips during jobs cost the shop many technician hours, often for parts that could have been on the van.","text":"The time cost is well supported. The \"could have been on the van\" part mostly isn't.\n\n**Checked**\n- GPS shows 52 supply-house trips from January 4 to February 3, 2027. All fell inside a job and returned to the same address.\n- Each took 45 minutes, for 39 technician hours. That is about 5% of 751 on-job hours.\n- Jobs with a run averaged longer for drains (116 vs 78 minutes), fixtures (124 vs 83) and leaks (144 vs 111).\n\n**The weak part**\n- Only 22 of the 52 job notes mention the supply house.\n- The few parts named include a disposal and shower cartridges. These might be model-specific.\n- Some leak repairs used pipe and couplings, which normally should be stocked. The notes don't always say that was the part fetched.\n- Several drain notes report a fetched part, though the work was only clearing a clog. One says nothing new was fitted.\n- Water heater runs may be for items no van carries.\n- I found no van stock list. Ask technicians what each run was for and whether it's normally carried.\n\n**Importance:** some. It uses capacity and can delay later customers; Tasha reported running late after one run. Flat-rate billing means the hours aren't automatically lost revenue.\n\nI found no handbook page or fix. My chat searches were narrow. These records are dated after today's stated date, December 25, 2026.\n\nVerdict: holds up in part","verdict":"holds up in part"}],"evidence":[{"at":"2027-02-04T16:00","direction":"for","what":"Marco: supply-house runs are usually for fittings or a valve Marco ran out of","source":"Marco, chat Thu 2/4","basis":"interpretation"},{"at":"2027-02-04T16:00","direction":"for","what":"Luis: cable heads, nozzles, a few fittings and couplings, sometimes a drain snake head","source":"Luis, chat earlier this week","basis":"interpretation"}],"history":[{"at":"2027-02-02T07:00","confidence":0.5,"status":"open"},{"at":"2027-02-02T07:00","confidence":0.85,"status":"supported","note":"I17: hours real (46 runs, 34.5 h, about $1,240 wages in 4 weeks). Van stock as the fix is unproven; parts mostly not recorded."},{"at":"2027-02-04T16:00","confidence":0.85,"status":"supported"}]}
+
+## You called Edit
+{"replace_all":false,"file_path":"/tmp/russo-Jw5exi/open_problems.md","old_string":"  * Mon 12:45 (2nd reply): Frank says keep holding;","new_string":"  * TUE 15:00: Shutoff quoting DROPPED (Marco + Dale: standard note line, not a price). Marco: fittings 1/2+3/4 compression, supply lines, wax rings. Asked Sal restock + notes 40664/40693. WED AM FIRST: unstudied topic; ask Denise who could order/top up vans (and her 13:30 answers); ask Sal if no reply; note Luis has NO supply trips since 1/29 (check all techs Feb) before claiming; reword H9, critique, recommend ~13:00. Send app details to support (Marco: company Android tablet, wifi mostly). Ashley Lee: Priya spoke 14:15; #40694 still Hold, check Wed.\n  * Mon 12:45 (2nd reply): Frank says keep holding;"}
+
+## Result
+The file /tmp/russo-Jw5exi/open_problems.md has been updated successfully. (file state is current in your context — no need to Read it back)
+
+## You wrote
+Marco agreed that a weekly van restock would help and confirmed the shut-off line is standard wording, so I dropped the idea of quoting shut-offs. I asked Sal for two missing job notes and whether a restock would help, and sent Denise the billing list: one bill worth $655 is ready and two more are held for Sal's notes. Priya spoke with someone on Ashley Lee's number at 2:15, and the gas job is still on hold, so I will check it again tomorrow. Before I put the restock trial to Frank, I need to hear from Denise on who could handle the top-up, and to check why the records show no supply-house trips for Luis since January 29.

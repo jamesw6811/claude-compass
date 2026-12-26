@@ -1,0 +1,35 @@
+## Woken with
+It is Thu 2027-02-25T15:45 (simulated). Check-in reason: you asked to be woken: Did Priya handle tomorrow's emergencies (40937, 40938) and 8:00 double bookings? If not, tell Frank/Denise.
+
+What's new since your last check-in:
+- message from app:board-heads-up in D-Compass-priya: "Marco is still at 1363 Lake Dr (#40929). Not yet at #40939: Thomas Murphy, 76 Spruce Ct, window 14:00 to 16:00, (201) 964-7575. Ring them or move it?
+Frank is still at 1497 Harbor St (#40932). Not yet at #40940: Raj Allen, 76 Elm St, window 14:00 to 16:00, 615-5750. Ring them or move it?
+Clash: Dale, Fri 2/26. #40944 Steveen O'Brien (8:00 to 10:00) overlaps #40938 Barbara Walker (8:00 to 10:00). For #40944: Open: Dale, 10:00 to 12:00."
+- 1 other new chat messages in the shared channels
+
+
+Do what's worth doing now, then end with a one-paragraph summary of what you did and why.
+
+## You called mcp__scripts__run
+{"source":"return {dm:[\"D-Compass-priya\",\"C-general\",\"C-dispatch\",\"C-techs\",\"C-office\"].map(ch=>[ch,call(\"chat.conversations_history\",{channel:ch,oldest:'2027-02-25T13:00'}).items.map(m=>[m.ts,m.user,m.text])]),j:[\"job_40937\",\"job_40938\",\"job_40944\",\"job_40900\",\"job_40935\",\"job_40939\",\"job_40940\"].map(id=>{const x=call(\"fsm.jpm_get_job\",{id});return [x.number,x.status,x.appointment.start,x.technicianIds]}),calls:all(\"phone.calls_list\",{from:'2027-02-25T15:00'}).map(c=>[c.startedAt.slice(11),c.direction,c.from,c.to,c.disposition,c.answeredBy])}"}
+
+## Result
+{"result":{"dm":[["D-Compass-priya",[["2027-02-25T13:00:001756","app:board-heads-up","Dale is still at 1480 Summit Ave (#40923). Not yet at #40931: Sarah Young, 757 Shore Rd, window 12:00 to 14:00, 2014043926. Ring them or move it? Open: Luis, same time.\nKevin is still at 763 Main St (#40901). Not yet at #40932: David Novak, 1497 Harbor St, window 12:00 to 14:00, 201-934-3597. Ring them or move it? Open: Frank, same time."],["2027-02-25T15:00:001762","Compass","Priya, two things on tomorrow before you go.\n1. Booked for tomorrow but marked emergency: #40937 Nancy Gonzalez, red-tagged boiler (201-471-9770), and #40938 Barbara Walker, water meter leak (201-637-9646). Can both wait? If Barbara's can't, Ray does leaks tonight. A boiler needs Frank, Sal or Marco.\n2. At 8:00 Friday, Dale has two (#40938, #40944) and Tasha has two (#40900, #40935). Possible fix: Dmmitri Thomas's leak (#40935) to Frank, who shows nothing booked Friday and does leaks, and Steveen O'Brien's toilet (#40944) to Dale at 10:00."],["2027-02-25T15:00:001763","app:board-heads-up","Marco is still at 1363 Lake Dr (#40929). Not yet at #40939: Thomas Murphy, 76 Spruce Ct, window 14:00 to 16:00, (201) 964-7575. Ring them or move it?\nFrank is still at 1497 Harbor St (#40932). Not yet at #40940: Raj Allen, 76 Elm St, window 14:00 to 16:00, 615-5750. Ring them or move it?\nClash: Dale, Fri 2/26. #40944 Steveen O'Brien (8:00 to 10:00) overlaps #40938 Barbara Walker (8:00 to 10:00). For #40944: Open: Dale, 10:00 to 12:00."]]],["C-general",[]],["C-dispatch",[["2027-02-25T15:15:001768","marco","Sandra Adams done, took a bit longer, lunch ran late. Thomas Murphy 76 Spruce Ct is next, heading there now. Running behind."]]],["C-techs",[]],["C-office",[]]],"j":[[40937,"Scheduled","2027-02-26T08:00",["marco"]],[40938,"Scheduled","2027-02-26T08:00",["dale"]],[40944,"Scheduled","2027-02-26T08:00",["dale"]],[40900,"Scheduled","2027-02-26T08:00",["tasha"]],[40935,"Scheduled","2027-02-26T08:00",["tasha"]],[40939,"Dispatched","2027-02-25T14:00",["marco"]],[40940,"Scheduled","2027-02-25T14:00",["frank"]]],"calls":[["15:05","outbound","(201) 555-0100","+1 201 615 5750","answered","priya"],["15:05","outbound","(201) 555-0100","947-6259","missed","kevin"],["15:15","inbound","201-871-8134","(201) 555-0100","answered","priya"],["15:20","outbound","(201) 555-0100","2016155750","answered","priya"],["15:35","outbound","(201) 555-0100","+1 201 964 7575","answered","priya"],["15:35","outbound","(201) 555-0100","201.615.5750","answered","denise"]]}}
+
+## You wrote
+Priya is still working through today's late visits, and Friday's bookings haven't changed. I'm passing it to Denise, who works until 16:30.
+
+## You called mcp__chat__chat_postMessage
+{"channel":"denise","text":"Denise, I sent this to Priya at 15:00, no answer yet and Priya is off at 16:00. Could you pick it up if Priya can't?\n1. #40938 Barbara Walker, water meter leak (201-637-9646), and #40937 Nancy Gonzalez, red-tagged boiler (201-471-9770), are marked emergency but booked tomorrow 8:00. A quick call to check both can wait. Ray does leaks tonight; a boiler needs Frank, Sal or Marco.\n2. Tomorrow 8:00 Dale has two (#40938, #40944) and Tasha two (#40900, #40935). Dale's #40944 could go to 10:00, and #40935 to Frank, who shows nothing Friday."}
+
+## Result
+{"ok":true,"channel":"D-Compass-denise","ts":"2027-02-25T15:45:001778"}
+
+## You called Edit
+{"replace_all":false,"file_path":"/tmp/russo-Jw5exi/open_problems.md","old_string":"  * Mon 12:45 (2nd reply):","new_string":"  * THU 15:45: asked Denise to take Fri 8:00 doubles + 40937/40938 check. FRI 07:00 FIRST: board; if still doubled or unchecked, tell Frank.\n  * Mon 12:45 (2nd reply):"}
+
+## Result
+The file /tmp/russo-Jw5exi/open_problems.md has been updated successfully. (file state is current in your context — no need to Read it back)
+
+## You wrote
+Priya was working through today's late visits, and Friday's bookings hadn't changed, so I asked Denise to take it over if Priya can't before leaving at 16:00. That covers the double bookings for Dale and Tasha at 8:00 and a quick call to check that the two emergencies booked for tomorrow can wait. I moved no jobs. At 7:00 tomorrow I'll check the board first and tell Frank if anything is still unresolved.

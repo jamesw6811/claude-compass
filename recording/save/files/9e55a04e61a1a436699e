@@ -1,0 +1,44 @@
+## Woken with
+It is Fri 2027-03-05T08:30 (simulated). Check-in reason: you asked to be woken: Did Frank OK the two gas jobs after confirmation; Joshua and Barbara rung; Mei's hot water; Millbrook for #40712.
+
+What's new since your last check-in:
+(nothing flagged)
+
+
+Do what's worth doing now, then end with a one-paragraph summary of what you did and why.
+
+## You called mcp__scripts__run
+{"source":"const h=n=>all(\"chat.conversations_history\",{channel:n,oldest:\"2027-03-05T07:46\"}).map(x=>[x.ts,x.user,x.text]);\nconst calls=all(\"phone.calls_list\").filter(x=>x.startedAt>='2027-03-05T07:30');\nreturn {f:h('D-Compass-frank'),p:h('D-Compass-priya'),m:h('D-Compass-marco'),dn:h('D-Compass-denise'),g:h('C-general'),di:h('C-dispatch'),\ncalls:calls.map(x=>[x.startedAt,x.direction,x.from,x.to,x.answeredBy,x.disposition]),\nsms:all(\"phone.sms_list\").filter(s=>s.at>='2027-03-05T07:30').map(s=>[s.at,s.to,s.from,s.text]),\ncust:all(\"fsm.crm_list_customers\").filter(c=>['cust_0018m','cust_000me','cust_0017e','cust_0005b'].includes(c.id)).map(c=>[c.id,c.notes.slice(-400)]),\nb:call(\"fsm.dispatch_board\",{date:\"2027-03-05\"}).technicians.filter(t=>['frank','marco','sal'].includes(t.id)),\nj:all(\"fsm.jpm_list_jobs\").filter(j=>[40712,41034,41059,41069].includes(+j.number)).map(j=>[j.number,j.status,j.appointment?.start,j.technicianIds,j.notes.slice(-2)])};"}
+
+## Result
+{"result":{"f":[],"p":[],"m":[],"dn":[],"g":[],"di":[],"calls":[["2027-03-05T07:30","inbound","(201) 323-8429","(201) 555-0100","priya","answered"],["2027-03-05T07:30","inbound","201-455-1642","(201) 555-0100",null,"voicemail"],["2027-03-05T07:50","outbound","(201) 555-0100","2016682437","priya","answered"],["2027-03-05T07:53","outbound","(201) 555-0100","2016687834","priya","answered"],["2027-03-05T08:00","inbound","201-732-2503","(201) 555-0100","priya","answered"],["2027-03-05T08:00","inbound","(201) 740-4290","(201) 555-0100","denise","answered"]],"sms":[],"cust":[["cust_0005b","pays by check"],["cust_000me","wh in crawlspace"],["cust_0017e"," 08:45 that we're waiting on the gas go-ahead. | 2027-03-04 1191 Pine St, (201) 668-2437. Boiler red-tagged by gas company, no heat. Gas job, not booked: waiting on Frank's go-ahead. Taken Thu 03-04 08:15. | 2027-03-04 3:05 Thu 03-04 spoke to Barbara. Warm enough tonight with blankets, kids bundled up. Happy for tomorrow (Fri) from 10:00, not locked until gas go-ahead. Wants a call once confirmed."],["cust_0018m","2027-03-04 10:15 Thu 03-04 spoke to Joshua. No heat (red-tagged boiler), managing on space heaters, says not in danger. Told him Fri 08:00 with Marco, not locked, waiting on Frank's gas go-ahead. He wants to know by when if it slips past Friday; will ring the moment it's confirmed."]],"b":[{"id":"frank","name":"Frank Russo","hours":"Mon Tue Wed Thu Fri 07:00-17:00","jobTypes":["gas","water_heater","leak","diagnostic"],"status":"onsite","appointments":[{"jobId":"job_41059","start":"2027-03-05T08:00","end":"2027-03-05T10:00","status":"Working","priority":"Normal","jobType":"water heater","address":"927 Summit Ave, East Ridge 07405"}]},{"id":"sal","name":"Sal Moretti","hours":"Mon Tue Wed Thu Fri 07:00-15:30","jobTypes":["maintenance","drain","leak","toilet","fixture","water_heater","frozen_pipe","sewer","gas","diagnostic"],"status":"onsite","appointments":[{"jobId":"job_41047","start":"2027-03-05T08:00","end":"2027-03-05T10:00","status":"Working","priority":"Normal","jobType":"leak","address":"1456 Harbor St, Lakeview 07411"},{"jobId":"job_40712","start":"2027-03-05T12:00","end":"2027-03-05T14:00","status":"Scheduled","priority":"Emergency","jobType":"gas","address":"1078 Fairmont Ave, Fairmont 07413"}]},{"id":"marco","name":"Marco Reyes","hours":"Mon Tue Wed Thu Fri 07:00-15:30","jobTypes":["maintenance","drain","leak","toilet","fixture","water_heater","frozen_pipe","sewer","gas","diagnostic"],"status":"available","held":[{"start":"2027-03-05T10:00","why":"Barbara Thompson 1191 Pine St, gas boiler, pending Frank's go-ahead"}],"appointments":[{"jobId":"job_41034","start":"2027-03-05T08:00","end":"2027-03-05T10:00","status":"Scheduled","priority":"Normal","jobType":"gas","address":"987 Summit Ave, East Ridge 07405"},{"jobId":"job_41069","start":"2027-03-05T10:00","end":"2027-03-05T12:00","status":"Scheduled","priority":"Emergency","jobType":"gas","address":"1191 Pine St, Southgate 07409"},{"jobId":"job_41064","start":"2027-03-05T12:00","end":"2027-03-05T14:00","status":"Scheduled","priority":"High","jobType":"fixture","address":"385 Union Ave, Old Town 07407"}]}],"j":[[40712,"Scheduled","2027-03-05T12:00",["sal"],[{"by":"sal","on":"2027-03-01T08:30","text":"Flex connector leak repaired, held under use, tested OK 3/1. Gas red tag still waiting on Millbrook to clear. Not billed, left open."},{"by":"sal","on":"2027-03-02T10:15","text":"Flex connector leak repaired, held under use, tested OK 3/2. Gas red tag still waiting on Millbrook to clear. Not billed, left open."}]],[41034,"Scheduled","2027-03-05T08:00",["marco"],[]],[41059,"Working","2027-03-05T08:00",["frank"],[]],[41069,"Scheduled","2027-03-05T10:00",["marco"],[]]]}}
+
+## You wrote
+Priya rang both Barbara and Joshua before 8:00. I see no OK from Frank, and Marco's status is still "available", so I'm checking with Marco whether Frank has come back.
+
+## You called mcp__chat__talk_to
+{"person":"marco","message":"Marco, has Frank given you the OK for Joshua or Barbara? Nothing shows on my side."}
+
+## Result
+{"reached":true,"person":"marco","reply":"No, Compass, nothing from Frank yet. I rang him about quarter past eight and he didn't pick up, he's on a job. I left him a text saying I'm holding both Joshua and Barbara and not going near either gas job until he says so. Priya sent him the confirmation that both show as gas, so it's sitting with him now. I'm staying put till I hear, I'm not going out on my own call.","conversationOver":true,"minutesOfTheirTimeToday":9}
+
+## You called mcp__chat__talk_to
+{"person":"frank","message":"Frank, the one thing left is your OK. Priya has checked: Joshua (#41034) and Barbara (#41069) both show as gas work with Marco. Marco is waiting and hasn't gone to either. Joshua's 8:00 slot is already running and Barbara is at 10:00. OK for Marco to go to both?"}
+
+## Result
+{"reached":false,"person":"frank","why":"Frank is on a job with a customer","message":"left in their chat, and they'll see it when they next look"}
+
+## You called mcp__sim__wake_me_at
+{"at":"2027-03-05T10:05","reason":"Frank finishes 927 Summit: OK on both gas jobs? Sal between jobs: Millbrook booked for Michelle 12:00?"}
+
+## Result
+{"ok":true,"at":"2027-03-05T10:15","leftThatDay":0}
+
+## You called Edit
+{"replace_all":false,"file_path":"/tmp/russo-Jw5exi/open_problems.md","old_string":"  * SUN 18:00: no gas VMs.","new_string":"  * FRI 3/5 08:30: system confirmed, Frank still no OK (on #41059), left him msg; Marco holding; both customers rung 7:50. 10:15 wake: Frank OK? Sal Millbrook for #40712 12:00; Nancy 201-455-1642 VM rung?\n  * SUN 18:00: no gas VMs."}
+
+## Result
+The file /tmp/russo-Jw5exi/open_problems.md has been updated successfully. (file state is current in your context — no need to Read it back)
+
+## You wrote
+Frank has not yet approved the gas work, so Marco is waiting and neither Joshua nor Barbara has been visited. Priya rang both before 8:00, and Marco says Priya has sent Frank the confirmation that both jobs show as gas work. Marco rang Frank at about 8:15 without an answer and left a text. I left Frank a short message saying that the OK is the only thing still needed, but Frank is on the hot water job at 927 Summit Ave until about 10:00. I set my last extra check for today at 10:15, to get Frank's answer and to ask Sal whether Millbrook is booked for Michelle's 12:00 visit.

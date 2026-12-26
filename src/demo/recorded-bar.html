@@ -1,0 +1,75 @@
+<div class="bar">
+  <a class="button" href="/explainer"><span aria-hidden="true">←</span>&nbsp;Back to Explainer</a>
+  <div class="say">
+    <b id="bar-title"></b>
+    <p id="bar-when"></p>
+  </div>
+  <span id="bar-steps" hidden
+    ><button data-by="-1" aria-label="Previous moment">‹</button
+    ><button data-by="1" aria-label="Next moment">›</button></span
+  >
+  <button id="bar-app" hidden></button>
+  <select id="bar-marks" aria-label="Go to a moment"></select
+  ><button class="go" id="bar-take">Take over as Frank</button>
+</div>
+/*TAKE_OVER*/
+<script>
+  {
+    const about = /*DATA*/ null,
+      el = id => document.getElementById(`bar-${id}`),
+      marks = el("marks"),
+      short = at => whenText(at).replace(/^(\w{3})\w*, (\w{3})\w* /, "$1, $2 ");
+    let story,
+      n = 0,
+      before = false;
+    marks.innerHTML = `<option value="">Go to a moment</option>${about.stories.map((s, a) => `<optgroup label="${s.title}">${s.moments.map((m, b) => `<option value="${a}/${b}">${m.what}</option>`).join("")}</optgroup>`).join("")}`;
+    const open = (a, b, app) => {
+      story = about.stories[a];
+      n = b;
+      show((app && story.moments[n].app?.view) || story.moments[n].view);
+      draw();
+    };
+    const draw = () => {
+      const m = story?.moments[n];
+      el("title").textContent = m ? m.what : "Recording of Russo Plumbing, a simulated company";
+      el("steps").hidden = !m;
+      el("app").hidden = !m?.app;
+      el("app").textContent = m?.app ? `See the app: ${m.app.name}` : "";
+      if (m) {
+        const [back, on] = el("steps").children;
+        back.disabled = !n;
+        on.disabled = n === story.moments.length - 1;
+      }
+      el("when").textContent = m
+        ? `${story.title}, ${n + 1} of ${story.moments.length}. ${short(m.at)}.`
+        : "You can open any page. Nothing you do here changes the recording. You can take over as Frank, the owner, at any time.";
+    };
+    marks.onchange = () => {
+      if (marks.value && D) open(...marks.value.split("/").map(Number));
+      marks.value = "";
+    };
+    el("steps").onclick = e => {
+      const b = e.target.closest("[data-by]");
+      if (b) open(about.stories.indexOf(story), n + +b.dataset.by);
+    };
+    el("app").onclick = () => show(story.moments[n].app.view);
+    el("take").onclick = () => {
+      setPlay(false);
+      takeOver(new Date(Date.parse(`${D.start}T00:00Z`) + Math.floor(T / 15) * 15 * 60000).toISOString().slice(0, 16));
+    };
+    const asked = /[#&]moment=([\w-]+)\/(\d+)(\/app)?/.exec(location.hash);
+    draw();
+    const wait = setInterval(() => {
+      if (!D) return;
+      clearInterval(wait);
+      const a = about.stories.findIndex(s => s.id === asked?.[1]);
+      if (about.stories[a]?.moments[+asked[2]]) open(a, +asked[2], asked[3]);
+      setInterval(() => {
+        if (story && (playing || T !== story.moments[n].view.t)) {
+          story = undefined;
+          draw();
+        }
+      }, 300);
+    }, 50);
+  }
+</script>

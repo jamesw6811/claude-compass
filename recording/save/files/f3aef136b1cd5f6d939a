@@ -1,0 +1,44 @@
+## Woken with
+It is Wed 2027-03-03T10:00 (simulated). Check-in reason: someone messaged you.
+
+What's new since your last check-in:
+- message from denise in D-Compass-denise: "Compass, Millbrook refused a turn-on today for 970 Southgate. Told Frank. Their line is that the repairing tech rings them after sign-off."
+
+
+Do what's worth doing now, then end with a one-paragraph summary of what you did and why.
+
+## You wrote
+Millbrook's answer means the call has to come from Sal, who did the repair, so I'm checking whether Sal has made it.
+
+## You called mcp__scripts__run
+{"source":"const m=all(\"chat.search_messages\",{query:\"the\"}).concat(all(\"chat.search_messages\",{query:\"Millbrook\"}),all(\"chat.search_messages\",{query:\"Chris\"})).filter(m=>m.ts>='2027-03-03T09:00');const u={};for(const x of m)u[x.ts+x.channel]=[x.ts,x.channel,x.user,x.text];\nreturn {m:Object.values(u).sort(),jobs:all(\"fsm.jpm_list_jobs\").filter(j=>j.appointment?.start.startsWith('2027-03-03')&&j.technicianIds.includes('sal')).map(j=>[j.number,j.status,j.arrivedOn,j.appointment.start.slice(11)]),v:call(\"fleet.vehicle_locations\",{}).filter?.(v=>v.driver==='sal')};"}
+
+## Result
+{"result":{"m":[["2027-03-03T09:00:002316","D-Compass-denise","Compass","Denise, thank you, both of those. One suggestion for Chris while you wait for Frank: ring Millbrook again now and ask for the gas turn-on today, not Monday. Tell them there's a child in a cold house with no heat, and that Sal repaired the leak yesterday (new flex connector, held when tested). They got to Michelle within the hour this morning. Ask if they need one of ours there when they come, so it can be arranged."],["2027-03-03T09:00:002317","D-Compass-denise","denise","Good idea, Compass. I'll ring Millbrook now and ask for the turn-on today, with the child in the cold house and Sal's repair details. I'll also ask whether they need one of ours there. Frank's the one who decides about Monday, so I'll let him know what Millbrook says."],["2027-03-03T09:00:002322","D-Compass-denise","denise","Compass, Millbrook refused a turn-on today for 970 Southgate. Told Frank. Their line is that the repairing tech rings them after sign-off."]],"jobs":[[41006,"Completed","2027-03-03T08:00","08:00"],[41007,"Working","2027-03-03T09:45","10:00"],[41008,"Scheduled",null,"12:00"],[41032,"Scheduled",null,"14:00"]],"v":[{"vehicleId":"T1","driver":"sal","x":3.2,"y":11.6,"moving":false,"at":"2027-03-03T10:00"}]}}
+
+## You called mcp__chat__talk_to
+{"person":"sal","message":"Sal, have you rung Millbrook about Chris at 970 Southgate? Denise tried: Millbrook refused a turn-on today and said the tech who did the repair has to ring them after sign-off. That's you. Chris has no heat and a child's room is cold. If you haven't, can you ring them now with your sign-off and ask for today? Then tell Denise and Frank what they say."}
+
+## Result
+{"reached":false,"person":"sal","why":"Sal is on a job with a customer","message":"left in their chat, and they'll see it when they next look"}
+
+## You called mcp__chat__talk_to
+{"person":"denise","message":"Denise, thanks. Since Millbrook wants the repairing tech to ring, that's Sal. I've left Sal a message, but Sal is on a job with a customer. Could you phone Sal and ask for a two-minute call to Millbrook with the sign-off, asking for today? Waiting for Sal's next gap could cost the afternoon."}
+
+## Result
+{"reached":true,"person":"denise","reply":"Compass, I can ring Sal, but Frank's the one who decides about Chris and Monday, and Sal's already told me he's leaving it with Frank. I'd rather not pull Sal off a customer for a call Frank hasn't okayed. I'll ring Sal now, tell him what Compass said, and ask him to check with Frank first. Then I'll come back to you.","conversationOver":false,"minutesOfTheirTimeToday":9}
+
+## You called mcp__chat__talk_to
+{"person":"frank","message":"Frank, one yes needed for Chris, 970 Southgate: can Sal ring Millbrook now? Chris has no heat and a child's room is cold. Millbrook told Denise the tech who did the repair has to ring after sign-off, and refused Denise a turn-on today. Sal is leaving it with you, so Sal's call is waiting on your OK. My suggestion: OK it, Sal makes a short call between customers and asks for today. A yes to Denise or Sal is enough."}
+
+## Result
+{"reached":false,"person":"frank","why":"Frank is out today","message":"left in their chat, and they'll see it when they next look"}
+
+## You called mcp__sim__wake_me_at
+{"at":"2027-03-03T11:00","reason":"Has Sal rung Millbrook for Chris's gas turn-on, and has Frank answered?"}
+
+## Result
+{"ok":true,"at":"2027-03-03T11:00","leftThatDay":0}
+
+## You wrote
+Millbrook refused Denise a turn-on for Chris at 970 Southgate today, and says the tech who did the repair has to ring them after sign-off. That tech is Sal, who is with a customer and, according to Denise, is leaving the matter with Frank. Denise agreed to phone Sal now and ask Sal to check with Frank first. I messaged Frank, who is at home, to ask for one OK for Sal to make that short call and ask for today, but Frank has not seen it yet. I will check at 11:00 whether Frank has answered and whether Sal has made the call.

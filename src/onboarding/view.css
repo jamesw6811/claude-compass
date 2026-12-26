@@ -1,0 +1,470 @@
+/* The setup, over the whole window. Uses the dashboard's colors. */
+.su {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  background: var(--ground);
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  font-size: 16px;
+  line-height: 1.5;
+  & * {
+    min-width: 0;
+  }
+  & h1,
+  & h2,
+  & p,
+  & ul,
+  & ol {
+    margin: 0;
+  }
+  & ul,
+  & ol {
+    padding: 0;
+    list-style: none;
+  }
+  & .top {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 18px;
+    padding: 10px 20px;
+  }
+  & .top > b {
+    white-space: nowrap;
+    font-size: 17px;
+    letter-spacing: -0.01em;
+  }
+  & nav {
+    justify-content: center;
+  }
+  & nav button {
+    font-size: 14.5px;
+    min-height: 36px;
+  }
+  & nav button.seen {
+    color: var(--ink);
+    font-weight: 600;
+  }
+  & nav button[aria-current] {
+    background: var(--raised);
+    color: var(--ink);
+    font-weight: 700;
+    box-shadow: inset 0 -2px var(--copper);
+    border-radius: 6px 6px 0 0;
+  }
+  & .count {
+    display: none;
+  }
+  & .mock {
+    flex: 1 0 100%;
+    color: var(--ink-2);
+    font-size: 14.5px;
+  }
+  & main {
+    position: relative;
+    padding: 0;
+    display: grid;
+    grid-template-rows: minmax(0, 1fr) auto;
+    overflow: hidden;
+  }
+  & .step {
+    overflow-y: auto;
+    padding: clamp(24px, 6vh, 64px) 32px 32px;
+    outline: 0;
+  }
+  & .step > * {
+    max-width: 640px;
+    margin-inline: auto;
+  }
+  & h1 {
+    font-size: 31px;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    font-weight: 700;
+    margin-bottom: 10px;
+    text-wrap: balance;
+  }
+  & h2 {
+    font-size: 16.5px;
+    margin-top: 28px;
+    margin-bottom: 8px;
+  }
+  & .step > p {
+    color: var(--ink-2);
+    margin-bottom: 20px;
+  }
+  & .step > p.big {
+    font-size: 19px;
+    color: var(--ink);
+    line-height: 1.45;
+  }
+  & .step > h2 + p {
+    margin-top: -6px;
+    margin-bottom: 12px;
+  }
+  & .soft {
+    color: var(--ink-2);
+    font-size: 14px;
+    font-weight: 400;
+  }
+  & .foot {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px max(32px, (100% - 640px) / 2);
+    border-top: 1px solid var(--line);
+    background: var(--surface);
+  }
+  & .foot > :last-child {
+    margin-left: auto;
+    min-width: 132px;
+  }
+  & .err {
+    color: var(--bad);
+    font-size: 14.5px;
+  }
+
+  & .b {
+    border: 1px solid var(--line);
+    background: var(--surface);
+    border-radius: 8px;
+    padding: 8px 16px;
+    min-height: 42px;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  & .b:hover {
+    background: var(--raised);
+  }
+  & .b.main {
+    background: var(--copper);
+    border-color: transparent;
+    color: var(--on);
+  }
+  & .b.main:hover {
+    filter: brightness(1.08);
+  }
+  & .b:disabled {
+    opacity: 0.45;
+    cursor: default;
+  }
+  & .b.link {
+    border: 0;
+    background: none;
+    padding: 6px 4px;
+    min-height: 36px;
+    font-size: 14.5px;
+    color: var(--copper);
+  }
+  & .b.link:hover {
+    text-decoration: underline;
+  }
+
+  & .how {
+    counter-reset: n;
+    display: grid;
+    gap: 14px;
+    margin-block: 26px;
+  }
+  & .how li {
+    counter-increment: n;
+    display: grid;
+    grid-template-columns: 30px minmax(0, 1fr);
+  }
+  & .how li::before {
+    content: counter(n) ".";
+    font-weight: 700;
+    color: var(--copper);
+    grid-row: 1 / 3;
+  }
+  & .how b {
+    display: block;
+  }
+  & .ticks {
+    display: grid;
+    gap: 8px;
+    margin-bottom: 24px;
+  }
+  & .ticks.two {
+    grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+  }
+  & .tick {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 11px 14px;
+    min-height: 46px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 9px;
+    cursor: pointer;
+  }
+  & .tick:hover {
+    background: var(--raised);
+  }
+  & .tick:has(:checked) {
+    border-color: var(--copper);
+  }
+  & .tick .soft {
+    display: block;
+    line-height: 1.3;
+  }
+  & .step > .tick {
+    margin-bottom: 14px;
+  }
+  & input:is([type="checkbox"], [type="radio"]) {
+    width: 19px;
+    height: 19px;
+    margin: 0;
+    flex: none;
+    accent-color: var(--copper);
+  }
+  & .field {
+    display: grid;
+    gap: 6px;
+  }
+  & .field > label {
+    font-weight: 600;
+  }
+  & textarea {
+    font: inherit;
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid var(--ink-3);
+    border-radius: 9px;
+    background: var(--surface);
+    resize: vertical;
+  }
+  & .bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    min-height: 42px;
+    font-weight: 600;
+  }
+  & h2 + ul {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 11px;
+  }
+  & :is(.sys, .sum > li) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 14px;
+    align-items: center;
+    padding: 12px 16px;
+  }
+  & :is(.sys, .sum > li) + li {
+    border-top: 1px solid var(--line);
+  }
+  & :is(.sys, .sum) p {
+    color: var(--ink-2);
+    font-size: 14.5px;
+  }
+  & .sys p.found {
+    color: var(--ink);
+  }
+  & .sys .done {
+    display: grid;
+    justify-items: end;
+  }
+  & .ok {
+    color: var(--good);
+    font-weight: 600;
+    font-size: 14.5px;
+  }
+  & .done .b.link {
+    min-height: 28px;
+    padding: 2px 0;
+    font-weight: 500;
+    color: var(--ink-2);
+  }
+  & .sum {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 11px;
+  }
+  & .sum p {
+    overflow-wrap: anywhere;
+    font-size: 15.5px;
+  }
+  & .sum p.warn {
+    color: var(--bad);
+  }
+  & .step > .note {
+    font-size: 14.5px;
+  }
+  & h1 + .sum {
+    margin-top: 22px;
+  }
+  & .rules {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 11px;
+  }
+  & .rules li {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 10px;
+    padding: 5px 14px 5px 6px;
+  }
+  & .rules li + li {
+    border-top: 1px solid var(--line);
+  }
+  & .rules :is(textarea, input) {
+    font: inherit;
+    font-size: 16px;
+    width: 100%;
+    padding: 8px 10px;
+    border: 1px solid transparent;
+    border-radius: 7px;
+    background: none;
+    color: inherit;
+    resize: none;
+    field-sizing: content;
+  }
+  & .rules :is(textarea, input):hover {
+    border-color: var(--line);
+  }
+  & .rules :is(textarea, input):focus {
+    border-color: var(--ink-3);
+    background: var(--raised);
+  }
+  & .offers {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  & .offers .b {
+    text-align: left;
+    white-space: normal;
+    font-weight: 500;
+    font-size: 15px;
+  }
+  & .pick {
+    border: 0;
+    margin-block: 0;
+    padding: 11px 16px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 20px;
+  }
+  & .pick + .pick {
+    border-top: 1px solid var(--line);
+  }
+  & .pick legend {
+    float: left;
+    flex: 1 1 200px;
+    font-weight: 600;
+    padding: 0;
+  }
+  & .pick label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 36px;
+    cursor: pointer;
+  }
+  & .step > .pick {
+    padding-inline: 0;
+    margin-inline: auto;
+  }
+  & .rules .pick {
+    margin-inline: 0;
+  }
+  & .step > .pick legend {
+    position: absolute;
+    clip-path: inset(50%);
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+
+  & .veil {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    padding: 20px;
+    background: color-mix(in srgb, var(--ground) 78%, transparent);
+    overflow-y: auto;
+  }
+  & .signin {
+    width: min(420px, 100%);
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    box-shadow: 0 18px 50px #0004;
+    padding: 0 24px 20px;
+    display: grid;
+    gap: 10px;
+  }
+  & .signin header {
+    margin: 0 -24px 8px;
+    padding: 13px 24px;
+    background: var(--raised);
+    border-radius: 14px 14px 0 0;
+    font-weight: 700;
+    justify-content: space-between;
+  }
+  & .signin header span {
+    font-weight: 500;
+    font-size: 14px;
+    color: var(--ink-2);
+  }
+  & .signin h2 {
+    margin: 0;
+    font-size: 21px;
+    line-height: 1.25;
+  }
+  & .signin ul {
+    list-style: disc;
+    padding-left: 20px;
+  }
+  & .btns {
+    display: flex;
+    gap: 10px;
+    margin-top: 6px;
+  }
+
+  @media (max-width: 1240px) {
+    & nav button {
+      display: none;
+    }
+    & .count {
+      display: block;
+      color: var(--ink-2);
+      font-size: 14.5px;
+    }
+  }
+  @media (max-width: 860px) {
+    & .step {
+      padding: 24px 18px;
+    }
+    & .foot {
+      padding: 12px 18px;
+    }
+    & .top {
+      flex-wrap: wrap;
+      padding: 8px 18px;
+      gap: 0 12px;
+    }
+    & .top > b {
+      flex: 1;
+    }
+    & .top nav {
+      order: 3;
+      flex-basis: 100%;
+      justify-content: start;
+    }
+    & h1 {
+      font-size: 26px;
+    }
+    & .foot > :last-child {
+      min-width: 104px;
+    }
+  }
+}

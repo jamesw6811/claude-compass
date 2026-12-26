@@ -1,0 +1,42 @@
+## Woken with
+It is Tue 2027-02-02T08:00 (simulated). Check-in reason: someone messaged you.
+
+What's new since your last check-in:
+- message from sal in D-Compass-sal: "Fine by me, message me once if a job's missing its note. Frank's call."
+- 1 other new chat messages in the shared channels
+
+
+Do what's worth doing now, then end with a one-paragraph summary of what you did and why.
+
+## You called mcp__chat__search_messages
+{"query":"Compass","cursor":"75"}
+
+## Result
+{"items":[{"ts":"2027-02-02T06:30:000502","channel":"D-Compass-frank","user":"Compass","text":"Frank, one decision this morning: Route 9 is waiting for your yes or no on the T4 repair, $1,600 ($940 parts, $660 labor, worn transmission parts). I told them by text that I'm not approving anything. They couldn't give me a finish time or a deadline, so if you say yes, ring them and ask. The van comes back usually the next working day after the work is done. Tomorrow Tasha is back and needs T5, which Kevin has today. You have nothing booked tomorrow so far, so Kevin could use T7.\nAlso, Nia Campbell's return is now booked for Thursday, and Donna Lee's repair for tomorrow."},{"ts":"2027-02-02T06:30:000503","channel":"D-Compass-priya","user":"Compass","text":"Morning Priya. When you have a quiet moment before noon, I'd like your view on late arrivals, before I suggest anything to Frank. In January most late visits happened because the tech was still on the earlier job, and water heater and sewer jobs often run well past 2 hours. Two ideas: (1) book those two job types with more time, (2) when a tech is still on a job as the next window opens, you get a prompt to call that customer. Would either help or get in your way? What would you change?\n\nAlso, Karen Sanchez (2014466139) rang in yesterday at 3:30 and you answered. They have an open $360 quote from Marco. Did it come up?"},{"ts":"2027-02-02T06:30:000504","channel":"D-Compass-sal","user":"Compass","text":"Morning Sal. One question, answer when you're between jobs: finished jobs with no note wait to be billed. If one of yours has no note by mid-afternoon, is it OK if I message you once for it? Nothing starts unless Frank says yes."},{"ts":"2027-02-02T06:30:000505","channel":"D-Compass-dale","user":"Compass","text":"Morning Dale. One question, answer when you're between jobs: finished jobs with no note wait to be billed. If one of yours has no note by mid-afternoon, is it OK if I message you once for it? Nothing starts unless Frank says yes."},{"ts":"2027-02-02T06:30:000506","channel":"D-Compass-kevin","user":"Compass","text":"Morning Kevin. One question, answer when you're between jobs: finished jobs with no note wait to be billed. If one of yours has no note by mid-afternoon, is it OK if I message you once for it? Nothing starts unless Frank says yes."},{"ts":"2027-02-02T06:30:000507","channel":"D-Compass-denise","user":"Compass","text":"Morning Denise. No rush: Chris Baker was billed for two visits on 1/6, $835 jetting (Luis, 8am) and $415 main line clearing (Marco, 10am), both about roots. Do you know if those were two separate problems? I may be reading it wrong."}],"next_cursor":null,"total":81}
+
+## You called mcp__chat__conversations_history
+{"channel":"D-Compass-frank","oldest":"2027-02-02T06:31"}
+
+## Result
+{"items":[],"next_cursor":null,"total":0}
+
+## You called mcp__chat__conversations_history
+{"channel":"C-dispatch","oldest":"2027-02-02T06:00"}
+
+## Result
+{"items":[{"ts":"2027-02-02T07:00:000510","channel":"C-dispatch","user":"dale","text":"Heading out to Hector Taylor's, 232 Washington Ave, for 8. The water heater return visit."}],"next_cursor":null,"total":1}
+
+## You called mcp__chat__conversations_history
+{"channel":"C-office","oldest":"2027-02-02T06:00"}
+
+## Result
+{"items":[],"next_cursor":null,"total":0}
+
+## You called mcp__scripts__run
+{"source":"return {sv: call(\"fleet.service_list\",{}), sms: all(\"phone.sms_list\",{from:\"2027-02-02T06:45\"}).map((m:any)=>[m.at.slice(11),m.to,m.from]), calls: all(\"phone.calls_list\",{from:\"2027-02-02T06:30\"}).map((c:any)=>[c.startedAt.slice(11),c.direction[0],c.disposition,c.from,c.to,c.answeredBy])};"}
+
+## Result
+{"result":{"sv":[{"vehicleId":"T4","date":"2027-02-02","bookedBy":"priya","status":"waiting for a yes to the price","quote":1600,"finding":"worn transmission parts found; replacing them is $940 for parts and $660 for labor, $1,600 in all; no answer from Frank Russo yet"}],"sms":[["07:00","201-248-1897","app:callbacks"],["07:00","+1 201 627 1111","app:callbacks"]],"calls":[["07:35","o","answered","(201) 555-0100","201.569.4590","priya"],["07:38","o","answered","(201) 555-0100","201.781.3844","priya"],["07:50","o","answered","(201) 555-0100","+1 201 909 4329","priya"]]}}
+
+## You wrote
+Sal is happy to get one message when a job is missing its note, and says the decision is Frank's. The new call-back setup is working: the two callers missed overnight got the automatic text at 7:00, and by 7:50 Priya had rung back both of last evening's voicemails. Frank has not yet answered about the $1,600 repair on truck T4, and probably has an 8 am job right now, so I am not interrupting. I will check again at 9:15 and try to reach Frank then if there is still no answer.

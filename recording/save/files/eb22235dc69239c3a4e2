@@ -1,0 +1,21 @@
+## Woken with
+It is Tue 2027-02-23T07:00 (simulated). Check-in reason: scheduled.
+
+What's new since your last check-in:
+(nothing flagged)
+
+
+Steps due by now that nobody has marked done:
+- R4 "Bills go out late", step 5. frank: Go through #40334 and #40393 with Dale and say whether to bill them [todo, due 2027-02-22, 1 day late]
+- R11 "Water heater jobs coming back", step 1. frank: Check what is installed at 688 Main St and at Nia Campbell's [todo, due 2027-02-19, 4 days late]
+
+Do what's worth doing now, then end with a one-paragraph summary of what you did and why.
+
+## You called mcp__scripts__run
+{"source":"const m={};for(const ch of ['C-general','C-dispatch','C-office','D-Compass-dale']){m[ch]=all(\"chat.conversations_history\",{channel:ch}).filter(x=>x.ts>'2027-02-23T06:30:001558')}return m;"}
+
+## Result
+{"result":{"C-general":[],"C-dispatch":[],"C-office":[],"D-Compass-dale":[]}}
+
+## You wrote
+Nothing new has come in since 6:30. Frank plans to reset the phone login first thing, so I'm not messaging about it, and Dale is still to check the note on Fatima Young's job. I have a check set for 7:45 to see that Kevin is covering the 8:00 water heater visit, that last evening's caller has been rung back, and that Priya knows about the unit 9 request from Halsey.

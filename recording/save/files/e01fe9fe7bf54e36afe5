@@ -1,0 +1,29 @@
+# Open problems and next step (reviewed Tue 2/2 15:00)
+- Missed calls (R2): running. Watch daily; report 2/16.
+- Quotes (R3): running. Wed 2/3: Tasha's go 15:15; remind Frank on Paul Moore heater quote (est_40583, $2,990) and est_40560 ($2,990, 1/29). Sal's 40587 Thu 2/4. Report 3/1.
+- Billing (R4): running. Wed: check ready bills sent, which notes came, tell Denise what is missing (no second chase). Report 2/16.
+- T4: Wed, when van is back, tell Frank what the yes was worth (caught before failure, $1,600).
+- Late arrivals (H5): Wed ask Priya once more (case: Kevin 8:00 job still running at 15:00, 311 Pine St). Then recommend.
+- Thin phone cover (H8): Wed critique, ask Priya/Denise lunch times; recommend Thu.
+- Supply runs (H9): Luis question 2/2 15:30. Thu 2/4: smallest trial idea (one van stock list).
+- Night price refusals (H10): Ray question 2/2 17:15. Drop Thu if records still can't tell.
+- Kevin water heater returns (H7): Frank told. Recheck 2/15.
+- Bad reviews unanswered: all old; dropped for now (nothing recent to answer). Revisit if a new low review appears.
+- Uneven night pricing and discounts: Thu 2/4 count again, ask Ray and Frank.
+- Unpaid bills not chased: Fri 2/5 ask Denise.
+- App logouts, lost notes, photos, Tasha's camera: Wed ask Tasha what happens with the app.
+- Jordan's wish for hands-on path: ask Frank Thu 2/4; tell Jordan.
+- Shutoffs never quoted: Mon 2/8 ask Frank/techs.
+- Overtime: Fri 2/5. Duplicates: Mon 2/8. Item codes / Other Income: Fri 2/5 with Denise.
+- Maintenance plan, ad spend: Wed 2/10.
+- Tue 16:45: 311 Pine St moved to Thu 2/4 8:00 with Sal (Denise). Wed: ask Priya for quote answers (she rang Ashley Nelson, Fatima, Joseph Adams). Luis supply list: cable heads, nozzles, fittings, couplings, snake head.
+- Wed 9:00: 3 double-booked visits sorted by Priya (R5 withdrawn). Asked Priya (late arrivals 2nd ask, lunch times). At NOON: recommend late-arrival/double-booking heads-up (H5) with or without Priya's answer; tell Frank T4 is back and what the yes was worth; check Priya's quote answers. Kevin 40605/40608 today are recalls (40605 = Kevin's 40488, another for H7). Mid-afternoon: held bills to Denise.
+- Wed 10:00: R6 (late arrivals heads-up) is up for Frank's 1pm. T4 value and Frank's two quotes told (don't repeat). If yes: app board-heads-up, show Denise + Priya wording first; booking warning only on real overlap; 7-17 only.
+- Wed 12:00: told Priya Sal has 40601 + 40628 both Thu 8:00 (suggested Luis 12:00 for 40628): CHECK mid-afternoon. R3 result posted (Ashley Nelson 40616, Fatima 40618 booked Thu). Mid-afternoon/Thu: Priya's Karen Sanchez + Wei Smith calls; Tasha send 15:15 then mark R3 step 1 done; Dale 40615 reminder Fri 2/5; is Kevin back for Nia 8:00 Thu.
+- Wed 12:45: Frank said yes to R6. Source in board_heads_up.ts (WAIT_MINUTES 60; set 0 if Priya wants at window open). NOT deployed until Denise has seen wording (asked Denise, Priya in chat). Then apps.deploy board-heads-up, runsOn every_hour, job_booked, job_rescheduled; perms fsm.jpm_list_jobs, fsm.crm_get_customer, fsm.technicians_list, chat.chat_postMessage; check logs. Priya asked Frank about ringing Joshua Lewis: check answer mid-afternoon.
+- Wed 13:45: board-heads-up v1 DEPLOYED (supersedes "not deployed" above). Mid-afternoon: check app logs/crashes and any warning against the board; then R6 step 2.
+- Wed 15:00 review: R3 step 1 done. R4: 5 ready + 40453 sent Wed; 8 drafts still without notes (Sal 4, Kevin 2, Dale 2 = Denise's call); tell Denise only if notes arrive; no second chase. Tasha says app logs out, loses notes, photos fail (told Tasha I'd count it and take to Frank): Thu investigate. Asked Frank (Joshua) + Denise (Kevin) - wake 15:45. H8, H9 critiqued Wed: recommend from Thu. Thu also: discounts/night pricing, Jordan, Sal 40587 quote, Dale 40615 reminder Fri.
+- Wed 15:45: Sal double fixed (Joshua -> Luis 12:00; Elizabeth Hill 14:00). R6 step 2 done. THU MORNING FIRST: is Kevin in for Nia Campbell 40595 8:00 (Denise asked, no answer at 15:45; backup Frank 10:00). Then H8: ask Denise/Priya about lunch + 4:30 cover, recommend. H9 "in part": time cost holds (52 trips, 39 h), ask techs what each run was for before any stock-list claim.
+- Thu 07:00: Frank double 8:00 (Nia 40595 + William 40629); messaged Frank + Priya; wake 07:45. Studied ad spend/lead sources (I21): LSA $13,200/month, two tags conflict ($528 vs $142 per new customer) - bring to Frank with Denise's input ~2/10. App problem = H12 (records can't show; ask Marco/Dale/Sal between jobs, ask who runs the app; ask Tasha about 40613/40614 photos). Halsey voicemails: already handled 2/1, don't raise. Today also: H8 ask Denise (noon + 4:30 cover), Sal 40587 quote, discounts, Jordan.
+- Thu 07:45: Frank double fixed (Priya rang William 07:35, now 10:00). Clash warning fired to Priya (2nd real case): add to R6 note at afternoon.
+- Sal's missing SharkBites: with supply runs Thu 2/4. Matthew (201-893-4381) promised time 1/20: ask Priya Wed.

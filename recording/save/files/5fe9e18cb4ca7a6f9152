@@ -1,0 +1,29 @@
+## Woken with
+It is Wed 2027-02-24T06:30 (simulated). Check-in reason: the investigators you sent out are back with 1 report(s) you haven't read; get them with conjectures.investigation_results.
+
+What's new since your last check-in:
+(nothing flagged)
+
+
+Do what's worth doing now, then end with a one-paragraph summary of what you did and why.
+
+## You called mcp__conjectures__investigation_results
+{}
+
+## Result
+{"back":[{"id":"I42","question":"Unstudied: what customers are told before a visit. Are they given an on-the-way text or a call, or the visit price, and how often do they ask (notes, voicemails, chat, reviews)? Look at the whole period: who sends texts, how often visits have no contact beforehand, and whether that goes with customers not home, cancellations, extra calls or bad reviews.","answer":"not real","report":"**Most visits get no logged call or text first, but I found no sign that this alone causes not-homes, cancellations or bad reviews.** The pattern that does show up is with late visits.\n\nPeriod: January 4 to February 23, 684 visits with an arrival time.\n- **No contact:** 523 (76%) had no outbound call or text on the visit day before arrival (after booking, for same-day jobs). For advance bookings, counting the day before too, it was 80 of 100.\n- **On-the-way texts:** there are about 22 such messages (roughly 3% of visits). Priya and Denise sent 18, Frank 3, Luis 1.\n- **Late visits:** 49 arrived after the window, and 16 of those had no logged contact. The customer called in before arrival on 11 of 49 late visits (22%), against 32 of 635 others (5%), roughly 8 extra calls.\n- **Asking:** 11 of 336 voicemails ask what time the plumber is coming. In chat I found one price question and two requests about notice, all February 23.\n- **Price:** five jobs record an early, late or weekend price warning. One text gives the $105 visit price in advance.\n- **Outcomes:** I found no not-home cases, and only one cancellation (job_40680, no notes). Of 28 reviews this year, one faults communication (rv_197, 3 stars). Six older reviews say \"Two hours late and nobody called\".\n\n**Best examples:** Halsey's voicemails of January 12 and 25 say the tech was late and nobody called, and that they're getting Apex quotes. After the January 25 one, I see no outbound call until February 1.\n\n**Cost:** I can't put a dollar figure on it. The visible costs are extra calls and risk to the Halsey account.\n\n**Can't tell:** techs' personal phones may not be logged, and calls aren't recorded, so price or arrival time may be told at booking. Priya, Denise and the techs would know.\n\n**Also noticed:**\n- **Today 8–10, Steven Scott (job_40883, Sal):** he wants an on-the-way text. Sal gave him the price, but I see nothing telling Sal about the text. Priya told Denise.\n- **Today 8–10, Michelle Clark (job_40851, Dale):** she asked whether Dale calls first. Priya reached her twice later on February 23, so that may be answered. Her 13:45 call was missed, with only an automatic text since.\n- **Moved visits:** both of these were moved from earlier slots.\n\n**Answer: not real**"}],"stillOut":[]}
+
+## You called mcp__scripts__run
+{"source":"const m=all(\"chat.search_messages\",{query:\"Steven Scott\"}).filter(x=>x.ts>'2027-02-23').map(x=>[x.ts,x.channel,x.user,x.text]);\nconst j=all(\"fsm.jpm_list_jobs\").find(j=>j.number===40883);\nreturn {m,j,c:call(\"fsm.crm_get_customer\",{id:j.customerId})};"}
+
+## Result
+{"result":{"m":[["2027-02-23T07:45:001564","C-office","priya","Denise, Steven Scott #40883 is set Wed 8-10 with Sal. He wants a text when they're on the way, and he's asking what the visit costs before anyone shows up. I told him I'd pass it on, I didn't quote anything."]],"j":{"id":"job_40883","number":40883,"customerId":"cust_00176","businessUnit":"Water Heaters","jobType":"water heater","summary":"no hot water this morning","priority":"Emergency","status":"Scheduled","appointment":{"start":"2027-02-24T08:00","end":"2027-02-24T10:00"},"technicianIds":["sal"],"createdBy":"denise","createdOn":"2027-02-22T11:00","notes":[],"photos":[],"timesMoved":1,"tags":[],"firstAppointment":{"start":"2027-02-22T14:00","end":"2027-02-22T16:00"}},"c":{"id":"cust_00176","name":"Steven Scott","phones":["+1 201 471 9075"],"address":"1114 Washington Ave, Harlow 07403","notes":"","tags":[],"createdOn":"2027-01-11T05:00","createdBy":"ray","leadSource":"Truck wrap","jobs":[{"id":"job_40319","jobType":"drain","status":"Completed","appointment":{"start":"2027-01-11T05:30","end":"2027-01-11T08:00"},"technicianIds":["ray"],"invoiceId":"inv_88407"},{"id":"job_40883","jobType":"water heater","status":"Scheduled","appointment":{"start":"2027-02-24T08:00","end":"2027-02-24T10:00"},"technicianIds":["sal"]}]}}}
+
+## You called mcp__chat__chat_scheduleMessage
+{"channel":"sal","text":"Morning Sal. For your 8:00, Steven Scott (#40883, +1 201 471 9075): Steven asked Priya yesterday for a text when you're on the way, and what the visit costs before anyone shows up.","post_at":"2027-02-24T07:00"}
+
+## Result
+{"ok":true,"scheduled_message_id":"Q55","channel":"D-Compass-sal","post_at":"2027-02-24T07:00"}
+
+## You wrote
+Customers being told nothing before a visit does not by itself appear to cause problems. The investigator found no one recorded as not at home and only one cancellation, so I'm not taking a rule about this to Frank. One case matters today: Steven Scott asked for a text when the tech is on the way, and for the visit cost beforehand, and I saw nothing passing that to Sal. I scheduled a short note to Sal for 7:00, before the 8:00 visit.

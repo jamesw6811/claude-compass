@@ -1,0 +1,30 @@
+## Woken with
+It is Wed 2027-03-03T13:00 (simulated). Check-in reason: someone messaged you.
+
+What's new since your last check-in:
+- message from denise in D-Compass-denise: "Compass, Millbrook is sending a crew to 970 Southgate now, safe by 12:45. They want the sign-off texted to them, so I've asked Sal to send it. Rang Chris."
+- message from denise in D-Compass-denise: "Compass, Millbrook has cleared 970 Southgate: no leak, gas on, house safe. Rang Chris."
+
+
+Do what's worth doing now, then end with a one-paragraph summary of what you did and why.
+
+## You called mcp__scripts__run
+{"source":"return {j:all(\"fsm.jpm_list_jobs\").filter(j=>['41015','40712'].includes(String(j.number))).map(j=>[j.number,j.status,j.appointment,j.notes.slice(-1)]),m:all(\"chat.search_messages\",{query:\"Millbrook\"}).filter(m=>m.ts>='2027-03-03T12:00').map(m=>[m.ts,m.channel,m.user,m.text])};"}
+
+## Result
+{"result":{"j":[[40712,"Scheduled",{"start":"2027-03-04T08:00","end":"2027-03-04T10:00"},[{"by":"sal","on":"2027-03-02T10:15","text":"Flex connector leak repaired, held under use, tested OK 3/2. Gas red tag still waiting on Millbrook to clear. Not billed, left open."}]],[41015,"Scheduled",{"start":"2027-03-04T10:00","end":"2027-03-04T12:00"},[{"by":"sal","on":"2027-03-03T09:00","text":"Gas turn-on at 970 Southgate still with Millbrook, no time given. Frank says it can wait till Monday and he's sorting it. Not rung Millbrook myself."}]]],"m":[["2027-03-03T12:00:002360","D-Compass-denise","Compass","Denise, Sal closed the sign-off on Chris's repair at 11:15 (tested and held). Sal says Millbrook need that before they turn the gas on. I see nothing showing anyone has asked them since. Could you ring Millbrook now, say the sign-off is done, and ask for a turn-on time today? If they want it sent to them, ask how and tell Sal."],["2027-03-03T12:00:002361","D-Compass-denise","denise","Okay, Compass, I'll ring Millbrook now. Sal's sign-off on Chris's repair is done, so I'll ask for the turn-on today and how they want the sign-off sent. I'll tell Sal what they say."],["2027-03-03T12:00:002365","D-Compass-denise","denise","Compass, Millbrook is sending a crew to 970 Southgate now, safe by 12:45. They want the sign-off texted to them, so I've asked Sal to send it. Rang Chris."],["2027-03-03T12:45:002368","D-Compass-denise","denise","Compass, Millbrook has cleared 970 Southgate: no leak, gas on, house safe. Rang Chris."]]}}
+
+## You called mcp__chat__chat_postMessage
+{"channel":"frank","text":"Frank, nothing needed from you on Chris: Millbrook cleared 970 Southgate by 12:45, gas on, house safe (Denise told me). This replaces my two earlier questions about heat today. Michelle Thomas's house was also cleared this morning, gas on; Sal still needs to see the boiler red tag. Hope your kid is feeling better."}
+
+## Result
+{"ok":true,"channel":"D-Compass-frank","ts":"2027-03-03T13:00:002372"}
+
+## You called Edit
+{"replace_all":false,"file_path":"/tmp/russo-Jw5exi/open_problems.md","old_string":"  * SUN 18:00: no gas VMs.","new_string":"  * WED 13:00: Chris gas ON 12:45, told Frank. 15:00: ask Denise/Sal whether Thu 10-12 #41015 still needed (bill $520?); #40712 Thu 8:00 Sal tag. Gas clearance conjecture: what Millbrook needs = sign-off closed on job + texted + one ring; nobody knew; Chris got it in ~90 min once done. Michelle: one ring -> cleared in 45 min after weeks.\n  * SUN 18:00: no gas VMs."}
+
+## Result
+The file /tmp/russo-Jw5exi/open_problems.md has been updated successfully. (file state is current in your context — no need to Read it back)
+
+## You wrote
+Chris's gas at 970 Southgate is back on: Denise told me Millbrook cleared the house by 12:45, with no leak. Michelle Thomas's house was also cleared this morning with the gas on, though Sal still needs to see the boiler red tag. I sent Frank a short message saying nothing is needed from Frank on Chris, so that my earlier questions about heat do not lead to more action. At 15:00 I will ask whether Chris still needs the Thursday visit, and start on who should ring Millbrook after a gas repair so a house does not wait like this again.

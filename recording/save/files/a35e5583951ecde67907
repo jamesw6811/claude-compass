@@ -1,0 +1,29 @@
+## Woken with
+It is Thu 2027-02-11T08:00 (simulated). Check-in reason: someone messaged you.
+
+What's new since your last check-in:
+- message from jordan in D-Compass-jordan: "No, nothing yet. Still waiting on Frank."
+
+
+Do what's worth doing now, then end with a one-paragraph summary of what you did and why.
+
+## You called mcp__chat__chat_postMessage
+{"channel":"jordan","text":"Thanks, Jordan. I will remind Frank today."}
+
+## Result
+{"ok":true,"channel":"D-Compass-jordan","ts":"2027-02-11T08:00:001014"}
+
+## You called mcp__chat__chat_scheduleMessage
+{"channel":"frank","post_at":"2027-02-11T10:15","text":"Frank, a reminder. A week ago you said you would talk with Jordan about more hands-on work and the path to journeyman. Jordan told me this morning that it has not happened yet. Is there a day you want to set for it?"}
+
+## Result
+{"ok":true,"scheduled_message_id":"Q23","channel":"D-Compass-frank","post_at":"2027-02-11T10:15"}
+
+## You called mcp__scripts__run
+{"source":"return [\"priya\",\"denise\"].map(u=>[u,call(\"chat.conversations_history\",{channel:\"D-Compass-\"+u}).items.filter(m=>m.ts>\"2027-02-11T07\").map(m=>m.ts.slice(11,16)+\" \"+m.user+\": \"+m.text)]);"}
+
+## Result
+{"result":[["priya",["07:45 Compass: Priya, I built your change to the board warnings. It is not on yet. A warning would end with a free time, for example: \"For #40717: Open: Tasha, 12:00 to 14:00.\" or \"Open: Kevin, same time.\" It goes by the board, shifts, time off and who can do gas. It does not know drive time or what the customer can do. You also get fewer: none when the customer has already had a call or text, none for overlaps under an hour, and several at once come as one message. I will turn it on tomorrow morning unless you want something changed."]],["denise",[]]]}
+
+## You wrote
+Jordan says the talk with you about hands-on work and the path to journeyman has not happened yet. I told Jordan I would remind you today, and set a short reminder to reach you at 10:15, after your 8:00 visit's time slot. Priya has the new warning wording but has not replied, and Denise's copy goes at 8:15.

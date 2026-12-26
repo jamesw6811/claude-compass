@@ -1,0 +1,38 @@
+## Woken with
+It is Tue 2027-02-16T12:00 (simulated). Check-in reason: scheduled.
+
+What's new since your last check-in:
+- message from app:board-heads-up in D-Compass-priya: "Kevin is still at 1452 Shore Rd (#40774). Not yet at #40795: Mary Campbell, 503 Elm St, window 10:00 to 12:00, 2018649355. Ring them or move it?"
+
+
+Do what's worth doing now, then end with a one-paragraph summary of what you did and why.
+
+## You called mcp__scripts__run
+{"source":"const jobs=all(\"fsm.jpm_list_jobs\",{});const c=all(\"phone.calls_list\",{});const d=p=>String(p).replace(/\\D/g,\"\").slice(-7);\nreturn {chat:[\"C-dispatch\",\"C-office\",\"C-techs\",\"C-general\",\"D-Compass-priya\",\"D-Compass-frank\",\"D-Compass-ray\",\"D-Compass-denise\",\"D-Compass-sal\",\"D-Compass-tasha\",\"D-Compass-marco\"].flatMap(ch=>all(\"chat.conversations_history\",{channel:ch}).filter(m=>m.ts>=\"2027-02-16T10:00:001230\").map(m=>[ch,m.ts,m.user,m.text])),\nj:[40712,40783,40774,40795,40804,40803,40805].map(n=>{const j=jobs.find(x=>x.number===n);return [n,j.status,j.appointment,j.arrivedOn,j.completedOn,j.technicianIds]}),\ncalls:c.filter(x=>x.startedAt>=\"2027-02-16T09:00\"&&[\"8649355\",\"3274920\"].includes(d(x.direction===\"inbound\"?x.from:x.to))).map(x=>[x.startedAt,x.direction,x.disposition,x.answeredBy,x.from,x.to])}"}
+
+## Result
+{"result":{"chat":[["D-Compass-priya","2027-02-16T11:00:001234","app:board-heads-up","Kevin is still at 1452 Shore Rd (#40774). Not yet at #40795: Mary Campbell, 503 Elm St, window 10:00 to 12:00, 2018649355. Ring them or move it?"]],"j":[[40712,"Working",{"start":"2027-02-16T12:00","end":"2027-02-16T14:00"},"2027-02-11T08:00",null,["sal"]],[40783,"Completed",{"start":"2027-02-16T10:00","end":"2027-02-16T12:00"},"2027-02-16T09:45","2027-02-16T10:45",["sal"]],[40774,"Working",{"start":"2027-02-16T08:00","end":"2027-02-16T10:00"},"2027-02-16T08:15",null,["kevin"]],[40795,"Scheduled",{"start":"2027-02-16T10:00","end":"2027-02-16T12:00"},null,null,["kevin"]],[40804,"Scheduled",{"start":"2027-02-16T12:00","end":"2027-02-16T14:00"},null,null,["kevin"]],[40803,"Working",{"start":"2027-02-16T10:00","end":"2027-02-16T12:00"},"2027-02-16T09:45",null,["frank"]],[40805,"Scheduled",{"start":"2027-02-16T12:00","end":"2027-02-16T14:00"},null,null,["luis"]]],"calls":[["2027-02-16T11:05","outbound","missed","priya","(201) 555-0100","864-9355"]]}}
+
+## You called mcp__scripts__run
+{"source":"const jobs=all(\"fsm.jpm_list_jobs\",{});const b=call(\"fsm.dispatch_board\",{date:\"2027-02-16\"});\nreturn {board:b.technicians.map(t=>[t.id,t.status,t.appointments.map(a=>[a.jobId.slice(4),a.start.slice(11,16),a.end.slice(11,16),a.status,a.priority])]),j:[40795,40804].map(n=>{const j=jobs.find(x=>x.number===n);const u=call(\"fsm.crm_get_customer\",{id:j.customerId});return [n,j.summary,j.createdOn,j.createdBy,j.notes,u.name,u.address,u.phones]}),loc:call(\"fleet.vehicle_locations\",{}),calls:all(\"phone.calls_list\",{}).filter(x=>x.startedAt>=\"2027-02-16T07:00\"&&/8649355|8649355/.test((x.from+x.to).replace(/\\D/g,\"\"))).map(x=>[x.startedAt,x.direction,x.disposition]),kp:all(\"phone.calls_list\",{}).filter(x=>x.startedAt>=\"2027-02-16T11:05\"&&x.direction===\"outbound\").map(x=>[x.startedAt,x.answeredBy,x.to,x.disposition])}"}
+
+## Result
+{"result":{"board":[["frank","onsite",[["40803","10:00","12:00","Working","High"]]],["sal","onsite",[["40778","08:00","10:00","Completed","Normal"],["40783","10:00","12:00","Completed","Emergency"],["40712","12:00","14:00","Working","Emergency"]]],["dale","onsite",[["40779","08:00","10:00","Completed","Emergency"],["40793","10:00","12:00","Working","High"]]],["marco","traveling",[["40782","08:00","10:00","Completed","High"],["40787","10:00","12:00","Completed","High"],["40796","12:00","14:00","Dispatched","Normal"]]],["kevin","onsite",[["40774","08:00","10:00","Working","Normal"],["40795","10:00","12:00","Scheduled","High"],["40804","12:00","14:00","Scheduled","Emergency"]]],["tasha","available",[["40784","08:00","10:00","Completed","Normal"],["40788","14:00","16:00","Scheduled","Emergency"]]],["luis","onsite",[["40789","08:00","10:00","Completed","Emergency"],["40794","10:00","12:00","Working","Normal"],["40805","12:00","14:00","Scheduled","Emergency"],["40811","14:00","16:00","Scheduled","Emergency"]]],["ray","off",[]]],"j":[[40795,"leak at the water meter","2027-02-15T17:45","ray",[],"Mary Campbell","503 Elm St, Millbrook 07401",["2018649355"]],[40804,"leak at the water meter","2027-02-16T07:45","priya",[],"Matthew Gonzalez","94 Pine St, Southgate 07409",["2012610962"]]],"loc":[{"vehicleId":"T7","driver":"frank","x":8.43,"y":11.01,"moving":false,"at":"2027-02-16T12:00"},{"vehicleId":"T1","driver":"sal","x":14.78,"y":13.51,"moving":false,"at":"2027-02-16T12:00"},{"vehicleId":"T2","driver":"dale","x":7.13,"y":5.11,"moving":false,"at":"2027-02-16T12:00"},{"vehicleId":"T3","driver":"marco","x":16.43,"y":14,"moving":true,"at":"2027-02-16T12:00"},{"vehicleId":"T4","driver":"kevin","x":2.35,"y":11.84,"moving":false,"at":"2027-02-16T12:00"},{"vehicleId":"T5","driver":"tasha","x":19.23,"y":10.77,"moving":false,"at":"2027-02-16T12:00"},{"vehicleId":"T6","driver":"luis","x":14.96,"y":3.05,"moving":false,"at":"2027-02-16T12:00"}],"calls":[["2027-02-16T11:05","outbound","missed"]],"kp":[["2027-02-16T11:05","priya","864-9355","missed"],["2027-02-16T11:50","denise","809-9269","answered"],["2027-02-16T11:50","priya","+1 201 809 9269","missed"]]}}
+
+## You wrote
+Kevin is still on the morning water heater, so both of Kevin's next visits are at risk, and Tasha has nothing booked until 2pm. I'm suggesting to Priya that Tasha takes one.
+
+## You called mcp__chat__chat_postMessage
+{"channel":"priya","text":"Priya, a suggestion on the Kevin warning. Tasha finished the morning job and has nothing booked until 2pm. Tasha could take #40795 (Mary Campbell, 503 Elm St, window was 10 to 12). That leaves Kevin free for #40804 (Matthew Gonzalez, emergency, 12 to 2) after the heater. Check with Kevin how long he'll be, and Mary still needs a call, since yours at 11:05 didn't connect (201-864-9355).\nSeparately, when you have a minute: is Karen Smith (red-tagged boiler) getting booked? I still see nothing for her."}
+
+## Result
+{"ok":true,"channel":"D-Compass-priya","ts":"2027-02-16T12:00:001238"}
+
+## You called mcp__sim__wake_me_at
+{"at":"2027-02-16T13:00","reason":"Check #40795 and #40804 (Kevin running late) have a tech or a call to the customer"}
+
+## Result
+{"ok":true,"at":"2027-02-16T13:00","leftThatDay":1}
+
+## You wrote
+I checked the day's visits and found Kevin still on the morning water heater job, so the 10–12 visit at Mary Campbell's has not been reached and the 12–2 emergency after it is at risk too. I suggested to Priya that Tasha, who is free until 2pm, take Mary Campbell's visit, that someone check with Kevin how long he will be, and that Mary be rung again because the 11:05 call did not connect. I also asked once more whether Karen Smith's red-tagged boiler is being booked. Sal is on site at Michelle Thomas's red-tag visit, and Frank has not yet answered about the voicemail greeting. I'll check at 1pm that both of Kevin's customers have a tech on the way or a call.

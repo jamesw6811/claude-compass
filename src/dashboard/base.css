@@ -1,0 +1,185 @@
+:root {
+  color-scheme: light;
+  --ground: #eef1f0;
+  --surface: #ffffff;
+  --raised: #f6f8f7;
+  --line: #d3dad8;
+  --ink: #17211f;
+  --ink-2: #53625f;
+  --ink-3: #64726f;
+  --copper: #a85c2b;
+  --copper-soft: #d9b195;
+  --pipe: #cbd3d0;
+  --chat: #257de0;
+  --call: #c9500f;
+  --job: #00806a;
+  --money: #8a6000;
+  --claude: #6a4ce2;
+  --bad: #c42b2c;
+  --good: #007a15;
+  --on: #ffffff;
+}
+@media (prefers-color-scheme: dark) {
+  :root:where(:not([data-theme="light"])) {
+    color-scheme: dark;
+    --ground: #10181a;
+    --surface: #182225;
+    --raised: #1f2b2e;
+    --line: #2d3b3f;
+    --ink: #e9efed;
+    --ink-2: #a5b5b1;
+    --ink-3: #8a9b97;
+    --copper: #d98a55;
+    --copper-soft: #6b4a35;
+    --pipe: #33454a;
+    --chat: #5aa5f5;
+    --call: #f08a4e;
+    --job: #2cc4a4;
+    --money: #e0a836;
+    --claude: #a99bf5;
+    --bad: #f2787a;
+    --good: #4cc760;
+    --on: #10181a;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --ground: #10181a;
+  --surface: #182225;
+  --raised: #1f2b2e;
+  --line: #2d3b3f;
+  --ink: #e9efed;
+  --ink-2: #a5b5b1;
+  --ink-3: #8a9b97;
+  --copper: #d98a55;
+  --copper-soft: #6b4a35;
+  --pipe: #33454a;
+  --chat: #5aa5f5;
+  --call: #f08a4e;
+  --job: #2cc4a4;
+  --money: #e0a836;
+  --claude: #a99bf5;
+  --bad: #f2787a;
+  --good: #4cc760;
+  --on: #10181a;
+}
+* {
+  box-sizing: border-box;
+}
+html,
+body {
+  margin: 0;
+  height: 100%;
+}
+body {
+  background: var(--ground);
+  color: var(--ink);
+  font:
+    14px/1.45 "Avenir Next",
+    Avenir,
+    "Segoe UI",
+    system-ui,
+    sans-serif;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  grid-template-columns: minmax(0, 1fr);
+  height: 100dvh;
+}
+button,
+input,
+select {
+  font: inherit;
+  color: inherit;
+}
+button {
+  cursor: pointer;
+}
+:focus-visible {
+  outline: 2px solid var(--copper);
+  outline-offset: 2px;
+}
+header {
+  display: flex;
+  align-items: center;
+  gap: 6px 20px;
+  padding: 10px 20px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--line);
+  flex-wrap: wrap;
+}
+.brand {
+  font-weight: 700;
+  font-size: 17px;
+  letter-spacing: -0.01em;
+  margin-right: 4px;
+  white-space: nowrap;
+}
+nav {
+  display: flex;
+  gap: 2px;
+  flex-wrap: wrap;
+  flex: 1;
+  min-width: 0;
+}
+nav button {
+  white-space: nowrap;
+}
+nav button {
+  border: 0;
+  background: none;
+  padding: 6px 11px;
+  border-radius: 6px;
+  color: var(--ink-2);
+  font-weight: 500;
+}
+nav button:hover {
+  background: var(--raised);
+  color: var(--ink);
+}
+nav button[aria-current="page"] {
+  background: var(--copper);
+  color: var(--on);
+}
+.head-tools {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+select,
+.btn,
+input[type="search"] {
+  border: 1px solid var(--line);
+  background: var(--surface);
+  border-radius: 6px;
+  padding: 5px 9px;
+}
+.btn:hover {
+  background: var(--raised);
+}
+main {
+  overflow: auto;
+  padding: 16px 20px 24px;
+  min-height: 0;
+}
+.wrap {
+  max-width: 1500px;
+  margin: 0 auto;
+}
+/* pages whose lists scroll by themselves fill the room there is, whatever else is on screen */
+@media (min-width: 821px) {
+  #page:has(> .fill:not([hidden]), > div:not([hidden]) > .fill:not([hidden])) {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+  }
+  #page > div:not([hidden]):has(> .fill:not([hidden])) {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+  }
+  .fill:not([hidden]) {
+    flex: 1;
+    min-height: 260px;
+  }
+}

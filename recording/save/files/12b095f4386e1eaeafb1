@@ -1,0 +1,18 @@
+## Woken with
+It is Wed 2027-02-10T15:45 (simulated). Check-in reason: you asked to be woken: Check #40727 (Paul Schmidt gas red-tag) has moved off Tasha to Frank or Marco before Priya leaves at 4; if not, tell Frank..
+
+What's new since your last check-in:
+- message from app:board-heads-up in D-Compass-priya: "Sal is still at 607 Overlook Ter (#40709). Not yet at #40723: Omar White, 1229 Washington Ave, 14:00 to 16:00, 201-783-3894. Ring them or move it?"
+- message from marco in D-Compass-marco: "Will check the app version on the tablet at the shop and send it over. Driving now."
+
+
+Do what's worth doing now, then end with a one-paragraph summary of what you did and why.
+
+## You called mcp__scripts__run
+{"source":"return {j:[\"job_40727\",\"job_40709\",\"job_40723\"].map(id=>{const j=call(\"fsm.jpm_get_job\",{id});return [j.number,j.status,j.appointment,j.technicianIds,j.arrivedOn,j.completedOn]}),\ncalls:all(\"phone.calls_list\",{from:\"2027-02-10T13:00\"}).filter(c=>/783.?.?3894/.test(c.from+c.to)).map(c=>[c.startedAt.slice(11),c.direction,c.answeredBy,c.disposition]),\nsms:all(\"phone.sms_list\",{}).filter(s=>s.at>\"2027-02-10T13\"&&/783.?.?3894/.test(s.to+s.from)),\nchat:call(\"chat.conversations_history\",{channel:\"C-dispatch\"}).items.length&&all(\"chat.conversations_history\",{channel:\"C-dispatch\"}).filter(m=>m.ts>\"2027-02-10T14:30\").map(m=>m.ts.slice(11,16)+\" \"+m.user+\": \"+m.text)};"}
+
+## Result
+{"result":{"j":[[40727,"Scheduled",{"start":"2027-02-11T08:00","end":"2027-02-11T10:00"},["frank"],null,null],[40709,"Completed",{"start":"2027-02-10T12:00","end":"2027-02-10T14:00"},["sal"],"2027-02-10T14:15","2027-02-10T15:15"],[40723,"Dispatched",{"start":"2027-02-10T14:00","end":"2027-02-10T16:00"},["sal"],null,null]],"calls":[["15:00","inbound","denise","answered"],["15:05","outbound","priya","answered"],["15:20","outbound","denise","answered"]],"sms":[{"id":"sms_175","at":"2027-02-10T15:30","to":"2017833894","from":"priya","text":"Hi Omar, Priya from Russo. Sal will be with you around 3:45 today. Sorry for the wait.","direction":"outbound"}],"chat":["14:30 marco: All three closed out. Heading home in T3."]}}
+
+## You wrote
+Nothing needed doing: #40727 is still off Tasha and booked with Frank at 8:00 tomorrow, so I did not message Frank. I also checked the new late-job warning for Omar White: Priya had already texted Omar at 3:30 that Sal would arrive around 3:45, so I sent nothing there either. Marco replied that they will send the app version from the shop, and I will pass it on to the support line with Tasha's details when they come in.

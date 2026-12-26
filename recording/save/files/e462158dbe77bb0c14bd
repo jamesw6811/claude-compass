@@ -1,0 +1,44 @@
+## Woken with
+It is Thu 2027-02-18T15:45 (simulated). Check-in reason: you asked to be woken: Before Priya leaves at 16:00: did Priya reach Aisha (#40834, gas heater) and move it if urgent; is the gas voicemail greeting live; did Sal ring in from Donna Gonzalez.
+
+What's new since your last check-in:
+- message from app:board-heads-up in D-Compass-priya: "Kevin is still at 615 Highland Dr (#40831). Not yet at #40842: Jones, Sofia, 1452 Shore Rd, window 14:00 to 16:00, 824-3508. Ring them or move it? Open: Frank, same time."
+
+
+Do what's worth doing now, then end with a one-paragraph summary of what you did and why.
+
+## You called mcp__scripts__run
+{"source":"const jobs=all(\"fsm.jpm_list_jobs\",{});const d=s=>(s||\"\").replace(/\\D/g,\"\").slice(-10);const calls=all(\"phone.calls_list\",{});\nconst f=n=>{const j=jobs.find(x=>x.number===n);const c=call(\"fsm.crm_get_customer\",{id:j.customerId});return [n,j.status,j.appointment?.start,j.technicianIds,j.arrivedOn,j.notes.map(x=>x.text),calls.filter(x=>x.startedAt>=\"2027-02-18T14\"&&c.phones.map(d).some(p=>d(x.from).endsWith(p)||d(x.to).endsWith(p))).map(x=>[x.startedAt.slice(11,16),x.direction,x.disposition,x.answeredBy])]};\nreturn {a:[40834,40842,40831].map(f),chat:[\"C-dispatch\",\"C-office\",\"D-Compass-priya\",\"D-Compass-sal\",\"D-Compass-frank\",\"D-Compass-marco\",\"D-Compass-tasha\"].flatMap(ch=>all(\"chat.conversations_history\",{channel:ch}).filter(m=>m.ts>=\"2027-02-18T15:00\"&&m.user!==\"Compass\").map(m=>[ch,m.ts.slice(11,16),m.user,m.text.slice(0,300)])),\ngas:jobs.filter(j=>j.createdOn>=\"2027-02-18T13:45\").map(j=>[j.number,j.summary,j.technicianIds,j.priority,j.appointment?.start,j.status]),sal:calls.filter(x=>x.startedAt>=\"2027-02-18T15\"&&(x.answeredBy===\"sal\"||/sal/.test(x.id))).map(x=>[x.startedAt.slice(11,16),x.direction,x.disposition,x.to])}"}
+
+## Result
+{"result":{"a":[[40834,"Scheduled","2027-02-22T08:00",["kevin"],null,["Customer call Thu 2/18 3:15pm (Priya): hot water on and off since the fix, lukewarm some mornings. No leaks seen, no gas smell. Monday 8am still OK with her."],[["15:20","outbound","answered","priya"]]],[40842,"Dispatched","2027-02-18T14:00",["frank"],null,[],[["15:05","outbound","missed","priya"],["15:15","inbound","answered","denise"],["15:20","outbound","answered","denise"]]],[40831,"Working","2027-02-18T12:00",["kevin"],"2027-02-18T12:45",[],[["14:15","inbound","answered","denise"],["14:30","inbound","answered","priya"]]]],"chat":[["D-Compass-priya","15:00","priya","Honestly, no, I haven't reached Aisha Kowalczyk. Her heater return visit is #40834 on Monday at 8, and I haven't checked with her about hot water, leaks or gas. I'll ring her now while the line's quiet. On the greeting, no, it isn't on yet. I read the gas wording out loud earlier but the recording d"],["D-Compass-priya","15:00","app:board-heads-up","Kevin is still at 615 Highland Dr (#40831). Not yet at #40842: Jones, Sofia, 1452 Shore Rd, window 14:00 to 16:00, 824-3508. Ring them or move it? Open: Frank, same time."],["D-Compass-sal","15:00","sal","Going now, Compass. I'm about ten minutes out from Lake Dr. Donna's out on the front step with the windows open, smell's still there by the stove but fading. I'll look at it, make it safe, and get Millbrook involved if it's a leak. Tell Frank I've got it, and I'll ring the office once I'm there."]],"gas":[[40845,"water dripping from ceiling under bathroom",["sal"],"Normal","2027-02-22T10:00","Scheduled"],[40846,"smell gas near the stove",["sal"],"Emergency","2027-02-18T15:15","Scheduled"]],"sal":[]}}
+
+## You wrote
+Aisha's heater has been checked and Kevin's late visit has been covered. One new booking, another ceiling drip set for Monday, needs a look before Priya leaves.
+
+## You called mcp__scripts__run
+{"source":"const jobs=all(\"fsm.jpm_list_jobs\",{});const d=s=>(s||\"\").replace(/\\D/g,\"\").slice(-10);const j=jobs.find(x=>x.number===40845);const c=call(\"fsm.crm_get_customer\",{id:j.customerId});\nreturn [c.name,j.createdOn,j.createdBy,j.notes,jobs.filter(x=>x.customerId===j.customerId&&x.id!==j.id).slice(-3).map(x=>[x.number,x.completedOn,x.summary,x.notes.map(n=>n.text)]),all(\"phone.calls_list\",{}).filter(x=>x.startedAt>=\"2027-02-18\"&&c.phones.map(d).some(p=>d(x.from).endsWith(p)||d(x.to).endsWith(p))).map(x=>[x.startedAt.slice(11,16),x.direction,x.answeredBy]),[\"2027-02-19\"].map(dt=>call(\"fsm.dispatch_board\",{date:dt}).technicians.map(t=>[t.id,t.appointments.length]))]"}
+
+## Result
+{"result":["Ana Kim","2027-02-18T14:15","denise",[],[[40219,"2027-01-04T18:00","tub draining super slow",["Customer wants the tub drain looked at properly, not a quick check. She's been waiting since 2pm. Kevin ETA 4:30.","Hair clog in tub drain, cleared. Tested, draining fine."]],[40831,null,"tree roots in sewer line",[]]],[["09:00","inbound","priya"],["14:15","inbound","denise"],["14:30","inbound","priya"]],[[["frank",0],["sal",1],["dale",1],["marco",0],["kevin",1],["tasha",0],["luis",0],["ray",0]]]]}
+
+## You called mcp__initiatives__comment
+{"id":"R11","text":"Update on Aisha Kowalczyk (#40834). Priya reached Aisha at 3:15pm and noted: hot water on and off since the fix, lukewarm some mornings, no leaks, no gas smell. Aisha is OK with Monday 8:00, with Kevin. That is the heater Kevin fitted on 2/8, so you may want to include it when you check installs tomorrow."}
+
+## Result
+{"ok":true}
+
+## You called mcp__chat__chat_postMessage
+{"channel":"denise","text":"Denise, one suggestion: Ana Kim's ceiling drip (#40845) is set for Monday 10:00. Unless Ana chose Monday, tomorrow has room: Marco, Tasha, Luis and Frank show nothing booked. Kevin was at Ana's this afternoon on the sewer job, so Kevin may already know about it."}
+
+## Result
+{"ok":true,"channel":"D-Compass-denise","ts":"2027-02-18T15:45:001363"}
+
+## You called Edit
+{"replace_all":false,"file_path":"/tmp/russo-Jw5exi/open_problems.md","old_string":"  * Mon 12:45 (2nd reply):","new_string":"  * THU 15:45: Aisha checked (OK Mon; told Frank on R11). Sofia covered by Frank. #40845 Ana Kim ceiling drip booked Mon by Denise: suggested Fri; CHECK FRI 07:00 (R10 count). Greeting: check FRI AM whether Priya recorded it, then tell Frank. Job app: Tasha/Marco versions -> support line.\n  * Mon 12:45 (2nd reply):"}
+
+## Result
+The file /tmp/russo-Jw5exi/open_problems.md has been updated successfully. (file state is current in your context — no need to Read it back)
+
+## You wrote
+Priya reached Aisha Kowalczyk, who has hot water on and off but no leak or gas smell and is content with Monday; I added that to Frank's water heater page. Kevin running late for Sofia Jones was covered by moving the visit to Frank, and the office booked Donna Gonzalez's gas call to Sal. I suggested to Denise that Ana Kim's ceiling drip, set for Monday, could go tomorrow if Ana didn't choose Monday, and I'll check that in the morning. Priya was due to fix the voicemail gas warning before leaving at 16:00; I haven't had word yet, so I'll check that tomorrow and tell Frank where it stands.

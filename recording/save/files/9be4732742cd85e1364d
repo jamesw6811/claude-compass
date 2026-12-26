@@ -1,0 +1,29 @@
+## Woken with
+It is Mon 2027-02-22T07:00 (simulated). Check-in reason: the investigators you sent out are back with 1 report(s) you haven't read; get them with conjectures.investigation_results.
+
+What's new since your last check-in:
+(nothing flagged)
+
+
+Do what's worth doing now, then end with a one-paragraph summary of what you did and why.
+
+## You called mcp__conjectures__investigation_results
+{}
+
+## Result
+{"back":[{"id":"I40","question":"Unstudied part of the business: completed visits that earn little or nothing (no invoice, $0 invoice, only a service-call or diagnostic fee) and Hold or Canceled jobs that never got finished. How often over the whole period, by job type and tech, what happened to the customer afterwards (came back, quote sent, chased, or forgotten), and is any money or customer being lost that nobody follows up? Note: quote follow-up and late billing are already being worked on; look for what those miss.","answer":"real","report":"**What I found:** The loss nobody seems to own is free return visits on Kevin's water heaters. Fee-only quotes are mostly quote follow-up.\n\nOf 645 completed visits, 80 earned $105/$158 or nothing. None are on Hold, and one job was canceled.\n\n- **22 at $0:** 21 free callbacks and one handover (40554; its $5,670 tankless was done and billed on 40563).\n- **58 fee-only:**\n  - 33 were quoted: 21 open, 9 expired, 3 accepted.\n  - 22 were small fixes (pipe strap or pressure regulator).\n  - 3 have no note or quote (40277, 40437, 40447).\n- **Fee-only by tech:** Luis 11 of 87, Dale 10 of 95, Sal 11 of 110, Tasha 9 of 91, Marco 7 of 93, Frank 5 of 53, Kevin 4 of 71, Ray 1 of 45.\n- **By type:** diagnostic is highest, 26 of 56.\n\n**Callbacks:** 7 of Kevin's 20 billed water heater jobs came back, against none of the other techs' 33. For replacements alone it is 6 of 14 against 0 of 18. The numbers are small, but the gap is large.\n\n**Records (original → return):** 40371→40559, 40412→40588, 40438→40592, 40523→40595, 40488→40605, 40695→40736, 40774→40842. These are relief valve, pilot or thermocouple faults.\n\n**Cost:** those seven returns took about 35 of the 54 hours spent on all callbacks (arrival to completion). At the $405 repair price, that is about $2,835 of unpaid work, plus seven customers with a repeat fault.\n\n**Limits:** I matched originals by customer and address. The records don't show whether parts, installation or Kevin's job mix caused this; Frank and Kevin would know.\n\n**Also noticed:**\n- Kenji Taylor (40444) called twice on 01-25, both missed, with no return call logged. Patricia Clark's missed call after 40275 (01-06) also shows none.\n- 40680, Nia Campbell's emergency with Frank, was canceled 02-08 with no reason. I found no later booking or contact.\n- 110 visit notes recommend replacing shutoffs; none of those visits has a shutoff quote. Some call it a \"standard note\", so ask Frank whether it should be sold.\n- 40495 was a shutoff quote, but its estimate says gas leak repair, $520.\n- Leaking water heater quotes 40560 and 40583 ($2,990 each) are still open. Make sure quote follow-up treats them as urgent.\n- Some invoices carry the wrong item code (40417, 40553, 40747), though the descriptions and amounts look plausible. This can distort counts by code.\n\nAnswer: real"}],"stillOut":[]}
+
+## You called mcp__scripts__run
+{"source":"return {calls:all(\"phone.calls_list\").filter(c=>/723.?2051/.test(c.from+c.to)).map(c=>[c.direction,c.startedAt,c.disposition,c.answeredBy]),m:all(\"chat.conversations_history\",{channel:'D-Compass-marco'}).filter(x=>x.ts>='2027-02-22'),f:all(\"chat.conversations_history\",{channel:'D-Compass-frank'}).filter(x=>x.ts>='2027-02-22T07').length,jobs:all(\"fsm.jpm_list_jobs\").filter(j=>j.createdOn>='2027-02-22').map(j=>[j.number,j.summary,j.technicianIds,j.status])};"}
+
+## Result
+{"result":{"calls":[["inbound","2027-02-22T06:30","voicemail",null]],"m":[{"ts":"2027-02-22T07:00:001457","channel":"D-Compass-marco","user":"Compass","text":"Marco, urgent: Matthew, 201-723-2051, left a gas smell voicemail at 6:30. No one has rung back yet. Frank says he's sending you or Sal. Can you ring them now and check they're out? I texted them to get out, but I can't phone."},{"ts":"2027-02-22T07:00:001458","channel":"D-Compass-marco","user":"marco","text":"Morning, Compass. Yeah, I'm on it. Ringing Matthew now to check he's out of the house. If he's still got a gas smell I'll tell Frank straight away and I'll get over there. Give me one second.","thread_ts":"2027-02-22T07:00:001457"}],"f":3,"jobs":[]}}
+
+## You called Edit
+{"replace_all":false,"file_path":"/tmp/russo-Jw5exi/open_problems.md","old_string":"  * Mon 12:45 (2nd reply):","new_string":"  * MON 2/22 07:00: gas VM Matthew 201-723-2051 (06:30): told Frank, texted Matthew, Marco ringing - 07:30 VERIFY call/job. Weekend VM list to Priya 07:45 (Q44). Kevin sick. I40 (low-earning visits): nothing new beyond R11 (7 of Kevin's 20 billed heater jobs came back, ~35 h) and quote follow-up; old missed calls + 40680 Nia cancel no reason (ask with R11 install check). NOON: R4 Frank+Dale, R11 step 1, Jordan, greeting, Fatima/Dale.\n  * Mon 12:45 (2nd reply):"}
+
+## Result
+The file /tmp/russo-Jw5exi/open_problems.md has been updated successfully. (file state is current in your context — no need to Read it back)
+
+## You wrote
+The investigator found nothing new that needs action now. Visits that earn little are mostly already covered by the quote follow-up and by the count of water heaters coming back: 7 of Kevin's 20 billed water heater jobs came back, against none of the other techs' 33. The gas smell call comes first: at 7:00 the log still showed no call to Matthew, although Marco had said they were ringing. I have a check set for 7:30 to confirm Matthew is out and someone is going, and I added that and the noon follow-ups to my list.

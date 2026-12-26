@@ -1,0 +1,20 @@
+## Woken with
+It is Tue 2027-02-23T12:00 (simulated). Check-in reason: scheduled.
+
+What's new since your last check-in:
+- message from app:board-heads-up in D-Compass-priya: "Clash: Sal, today. #40906 James Martin (14:00 to 16:00) overlaps #40897 Susan Ramirrez (14:00 to 16:00)."
+
+
+Steps due by now that nobody has marked done:
+- R4 "Bills go out late", step 5. frank: Go through #40334 and #40393 with Dale and say whether to bill them [todo, due 2027-02-22, 1 day late]
+
+Do what's worth doing now, then end with a one-paragraph summary of what you did and why.
+
+## You called mcp__scripts__run
+{"source":"const m={};for(const ch of ['C-general','C-dispatch','C-office','D-Compass-frank','D-Compass-priya','D-Compass-denise']){m[ch]=all(\"chat.conversations_history\",{channel:ch}).filter(x=>x.ts>'2027-02-23T08:00:001567'&&x.user!=='app:board-heads-up')}\nreturn {m,j:all(\"fsm.jpm_list_jobs\").filter(j=>/unit 9/i.test(j.summary)&&j.createdOn>'2027-02-20'||[40906,40897,40905].includes(j.number)).map(j=>[j.number,j.technicianIds,j.status,j.priority,j.appointment,j.summary.slice(0,50)])};"}
+
+## Result
+{"result":{"m":{"C-general":[],"C-dispatch":[],"C-office":[],"D-Compass-frank":[],"D-Compass-priya":[],"D-Compass-denise":[]},"j":[[40897,["sal"],"Scheduled","Normal",{"start":"2027-02-23T14:00","end":"2027-02-23T16:00"},"weird banging in pipes"],[40905,["tasha"],"Scheduled","Emergency",{"start":"2027-02-23T12:00","end":"2027-02-23T14:00"},"sewage backing up into basement"],[40906,["dale"],"Scheduled","High",{"start":"2027-02-23T14:00","end":"2027-02-23T16:00"},"toilet rocking and leaking at base"]]}}
+
+## You wrote
+The new double-booking warning for Sal is already cleared, because the 14:00 job now shows Dale. Nothing has come back yet on the greeting login or the Halsey unit 9 visit, and I'm not adding a recommendation for today's sitting. The $1,350 that Frank and Dale were to decide on is still on Frank's to-do list, so I left it there. I'll check again at 12:15.

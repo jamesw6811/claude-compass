@@ -1,0 +1,47 @@
+## Woken with
+It is Mon 2027-02-15T16:00 (simulated). Check-in reason: someone messaged you.
+
+What's new since your last check-in:
+- message from app:board-heads-up in D-Compass-priya: "Dale is still at 1194 Front St (#40776). Not yet at #40789: Stevven Thomas, 657 Cove Ln, window 14:00 to 16:00, 2014667575. Ring them or move it?"
+- message from tasha in D-Compass-tasha: "Phone model and software version: I'm checking the phone settings now and will send them in a minute. App version I'll look for too."
+- message from tasha in D-Compass-tasha: "Still checking the phone settings for you, sorry. Will send model, software and app version as soon as I've got them."
+- message from app:board-heads-up in D-Compass-priya: "Clash: Dale, Tue 2/16. #40793 Michelle O'Brien (8:00 to 10:00) overlaps #40779 Sofia Wilson (8:00 to 10:00). For #40793: Open: Dale, 10:00 to 12:00."
+
+
+Do what's worth doing now, then end with a one-paragraph summary of what you did and why.
+
+## You wrote
+A basement floor drain is overflowing at a visit that is now past its window, just as Priya's day ends, so I'm checking who knows.
+
+## You called mcp__scripts__run
+{"source":"const jobs=all(\"fsm.jpm_list_jobs\",{});const d=p=>String(p).replace(/\\D/g,\"\").slice(-7);\nconst p=\"4667575\";const j=jobs.find(x=>x.number===40789),k=jobs.find(x=>x.number===40776);\nconst b=call(\"fsm.dispatch_board\",{date:\"2027-02-15\"});\nreturn {j,k:[k.status,k.arrivedOn,k.completedOn,k.summary],calls:all(\"phone.calls_list\",{from:\"2027-02-15T07:00\"}).filter(c=>d(c.from)===p||d(c.to)===p).map(c=>[c.startedAt,c.direction,c.disposition,c.answeredBy]),sms:all(\"phone.sms_list\",{}).filter(s=>s.at>=\"2027-02-15\"&&d(s.to)===p),loc:call(\"fleet.vehicle_locations\",{}),b:b.technicians.map(t=>[t.id,t.appointments.filter(a=>a.end>=\"2027-02-15T15:00\").map(a=>{const x=jobs.find(y=>y.id===a.jobId);return [x.number,a.start.slice(11,16),a.end.slice(11,16),x.status]})]),\ndm:[\"priya\",\"frank\",\"dale\"].map(u=>[u,all(\"chat.conversations_history\",{channel:\"D-Compass-\"+u}).filter(m=>m.ts>=\"2027-02-15T15:00\").map(m=>[m.ts.slice(11,16),m.user,m.text.slice(0,200)])])};"}
+
+## Result
+{"result":{"j":{"id":"job_40789","number":40789,"customerId":"cust_001er","businessUnit":"Drain","jobType":"drain","summary":"basement floor drain overflowing","priority":"Emergency","status":"Scheduled","appointment":{"start":"2027-02-15T14:00","end":"2027-02-15T16:00"},"technicianIds":["dale"],"createdBy":"denise","createdOn":"2027-02-15T12:00","notes":[],"photos":[],"timesMoved":1,"tags":[],"campaign":"Google LSA","firstAppointment":{"start":"2027-02-15T12:30","end":"2027-02-15T15:30"}},"k":["Working","2027-02-15T13:45",null,"kitchen sink backing up"],"calls":[["2027-02-15T12:00","inbound","voicemail",null],["2027-02-15T12:05","outbound","answered","denise"],["2027-02-15T12:08","outbound","missed","priya"],["2027-02-15T15:05","outbound","missed","priya"],["2027-02-15T15:53","outbound","missed","priya"]],"sms":[],"loc":[{"vehicleId":"T7","driver":"frank","x":11,"y":8,"moving":false,"at":"2027-02-15T16:00"},{"vehicleId":"T1","driver":"sal","x":7.34,"y":13.94,"moving":false,"at":"2027-02-15T16:00"},{"vehicleId":"T2","driver":"dale","x":12.11,"y":10.07,"moving":false,"at":"2027-02-15T16:00"},{"vehicleId":"T3","driver":"marco","x":7.41,"y":13.42,"moving":false,"at":"2027-02-15T16:00"},{"vehicleId":"T4","driver":"kevin","x":15.57,"y":14.31,"moving":false,"at":"2027-02-15T16:00"},{"vehicleId":"T5","driver":"tasha","x":3.0858897170983255,"y":5.980789119377732,"moving":false,"at":"2027-02-15T16:00"},{"vehicleId":"T6","driver":"luis","x":9.83,"y":12.32,"moving":false,"at":"2027-02-15T16:00"}],"b":[["frank",[]],["sal",[[40792,"14:15","17:15","Working"],[40791,"14:00","16:00","Scheduled"]]],["dale",[[40789,"14:00","16:00","Scheduled"]]],["marco",[[40786,"13:15","15:15","Working"]]],["kevin",[]],["tasha",[]],["luis",[[40785,"14:00","16:00","Working"]]],["ray",[]]],"dm":[["priya",[["15:00","Compass","Priya, one quick one before you finish: Karen Smith (gas red-tagged boiler). I see you spoke at 9:20 but no job is booked. Did they not want a visit, or does it still need booking?"],["15:00","app:board-heads-up","Dale is still at 1194 Front St (#40776). Not yet at #40789: Stevven Thomas, 657 Cove Ln, window 14:00 to 16:00, 2014667575. Ring them or move it?"],["15:30","app:board-heads-up","Clash: Dale, Tue 2/16. #40793 Michelle O'Brien (8:00 to 10:00) overlaps #40779 Sofia Wilson (8:00 to 10:00). For #40793: Open: Dale, 10:00 to 12:00."]]],["frank",[]],["dale",[]]]}}
+
+## You called mcp__scripts__run
+{"source":"const d=p=>String(p).replace(/\\D/g,\"\").slice(-7);const j=all(\"fsm.jpm_list_jobs\",{}).find(x=>x.number===40791);const c=call(\"fsm.crm_get_customer\",{id:j.customerId});const ph=c.phones.map(d);\nreturn {j:[j.status,j.priority,j.summary,j.createdBy,j.appointment],c:[c.name,c.phones],calls:all(\"phone.calls_list\",{from:\"2027-02-15T09:00\"}).filter(x=>ph.includes(d(x.from))||ph.includes(d(x.to))).map(x=>[x.startedAt,x.direction,x.disposition,x.answeredBy])};"}
+
+## Result
+{"result":{"j":["Scheduled","High","toilet and tub both gurgling","denise",{"start":"2027-02-15T14:00","end":"2027-02-15T16:00"}],"c":["Carlos Lopez",["201-861-6078"]],"calls":[["2027-02-15T12:30","inbound","voicemail",null],["2027-02-15T12:35","outbound","answered","denise"],["2027-02-15T14:50","outbound","answered","denise"],["2027-02-15T15:20","outbound","answered","priya"],["2027-02-15T15:50","outbound","answered","priya"]]}}
+
+## You called mcp__chat__chat_postMessage
+{"channel":"denise","text":"Denise, before you go: #40789, Stevven Thomas, basement floor drain overflowing (the one you booked). The window ended at 16:00. Priya rang at 15:05 and 15:53 with no answer. Dale is still on #40776 at 1194 Front St, past their shift. Could you ring Dale to check they are still going tonight? If not, I suggest it goes to Ray, on call from 17:00, and Stevven Thomas gets another call (201-466-7575)."}
+
+## Result
+{"ok":true,"channel":"D-Compass-denise","ts":"2027-02-15T16:00:001171"}
+
+## You called mcp__chat__chat_postMessage
+{"channel":"tasha","text":"No rush at all, Tasha. Tomorrow is fine."}
+
+## Result
+{"ok":true,"channel":"D-Compass-tasha","ts":"2027-02-15T16:00:001172"}
+
+## You called mcp__sim__wake_me_at
+{"at":"2027-02-15T16:30","reason":"#40789 Stevven Thomas overflowing basement drain: is Dale going or has it gone to Ray? Frank is in until 17:00."}
+
+## Result
+{"ok":true,"at":"2027-02-15T16:30","leftThatDay":1}
+
+## You wrote
+I asked Denise to check that Dale is still going to Stevven Thomas tonight, where a basement floor drain is overflowing, the 14:00 to 16:00 window has passed, and Priya's two recent calls went unanswered. Dale is still on another job past the end of the shift, so I suggested that Ray takes it if Dale cannot, with another call to the customer. I also told Tasha there is no rush on the phone details. I will check again at 16:30, while Frank is still in.

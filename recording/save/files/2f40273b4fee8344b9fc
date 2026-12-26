@@ -1,0 +1,46 @@
+## Woken with
+It is Wed 2027-03-03T12:00 (simulated). Check-in reason: scheduled.
+
+What's new since your last check-in:
+- message from sal in D-Compass-sal: "Sign-off is the repair on 41015 closed by me as done, with the test. I can do that from the app in a minute once I'm off Nia's. Millbrook need it done before they'll turn the gas on, and it can be sent today."
+- message from sal in D-Compass-sal: "Repair on 41015 for Chris O'Brien is signed off from my end, tested and held. Gas repair's closed."
+- 1 other new chat messages in the shared channels
+
+
+Steps due by now that nobody has marked done:
+- R4 "Bills go out late", step 5. frank: Go through #40334 and #40393 with Dale and say whether to bill them [doing, due 2027-02-22, 9 days late]
+
+Do what's worth doing now, then end with a one-paragraph summary of what you did and why.
+
+## You wrote
+Sal has closed the repair sign-off on Chris's job, so I'm checking whether Millbrook has been told and given a time.
+
+## You called mcp__scripts__run
+{"source":"const m=all(\"chat.search_messages\",{query:\"the\"}).concat(all(\"chat.search_messages\",{query:\"Millbrook\"}),all(\"chat.search_messages\",{query:\"Chris\"})).filter(m=>m.ts>='2027-03-03T10:30');const u={};for(const x of m)u[x.ts+x.channel]=[x.ts,x.channel,x.user,x.text];\nreturn {m:Object.values(u).sort(),gen:['C-general','C-dispatch'].map(c=>all(\"chat.conversations_history\",{channel:c}).filter(x=>x.ts>='2027-03-03T09:00')),jobs:all(\"fsm.jpm_list_jobs\").filter(j=>['41015','41008','41032'].includes(String(j.number))).map(j=>[j.number,j.status,j.appointment,j.notes.slice(-2)]),vm:all(\"phone.calls_list\").filter(x=>x.startedAt>='2027-03-03T09:00'&&x.hasVoicemail).map(x=>[x.startedAt,x.from,call(\"phone.call_get\",{id:x.id}).voicemailTranscript])};"}
+
+## Result
+{"result":{"m":[["2027-03-03T11:00:002348","D-Compass-sal","Compass","Sal, thanks for ringing Millbrook. One thing for your next gap, not during a job: what is the \"sign-off\" they need for 970 Southgate, who has to give it, and can it be done or sent today? If it's something only Frank can do, tell Frank that in one line."],["2027-03-03T11:00:002349","D-Compass-sal","sal","Sign-off is the repair on 41015 closed by me as done, with the test. I can do that from the app in a minute once I'm off Nia's. Millbrook need it done before they'll turn the gas on, and it can be sent today."],["2027-03-03T11:15:002354","D-Compass-sal","sal","Repair on 41015 for Chris O'Brien is signed off from my end, tested and held. Gas repair's closed."]],"gen":[[],[{"ts":"2027-03-03T11:45:002359","channel":"C-dispatch","user":"priya","text":"Kevin's running past 12 on Donna Martinez #41013. He's rung her already. Still at Paul Carter's heater."}]],"jobs":[[41008,"Dispatched",{"start":"2027-03-03T12:00","end":"2027-03-03T14:00"},[]],[41015,"Scheduled",{"start":"2027-03-04T10:00","end":"2027-03-04T12:00"},[{"by":"sal","on":"2027-03-02T14:00","text":"Flex connector leak repaired with new flex connector, held when tried. Gas work still needs Millbrook to clear the house. Not billed, left open."},{"by":"sal","on":"2027-03-03T09:00","text":"Gas turn-on at 970 Southgate still with Millbrook, no time given. Frank says it can wait till Monday and he's sorting it. Not rung Millbrook myself."}]],[41032,"Scheduled",{"start":"2027-03-03T14:00","end":"2027-03-03T16:00"},[]]],"vm":[["2027-03-03T09:00","+1 201 668 7834","Hi this is Joshua... gas company red-tagged my boiler... please call me back at 2016687834"],["2027-03-03T09:15","236-3479","Hi this is Michael... kitchen line frozen on outside wall... please call me back at +1 201 236 3479"],["2027-03-03T11:15","+1 201 564 0561","Hi this is Ashley... kitchen line frozen on outside wall... please call me back at (201) 564-0561"],["2027-03-03T11:15","493-6619","Hi this is Mei... kitchen sink backing up... please call me back at 493-6619"],["2027-03-03T11:15","(201) 597-4820","Hi this is Raj... question about my invoice... please call me back at 201.597.4820"],["2027-03-03T11:45","201.760.0006","Hi this is Jessica... water heater leaking from bottom... please call me back at 760-0006"]]}}
+
+## You called mcp__scripts__run
+{"source":"const d=s=>String(s??'').replace(/\\D/g,'').slice(-7);\nconst calls=all(\"phone.calls_list\").filter(x=>x.startedAt>='2027-03-03T09:00');const C=all(\"fsm.crm_list_customers\");const J=all(\"fsm.jpm_list_jobs\");\nreturn ['6687834','2363479','5640561','4936619','7600006','5650000'].map(n=>{const c=C.filter(c=>c.phones.some(p=>d(p)===n));return {n,calls:calls.filter(x=>d(x.to)===n).map(x=>[x.startedAt,x.disposition,x.answeredBy]),j:J.filter(j=>c.some(k=>k.id===j.customerId)&&j.createdOn>='2027-03-01').map(j=>[j.number,j.jobType,j.technicianIds,j.appointment.start])}});"}
+
+## Result
+{"result":[{"n":"6687834","calls":[["2027-03-03T09:05","answered","priya"],["2027-03-03T09:08","answered","priya"]],"j":[[41034,"gas",["marco"],"2027-03-03T14:00"]]},{"n":"2363479","calls":[["2027-03-03T09:20","answered","priya"]],"j":[]},{"n":"5640561","calls":[["2027-03-03T11:20","answered","priya"]],"j":[]},{"n":"4936619","calls":[["2027-03-03T11:23","answered","priya"],["2027-03-03T11:26","missed","priya"]],"j":[[41042,"drain",["tasha"],"2027-03-03T14:00"]]},{"n":"7600006","calls":[["2027-03-03T11:50","answered","priya"]],"j":[]},{"n":"5650000","calls":[],"j":[]}]}
+
+## You wrote
+Sal closed the sign-off at 11:15, and I see nothing showing that anyone has asked Millbrook for the turn-on since, so I'm asking Denise to ring.
+
+## You called mcp__chat__talk_to
+{"person":"denise","message":"Denise, Sal closed the sign-off on Chris's repair at 11:15 (tested and held). Sal says Millbrook need that before they turn the gas on. I see nothing showing anyone has asked them since. Could you ring Millbrook now, say the sign-off is done, and ask for a turn-on time today? If they want it sent to them, ask how and tell Sal."}
+
+## Result
+{"reached":true,"person":"denise","reply":"Okay, Compass, I'll ring Millbrook now. Sal's sign-off on Chris's repair is done, so I'll ask for the turn-on today and how they want the sign-off sent. I'll tell Sal what they say.","conversationOver":false,"minutesOfTheirTimeToday":12}
+
+## You called Edit
+{"replace_all":false,"file_path":"/tmp/russo-Jw5exi/open_problems.md","old_string":"  * SUN 18:00: no gas VMs.","new_string":"  * WED 12:00: Sal signed off #41015 11:15; Denise ringing Millbrook for turn-on today. 15:00: time/gas on? if not, Frank with option (Sal/Marco evening? heat). Joshua red tag booked Marco 14:00 (#41034). Ask Sal/Denise at 15:00 how gas clearance should work (-> conjecture + critique; fold with R7). R4 step 5: ask Frank Thu.\n  * SUN 18:00: no gas VMs."}
+
+## Result
+The file /tmp/russo-Jw5exi/open_problems.md has been updated successfully. (file state is current in your context — no need to Read it back)
+
+## You wrote
+Sal closed the repair sign-off on Chris's job (970 Southgate) at 11:15, tested and held, which Sal says Millbrook needs before they turn the gas on. I saw nothing showing anyone had asked Millbrook since, so Denise agreed to ring them now, ask for a turn-on today, and find out how they want the sign-off sent. Chris's gas is not confirmed back on yet. Joshua's red-tagged boiler call from this morning is already booked with Marco at 14:00. I did not chase Frank about the two held bills while Frank is home with a sick child. At 15:00 I will check that Millbrook gave a time and the gas is on, and take it to Frank with options if not.

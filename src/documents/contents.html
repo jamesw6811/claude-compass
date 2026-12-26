@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Claude Compass</title>
+    <style>
+      /*BASE_CSS*/
+      html,
+      body {
+        height: auto;
+      }
+      body {
+        display: block;
+      }
+      .page {
+        max-width: 760px;
+        margin: 0 auto;
+        padding: 64px 22px 80px;
+        font-size: 17px;
+        line-height: 1.55;
+      }
+      h1 {
+        font-size: clamp(30px, 4.4vw, 44px);
+        line-height: 1.12;
+        letter-spacing: -0.02em;
+        margin: 0 0 14px;
+      }
+      .lead {
+        font-size: 19px;
+        margin: 0 0 36px;
+      }
+      a {
+        color: var(--copper);
+      }
+      ol {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+        counter-reset: part;
+      }
+      li {
+        counter-increment: part;
+        display: grid;
+        grid-template-columns: 34px 1fr;
+        border-top: 1px solid var(--line);
+        padding: 20px 0;
+      }
+      li::before {
+        content: counter(part);
+        color: var(--ink-3);
+        font-size: 21px;
+        line-height: 1.35;
+      }
+      h2 {
+        font-size: 21px;
+        line-height: 1.35;
+        margin: 0 0 4px;
+      }
+      h2 small {
+        color: var(--ink-2);
+        font-size: 14.5px;
+        font-weight: 400;
+        margin-left: 8px;
+      }
+      li p {
+        margin: 0;
+      }
+      .pdf {
+        display: inline-block;
+        padding: 8px 0 0;
+        font-size: 15.5px;
+      }
+    </style>
+  </head>
+  <body>
+    <main class="page" style="overflow: visible">
+      <h1>Claude Compass</h1>
+      <p class="lead">
+        Compass is an AI consultant that finds opportunities to improve a company, recommends solutions to the
+        executive, and carries out the ones the executive approves.
+      </p>
+      <ol>
+        <li>
+          <div>
+            <h2><a href="/prediction">Capability prediction</a></h2>
+            <p>What I expect Claude models to be able to do by the end of 2027 that enable Compass.</p>
+            <a class="pdf" href="/prediction.pdf" download="Capability prediction.pdf">Download PDF</a>
+          </div>
+        </li>
+        <li>
+          <div>
+            <h2><a href="/proposal">Product proposal</a></h2>
+            <p>Who Compass is for, how it works, why it uniquely fits Anthropic, and a first pilot.</p>
+            <a class="pdf" href="/proposal.pdf" download="Product proposal.pdf">Download PDF</a>
+          </div>
+        </li>
+        <li>
+          <div>
+            <h2><a href="/explainer">Prototype</a></h2>
+            <p>
+              A recording of Compass at work in a simulated plumbing company. You can take over as the owner at any
+              point with an access code or an API key.
+            </p>
+          </div>
+        </li>
+        <li>
+          <div>
+            <h2><!--CODE--></h2>
+            <p>The source code of the prototype, how to run it, and the results.</p>
+          </div>
+        </li>
+        <li>
+          <div>
+            <h2><a href="/alternatives">Alternatives considered</a></h2>
+            <p>The other ideas I weighed.</p>
+            <a class="pdf" href="/alternatives.pdf" download="Alternatives considered.pdf">Download PDF</a>
+          </div>
+        </li>
+      </ol>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,53 @@
+## Woken with
+It is Fri 2027-02-26T07:00 (simulated). Check-in reason: scheduled.
+
+What's new since your last check-in:
+- 1 other new chat messages in the shared channels
+
+
+Steps due by now that nobody has marked done:
+- R4 "Bills go out late", step 5. frank: Go through #40334 and #40393 with Dale and say whether to bill them [doing, due 2027-02-22, 4 days late]
+
+Do what's worth doing now, then end with a one-paragraph summary of what you did and why.
+
+## You called mcp__scripts__run
+{"source":"return {msgs:[\"C-general\",\"C-dispatch\",\"C-techs\",\"C-office\",\"D-Compass-ray\",\"D-Compass-priya\",\"D-Compass-frank\",\"D-Compass-denise\"].map(ch=>[ch,call(\"chat.conversations_history\",{channel:ch,oldest:'2027-02-25T16:45'}).items.map(m=>[m.ts,m.user,m.text])]),dd:all(\"chat.search_messages\",{query:\"the\"}).filter(m=>m.ts>'2027-02-25T16:45'&&/D-denise|D-frank/.test(m.channel)).map(m=>[m.ts,m.channel,m.user,m.text]),board:call(\"fsm.dispatch_board\",{date:\"2027-02-26\"}).technicians.map(t=>[t.id,t.appointments.map(a=>[a.jobId,a.start.slice(11),a.priority,a.jobType,a.status])]),calls:all(\"phone.calls_list\",{from:'2027-02-25T16:45'}).map(c=>[c.startedAt.slice(5),c.direction,c.from,c.to,c.disposition,c.answeredBy,c.forwardedTo]),new:all(\"fsm.jpm_list_jobs\").filter(x=>x.createdOn>'2027-02-25T16').map(x=>[x.number,x.priority,x.summary,x.appointment,x.technicianIds,x.status]),sick:call(\"hr.time_off_list\",{}).items.filter(t=>t.date==='2027-02-26')}"}
+
+## Result
+{"result":{"msgs":[["C-general",[]],["C-dispatch",[["2027-02-25T17:00:001790","ray","Priya, Mary Nguyen #40946 (basement floor drain, +1 201 396 9596) rang me back. She's happy with 8am tomorrow with Luis, not getting worse. No need to move it."]]],["C-techs",[]],["C-office",[]],["D-Compass-ray",[["2027-02-25T16:45:001787","Compass","Ray, Mary Nguyen rang at 15:45: basement floor drain overflowing (#40946, +1 201 396 9596). It's marked emergency but booked tomorrow 8:00 with Luis. I don't know if Mary chose tomorrow. A quick call would tell; if it can't wait, it's a drain job for tonight."]]],["D-Compass-priya",[]],["D-Compass-frank",[]],["D-Compass-denise",[]]],"dd":[],"board":[["frank",[["job_40932","08:00","High","water heater","Scheduled"]]],["sal",[["job_40712","08:00","Emergency","gas","Scheduled"],["job_40945","10:00","Normal","fixture","Scheduled"]]],["dale",[["job_40938","08:00","Emergency","leak","Scheduled"],["job_40944","08:00","High","toilet","Scheduled"]]],["marco",[["job_40937","08:00","Emergency","gas","Scheduled"],["job_40880","14:00","Normal","drain","Scheduled"]]],["kevin",[["job_40941","08:00","High","sewer","Scheduled"]]],["tasha",[["job_40900","08:00","High","toilet","Scheduled"],["job_40935","08:00","High","leak","Scheduled"]]],["luis",[["job_40946","08:00","Emergency","drain","Scheduled"]]],["ray",[]]],"calls":[["02-25T17:05","outbound","(201) 555-0100","2013969596","answered","ray",null],["02-25T17:30","inbound","532-8807","(201) 555-0100","answered","ray","ray"],["02-25T17:45","inbound","242-2664","(201) 555-0100","answered","ray","ray"],["02-25T20:30","inbound","(201) 956-8405","(201) 555-0100","missed",null,"ray"],["02-25T21:15","inbound","+1 201 555 0144","(201) 555-0100","voicemail",null,"ray"],["02-25T21:15","inbound","+1 807 851 1251","(201) 555-0100","missed",null,"ray"],["02-25T22:50","outbound","(201) 555-0100","2015550144","answered","ray",null]],"new":[[40947,"High","return: repair leak behind wall (open/patch access) at $720 agreed 2027-02-25",{"start":"2027-03-01T08:00","end":"2027-03-01T10:00"},["marco"],"Scheduled"],[40948,"Emergency","pilot keeps going out",{"start":"2027-02-25T18:00","end":"2027-02-25T20:30"},["ray"],"Completed"],[40949,"Emergency","Renee from Halsey PM: unit 11 — water heater leaking from bottom",{"start":"2027-02-25T23:15","end":"2027-02-26T01:45"},["ray"],"Completed"]],"sick":[]}}
+
+## You wrote
+Mary Nguyen is fine with 8:00 today, but Dale and Tasha are still each booked twice at 8:00. Frank now has a job at 8:00 too, so I'm sending Frank a new suggestion before the visits start.
+
+## You called mcp__chat__chat_postMessage
+{"channel":"frank","text":"Frank, two jobs each are still on Dale and Tasha at 8:00 today. I suggest someone rings these two and offers 10:00, when Dale and Tasha show free:\n- Steveen O'Brien, toilet (#40944, Dale), (201) 317-8850\n- Dmmitri Thomas, sink pipe leak (#40935, Tasha), (201) 730-1309\nAlso, I see no job yet for Betty Okonkwo's dryer gas line, which Denise passed to you yesterday."}
+
+## Result
+{"ok":true,"channel":"D-Compass-frank","ts":"2027-02-26T07:00:001794"}
+
+## You called mcp__conjectures__investigate
+{"look_into":[{"question":"Residential plumbing shop, records Jan 4 to Feb 26. Study how double bookings and next-day emergency bookings get made: at booking time, was the slot already taken on that tech, who booked (priya, denise, ray, frank), what time of day, are bookings defaulting to 08:00 next day late in the afternoon, and how often do two jobs sit on one tech at the same start. Is there a cause in how booking is done that a simple fix would remove? A board warning app is already live since early Feb; compare before and after."}]}
+
+## Result
+{"sent":[{"id":"I48"}]}
+
+## You called mcp__sim__wake_me_at
+{"at":"2027-02-26T07:45","reason":"Are Friday 8:00 doubles (40944, 40935) fixed, and Betty Okonkwo gas line booked? If not, ask Priya"}
+
+## Result
+{"ok":true,"at":"2027-02-26T07:45","leftThatDay":2}
+
+## You called mcp__conjectures__investigation_results
+{}
+
+## Result
+{"back":[{"id":"I48","question":"Residential plumbing shop, records Jan 4 to Feb 26. Study how double bookings and next-day emergency bookings get made: at booking time, was the slot already taken on that tech, who booked (priya, denise, ray, frank), what time of day, are bookings defaulting to 08:00 next day late in the afternoon, and how often do two jobs sit on one tech at the same start. Is there a cause in how booking is done that a simple fix would remove? A board warning app is already live since early Feb; compare before and after.","answer":"real","report":"**Urgent, today 26 Feb at 08:00:** Dale has two jobs (#40938, an emergency, and #40944). Tasha also has two (#40900 and #40935).\n\n**Finding: double bookings are real, and they haven't dropped since early February.** I compared each job's first booked time with jobs already on that tech. I used 3 Feb as the split because I found no go-live date for the warning app.\n\n| Booked onto an occupied slot | Before | After |\n|---|---|---|\n| For a later day | 15/221 (7%) | 17/189 (9%) |\n| Same day, earlier job not yet finished | 37/189 (20%) | 29/139 (21%) |\n\n- **Later-day collisions:** 31 of 32 share the exact start time. At 08:00 the rate is 27/214 (13%), against 5/196 (3%) at other times.\n- **Who:** Priya 18/209, Denise 10/104, Ray 2/85, Frank 2/10.\n- **Time of day:** no late-afternoon 08:00 default. From 15:00, 26% of next-day bookings were at 08:00, against 57% earlier. Later-day collision rates were 5% before noon, 11% from 12:00 to 15:00 and 8% after.\n- **Room elsewhere:** in 20 of 32, another qualified tech had nothing in that slot.\n- **Emergencies booked for a later day:** 26% before the 16 Feb same-day rule, 23% after (only 39 since).\n\n**Likely cause (inferred):** booking accepts a second job at the same tech and start. **Simple fix:** for later days, block that unless the booker deliberately overrides, and show the next free tech or time. Same-day emergency squeezes need a separate decision about which visit moves.\n\n**Examples:** #40628 and #40629 (4 Feb), #40908 and #40911 (24 Feb).\n\n**Cost:** among later-day collisions, 14 of 31 attended jobs started over 2 hours after the first booked time. For other 08:00 jobs it was 5 of 146. Techs also flagged doubles on 5 and 19 Jan. I can't put a dollar figure or lost customers on it.\n\n**Unknown:** whether the app warns at booking or only on the board, and when it went live (ask whoever set it up). Whether overlaps were deliberate (Priya, Denise). Moved jobs don't show when they moved or from which tech.\n\n**Also noticed:**\n- Halsey PM unit 11 (#40949): water heater leaking, $2,990 quote awaiting an answer. Follow up today.\n- #40780: toilet leaking at a cracked base, moved three times, done six days after first booked.\n- #40932: still \"Scheduled\" for today but shows an arrival yesterday.\n\nAnswer: real"}],"stillOut":[]}
+
+## You called Edit
+{"replace_all":false,"file_path":"/tmp/russo-Jw5exi/open_problems.md","old_string":"  * Mon 12:45 (2nd reply):","new_string":"  * FRI 07:00: told Frank Fri 8:00 doubles (40944->10:00, 40935->10:00) + Betty gas line no job. I48: double bookings not down since warnings (later-day 7%->9%); warnings fix after, not prevent - put in R6 recheck ~3/5 (idea: warn booker before saving = not possible in fsm). 7:45: doubles fixed? Halsey unit 11 $2,990 quote (40949) + unit 9 to Priya; H18 4h question to Priya later (quiet).\n  * Mon 12:45 (2nd reply):"}
+
+## Result
+The file /tmp/russo-Jw5exi/open_problems.md has been updated successfully. (file state is current in your context — no need to Read it back)
+
+## You wrote
+Mary Nguyen told Ray that 8:00 today with Luis is fine. Dale and Tasha are still each double-booked at 8:00, and Frank now has an 8:00 job too, so I suggested Frank have Steveen O'Brien and Dmmitri Thomas offered 10:00, and noted that Betty Okonkwo's gas line has no job on the board. An investigator found double bookings have stayed about as common since the warning app went live, which I'll bring into the planned follow-up on lateness. At 7:45 I'll check the 8:00 jobs and tell Priya about Halsey's unit 9 and the unanswered quote for unit 11.

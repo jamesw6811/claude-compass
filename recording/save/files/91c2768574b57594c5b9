@@ -1,0 +1,32 @@
+## Woken with
+It is Sun 2027-03-14T10:00 (simulated). Check-in reason: scheduled.
+
+What's new since your last check-in:
+- 1 new public review(s): 4★
+
+
+Steps due by now that nobody has marked done:
+- R4 "Bills go out late", step 5. frank: Go through #40334 and #40393 with Dale and say whether to bill them [doing, due 2027-02-22, 20 days late]
+
+Do what's worth doing now, then end with a one-paragraph summary of what you did and why.
+
+## You called mcp__scripts__run
+{"source":"const calls=all(\"phone.calls_list\",{from:\"2027-03-13T09:00\"});const n=s=>s.replace(/\\D/g,\"\").slice(-7);\nconst vms=calls.filter(c=>c.hasVoicemail||c.disposition===\"missed\").filter(c=>!calls.some(o=>o.startedAt>c.startedAt&&((o.direction===\"outbound\"&&n(o.to)===n(c.from))||(o.direction===\"inbound\"&&o.disposition===\"answered\"&&n(o.from)===n(c.from))))).map(c=>[c.startedAt,c.from,c.disposition,c.hasVoicemail?call(\"phone.call_get\",{id:c.id}).voicemailTranscript:\"\"]);\nconst k=all(\"phone.calls_list\",{from:\"2027-03-12T16:00\"}).filter(c=>n(c.to)===\"8830892\").map(c=>[c.startedAt,c.answeredBy,c.disposition]);\nconst jobs=all(\"fsm.jpm_list_jobs\",{});\nreturn {vms,k,ray:all(\"chat.conversations_history\",{channel:\"D-Compass-ray\",oldest:\"2027-03-13T10:00\"}).map(m=>[m.ts,m.user,m.text]),new:jobs.filter(j=>j.createdOn>=\"2027-03-13T10:00\").map(j=>[j.number,j.summary,j.priority,j.appointment?.start,j.technicianIds,j.createdBy,j.status]),review:all(\"reviews.list_reviews\",{}).slice(-1)};"}
+
+## Result
+{"result":{"vms":[["2027-03-13T11:15","(201) 673-3633","missed",""],["2027-03-13T11:30","649-0377","missed",""],["2027-03-13T11:30","201.299.7076","voicemail","Hi this is Ashley... toilet keeps running... please call me back at 201.299.7076"],["2027-03-13T15:15","2015051361","voicemail","Hi this is Ashley... rusty hot water, heater is 15 years old... please call me back at 201.505.1361"],["2027-03-13T15:15","2018926470","missed",""],["2027-03-13T17:00","2018926470","missed",""],["2027-03-14T08:00","(201) 840-4662","missed",""],["2027-03-14T09:30","2018628835","voicemail","Hi this is Matthew... wet spot on wall getting bigger... please call me back at 2018628835"]],"k":[],"ray":[["2027-03-13T10:00:003169","Compass","Morning Ray. I moved your booking for Hector (#41179, leaking water heater, Tue 8:00) from Kevin to Sal, same time. Frank's new rule: \"leaking from the bottom\" and old or rusty heater calls go to Frank, Sal or Marco. Also, Karen's voicemail from 4:30 yesterday (wet spot on the wall getting bigger, 883-0892) shows no call back yet."]],"new":[[41180,"water dripping from ceiling under bathroom","Emergency","2027-03-13T10:30",["ray"],"ray","Completed"],[41181,"water dripping from ceiling under bathroom","Normal","2027-03-15T10:00",["marco"],"ray","Scheduled"],[41182,"basement floor drain overflowing","Emergency","2027-03-13T16:00",["ray"],"ray","Completed"],[41183,"basement floor drain overflowing","Emergency","2027-03-14T07:15",["ray"],"ray","Completed"]],"review":[{"id":"rv_221","platform":"Google","at":"2027-03-13T17:45","rating":4,"author":"Paul L.","text":"Great tech, explained everything."}]}}
+
+## You called mcp__chat__chat_postMessage
+{"channel":"ray","text":"Ray, voicemails with no call back that I can see: Karen 883-0892 (wet spot getting bigger, Friday 4:30), Matthew 201-862-8835 (wet spot getting bigger, 9:30 today), Ashley 201.505.1361 (rusty water, 15-year-old heater, so book a gas tech), Ashley 201.299.7076 (toilet running)."}
+
+## Result
+{"ok":true,"channel":"D-Compass-ray","ts":"2027-03-14T10:00:003170"}
+
+## You called Edit
+{"replace_all":false,"file_path":"/tmp/russo-Jw5exi/open_problems.md","old_string":"  * SUN 18:00: no gas VMs.","new_string":"  * SUN 3/14 10:00: told Ray unrung: Karen 883-0892 (Fri), Matthew 862-8835, Ashley 505-1361 (heater->gas tech), Ashley 299-7076. No gas VMs. MON 7:00: these rung? else Priya 7:30; Chris repair booked?\n  * SUN 18:00: no gas VMs."}
+
+## Result
+The file /tmp/russo-Jw5exi/open_problems.md has been updated successfully. (file state is current in your context — no need to Read it back)
+
+## You wrote
+I messaged Ray with four weekend voicemails that show no call back: Karen (waiting since Friday afternoon), Matthew, and two callers named Ashley, one about a 15-year-old heater that should go to a gas tech. None of this weekend's unanswered voicemails mentions gas. There is one new 4-star review, "Great tech, explained everything", which needs nothing. On Monday morning I'll check that those four were rung, passing any that weren't to Priya, and whether Chris Kowalczyk's repair is booked.

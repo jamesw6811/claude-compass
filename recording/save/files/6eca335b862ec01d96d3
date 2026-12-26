@@ -1,0 +1,17 @@
+## Woken with
+It is Tue 2027-02-16T14:15 (simulated). Check-in reason: you asked to be woken: Check Mary Campbell and Matthew Gonzalez were told their times and the emergency has a tech; Frank greeting answer.
+
+What's new since your last check-in:
+(nothing flagged)
+
+
+Do what's worth doing now, then end with a one-paragraph summary of what you did and why.
+
+## You called mcp__scripts__run
+{"source":"const jobs=all(\"fsm.jpm_list_jobs\",{});\nreturn {j:[40795,40804].map(n=>{const j=jobs.find(x=>x.number===n);return [n,j.status,j.appointment,j.arrivedOn,j.technicianIds]}),calls:all(\"phone.calls_list\",{}).filter(x=>x.startedAt>=\"2027-02-16T13:00\"&&/8649355|2610962/.test((x.from+x.to).replace(/\\D/g,\"\"))).map(x=>[x.startedAt,x.disposition,x.answeredBy]),chat:[\"D-Compass-marco\",\"D-Compass-frank\",\"D-Compass-priya\"].flatMap(ch=>all(\"chat.conversations_history\",{channel:ch}).filter(m=>m.ts>=\"2027-02-16T14:00:001248\").map(m=>[ch,m.ts,m.user,m.text]))}"}
+
+## Result
+{"result":{"j":[[40795,"Scheduled",{"start":"2027-02-16T14:00","end":"2027-02-16T16:00"},null,["marco"]],[40804,"Working",{"start":"2027-02-16T14:00","end":"2027-02-16T16:00"},"2027-02-16T13:45",["dale"]]],"calls":[["2027-02-16T14:05","missed","marco"],["2027-02-16T14:08","answered","marco"]],"chat":[["D-Compass-marco","2027-02-16T14:00:001248","Compass","Marco, before you drive to Mary Campbell (503 Elm St, now 2 to 4): the visit moved from 10 to 12, and I don't see that anyone has told Mary the new time. Worth a quick ring to 201-864-9355."]]}}
+
+## You wrote
+Both are sorted. Marco rang Mary Campbell at 2:08pm and got through, and Dale has been on site at Matthew Gonzalez's water meter leak since 1:45pm. Frank hasn't answered about the voicemail greeting, so I'll ask once more tomorrow; there was nothing else to do now, and I sent no messages.

@@ -1,0 +1,80 @@
+## Woken with
+It is Fri 2027-02-26T12:00 (simulated). Check-in reason: scheduled.
+
+What's new since your last check-in:
+- message from app:board-heads-up in D-Compass-priya: "Clash: Sal, today. #40953 Fatima Kowalczyk (9:15 to 12:15) overlaps #40712 Michelle Thomas (8:00 to 10:00). For #40953: Open: Sal, 12:00 to 14:00.
+Clash: Sal, today. #40953 Fatima Kowalczyk (9:15 to 12:15) overlaps #40945 Jennifer Campbell (10:00 to 12:00). For #40953: Open: Sal, 12:00 to 14:00."
+- 1 other new chat messages in the shared channels
+
+
+Steps due by now that nobody has marked done:
+- R4 "Bills go out late", step 5. frank: Go through #40334 and #40393 with Dale and say whether to bill them [doing, due 2027-02-22, 4 days late]
+
+Do what's worth doing now, then end with a one-paragraph summary of what you did and why.
+
+## You called mcp__scripts__run
+{"source":"const j=all(\"fsm.jpm_list_jobs\");\nreturn {dm:all(\"chat.search_messages\",{query:\"the\"}).filter(m=>m.ts>'2027-02-26T07:45'&&m.user!=='app:board-heads-up').map(m=>[m.ts,m.channel,m.user,m.text.slice(0,300)]),j:j.filter(x=>x.createdOn>'2027-02-26'||(x.appointment?.start||'').startsWith('2027-02-26')).map(x=>[x.number,x.priority,x.status,x.jobType,x.summary.slice(0,50),x.appointment.start.slice(5),x.technicianIds[0],x.createdOn.slice(5,16),x.customerId]),d:call(\"fsm.accounting_list_invoices\",{status:\"Draft\"}).items.filter(i=>i.createdOn<'2027-02-25').map(i=>[i.id,i.total]),betty:call(\"fsm.crm_search_customers\",{query:\"Okonkwo\"}).items.map(c=>[c.id,c.name]),halsey:all(\"phone.calls_list\",{from:'2027-02-26'}).filter(c=>/5550144|4479661/.test(String(c.from+c.to).replace(/\\D/g,''))).map(c=>[c.startedAt.slice(11),c.direction,c.answeredBy,c.disposition,c.from,c.to])}"}
+
+## Result
+{"result":{"dm":[["2027-02-26T09:00:001817","D-Compass-priya","Compass","Priya, one for Renee at Halsey. Ray was out last night: unit 11's water heater is leaking from the bottom, and the $2,990 replacement has no yes yet, so it's still leaking as far as Ray's note goes. Worth a call this morning. Unit 9's slow tub from Monday also still has no job that I can see."],["2027-02-26T10:00:001837","C-dispatch","ray","Priya, Halsey PM (Renee Halsey, 120 Union Ave) has a tub draining super slow voicemail still open, unit 11 presumably. Nothing booked yet. Can the office call her back and book a time? I already told Renee the water heater quote is $2,990 pricebook, not booked yet."]],"j":[[40880,"Normal","Scheduled","drain","toilet and tub both gurgling","02-26T14:00","marco","02-22T10:15","cust_001g2"],[40900,"High","Completed","toilet","toilet won't flush","02-26T08:00","tasha","02-23T08:45","cust_001gb"],[40932,"High","Completed","water heater","no hot water this morning","02-26T08:00","frank","02-25T09:30","cust_001gr"],[40935,"High","Working","leak","pipe leaking under kitchen sink","02-26T10:00","tasha","02-25T11:30","cust_000e1"],[40937,"Emergency","Completed","gas","gas company red-tagged my boiler","02-26T08:00","marco","02-25T12:30","cust_0012b"],[40938,"Emergency","Completed","leak","leak at the water meter","02-26T08:00","dale","02-25T12:45","cust_001gu"],[40941,"High","Completed","sewer","main line clogs every few months, want it scoped","02-26T08:00","kevin","02-25T13:30","cust_001gv"],[40944,"High","Working","toilet","toilet rocking and leaking at base","02-26T10:00","dale","02-25T14:30","cust_0015i"],[40945,"Normal","Completed","fixture","want a new kitchen faucet installed","02-26T10:00","sal","02-25T15:15","cust_001gx"],[40946,"Emergency","Completed","drain","basement floor drain overflowing","02-26T08:00","luis","02-25T15:45","cust_001gy"],[40950,"High","Completed","drain","tub draining super slow","02-26T10:00","luis","02-26T08:00","cust_0005r"],[40951,"High","Working","diagnostic","weird banging in pipes","02-26T10:00","kevin","02-26T08:15","cust_001am"],[40952,"High","Canceled","gas","gas line for new dryer","02-26T12:00","marco","02-26T08:15","cust_001h0"],[40953,"Emergency","Dispatched","sewer","sewage backing up into basement","02-26T12:00","sal","02-26T08:45","cust_001h1"],[40954,"High","Scheduled","diagnostic","kitchen sink backing up","02-26T12:00","luis","02-26T09:15","cust_001h2"],[40955,"High","Scheduled","drain","Renee from Halsey PM: unit 11 — tub draining super","02-26T14:00","sal","02-26T10:15","cust_0015g"],[40956,"Normal","Scheduled","water heater","pilot keeps going out","03-01T08:00","kevin","02-26T11:00","cust_001h3"],[40957,"Emergency","Scheduled","drain","kitchen sink backing up","02-26T11:30","dale","02-26T11:00","cust_000yt"],[40958,"High","Scheduled","drain","toilet and tub both gurgling","02-26T14:00","tasha","02-26T11:15","cust_0019q"],[40959,"Emergency","Scheduled","leak","Renee from Halsey PM: unit 3 — water dripping from","03-01T08:00","dale","02-26T11:30","cust_0015g"]],"d":[["inv_88433",755],["inv_88494",595],["inv_88851",340],["inv_88898",280]],"betty":[["cust_0000x","Omar Okonkwo"],["cust_0002q","Michael Okonkwo"],["cust_0003f","Okonkwo, Andrew"],["cust_00061","Okonkwo, Richard"],["cust_0006s","Andrew Okonkwo"],["cust_0009c","Andrew Okonkwo"],["cust_0009d","Omar Okonkwo"],["cust_000bg","Mark Okonkwo"],["cust_000d0","Richard Okonkwo"],["cust_000e0","Okonkwo, Michael"],["cust_000j8","Joseph Okonkwo"],["cust_000jw","Chris Okonkwo"],["cust_000m8","Karen Okonkwo"],["cust_000p3","James Okonkwo"],["cust_000to","Linda Okonkwo"],["cust_000w6","Michael Okonkwo"],["cust_000wa","Lisa Okonkwo"],["cust_000yc","Nia Okonkwo"],["cust_000yd","Okonkwo, Thomas"],["cust_000zu","Sandra OOkonkwo"],["cust_0010q","Andrew Okonkwo"],["cust_0012n","Thomas Okonkwo"],["cust_00191","Thomas Okonkwo"],["cust_001aa","Chris Okonkwo"],["cust_001ah","Wei Okonkwo"]],"halsey":[["08:20","outbound","priya","answered","(201) 555-0100","(201) 447-9661"],["09:05","outbound","priya","answered","(201) 555-0100","201.555.0144"],["09:15","inbound",null,"missed","2015550144","(201) 555-0100"],["10:05","outbound","ray","answered","(201) 555-0100","201.555.0144"],["10:20","outbound","priya","answered","(201) 555-0100","(201) 555-0144"],["11:30","inbound","priya","answered","(201) 555-0144","(201) 555-0100"]]},"printed":["fsm.crm_search_customers: Showing 1 to 25 of 35, oldest first. For the ones after these, pass next_cursor as cursor. In a script, all(name, args) reads every page."]}
+
+## You wrote
+The Halsey calls have happened and a unit 11 tub visit is booked for 14:00. A new unit 3 "water dripping" emergency is set for Monday, and a gas line job shows cancelled, so I'm checking both.
+
+## You called mcp__scripts__run
+{"source":"const calls=all(\"phone.calls_list\",{from:'2027-02-26T08:00'});\nconst f=id=>{const x=call(\"fsm.jpm_get_job\",{id});const c=call(\"fsm.crm_get_customer\",{id:x.customerId});return {x,n:c.name,p:c.phones,calls:calls.filter(p=>c.phones.some(q=>String(p.from+p.to).replace(/\\D/g,'').includes(q.replace(/\\D/g,'').slice(-7)))).map(p=>[p.startedAt.slice(11),p.direction,p.answeredBy,p.disposition])}};\nreturn {a:f(\"job_40952\"),b:f(\"job_40959\"),u:call(\"fsm.jpm_get_job\",{id:\"job_40955\"}).summary,m:call(\"fsm.jpm_get_job\",{id:\"job_40712\"}),board:call(\"fsm.dispatch_board\",{date:\"2027-02-26\"}).technicians.map(t=>[t.id,t.status,t.appointments.filter(a=>a.status!=='Completed').map(a=>[a.jobId,a.start.slice(11),a.status])])}"}
+
+## Result
+{"result":{"a":{"x":{"id":"job_40952","number":40952,"customerId":"cust_001h0","businessUnit":"Gas","jobType":"gas","summary":"gas line for new dryer","priority":"High","status":"Canceled","appointment":{"start":"2027-02-26T12:00","end":"2027-02-26T14:00"},"technicianIds":["marco"],"createdBy":"priya","createdOn":"2027-02-26T08:15","notes":[],"photos":[],"timesMoved":0,"tags":[]},"n":"Betty Okonkwo","p":["+1 201 447 9661"],"calls":[["08:20","outbound","priya","answered"]]},"b":{"x":{"id":"job_40959","number":40959,"customerId":"cust_0015g","businessUnit":"Plumbing Service","jobType":"leak","summary":"Renee from Halsey PM: unit 3 — water dripping from ceiling under bathroom","priority":"Emergency","status":"Scheduled","appointment":{"start":"2027-03-01T08:00","end":"2027-03-01T10:00"},"technicianIds":["dale"],"createdBy":"priya","createdOn":"2027-02-26T11:30","notes":[],"photos":[],"timesMoved":0,"tags":[]},"n":"Halsey Property Management (Renee Halsey)","p":["+1 201 555 0144"],"calls":[["09:05","outbound","priya","answered"],["09:15","inbound",null,"missed"],["10:05","outbound","ray","answered"],["10:20","outbound","priya","answered"],["11:30","inbound","priya","answered"]]},"u":"Renee from Halsey PM: unit 11 — tub draining super slow","m":{"id":"job_40712","number":40712,"customerId":"cust_0005b","businessUnit":"Gas","jobType":"gas","summary":"gas company red-tagged my boiler","priority":"Emergency","status":"Scheduled","appointment":{"start":"2027-03-01T08:00","end":"2027-03-01T10:00"},"technicianIds":["sal"],"createdBy":"priya","createdOn":"2027-02-10T07:30","notes":[{"by":"sal","on":"2027-02-22T08:30","text":"Flex connector leak repaired, held under use, tested OK. Gas red tag still waiting on Millbrook to clear. Not billed, left open."},{"by":"sal","on":"2027-02-24T10:30","text":"Flex connector leak repaired, held under use, tested OK again 2/24. Gas red tag still waiting on Millbrook to clear. Not billed, left open."}],"photos":[],"timesMoved":10,"tags":[],"dispatchedOn":"2027-02-26T07:45","arrivedOn":"2027-02-11T08:00","firstAppointment":{"start":"2027-02-11T08:00","end":"2027-02-11T10:00"}},"board":[["frank","available",[]],["sal","traveling",[["job_40953","12:00","Dispatched"],["job_40955","14:00","Scheduled"]]],["dale","onsite",[["job_40944","10:00","Working"],["job_40957","11:30","Scheduled"]]],["marco","available",[["job_40880","14:00","Scheduled"],["job_40952","12:00","Canceled"]]],["kevin","onsite",[["job_40951","10:00","Working"]]],["tasha","onsite",[["job_40935","10:00","Working"],["job_40958","14:00","Scheduled"]]],["luis","available",[["job_40954","12:00","Scheduled"]]],["ray","off",[]]]}}
+
+## You called mcp__chat__chat_postMessage
+{"channel":"priya","text":"Priya, Halsey unit 3 (#40959, water dripping under the bathroom) is set for Monday 8:00. Did Renee pick Monday? If it shouldn't sit over the weekend, Marco shows free until 14:00 today and does leaks."}
+
+## Result
+{"ok":true,"channel":"D-Compass-priya","ts":"2027-02-26T12:00:001852"}
+
+## You called ToolSearch
+{"query":"select:mcp__phone__find_company,mcp__phone__send_sms","max_results":3}
+
+## Result
+
+
+
+## You called mcp__scripts__run
+{"source":"return {chat:all(\"chat.search_messages\",{query:\"Millbrook\"}).filter(m=>!m.user.startsWith('app')&&/tag|inspect|Thomas|40712/i.test(m.text)).map(m=>[m.ts.slice(5,16),m.channel,m.user,m.text.slice(0,300)]),calls:(()=>{const c=call(\"fsm.crm_get_customer\",{id:\"cust_0005b\"});return {n:c.name,p:c.phones,a:c.address,c:all(\"phone.calls_list\",{from:'2027-02-10'}).filter(p=>c.phones.some(q=>String(p.from+p.to).replace(/\\D/g,'').includes(q.replace(/\\D/g,'').slice(-7)))).map(p=>[p.startedAt.slice(5),p.direction,p.answeredBy,p.disposition])}})(),sms:all(\"phone.sms_list\",{from:'2027-02-10'}).filter(s=>/Millbrook|red tag|inspect/i.test(JSON.stringify(s)))}"}
+
+## Result
+{"result":{"chat":[["02-15T13:00","D-Compass-sal","sal","Michelle Thomas #40712 is waiting on Millbrook to clear the red tag, not on a part. Flex connector has held. Booked tomorrow 12 to 2."]],"calls":{"n":"Michelle Thomas","p":["460-4606"],"a":"1078 Fairmont Ave, Fairmont 07413","c":[["02-10T07:35","outbound","priya","answered"],["02-15T12:11","outbound","priya","missed"],["02-15T12:50","outbound","priya","answered"],["02-17T14:00","inbound","priya","answered"],["02-17T15:35","outbound","priya","answered"],["02-18T08:30","inbound","priya","answered"]]},"sms":[]}}
+
+## You called mcp__phone__find_company
+{"query":"Millbrook"}
+
+## Result
+[{"name":"Millbrook Gas","does":"the gas company","texts":false}]
+
+## You called mcp__chat__chat_postMessage
+{"channel":"frank","text":"Frank, one customer looks stuck: Michelle Thomas, gas red tag (#40712, 460-4606). First booked 2/11, now moved to Monday, the tenth move. Sal's notes (2/22, 2/24) say the repair holds and tests OK, and the tag is waiting on Millbrook to clear it. I see no note of a date from Millbrook Gas, and I can't text them. I suggest you or Priya ring Millbrook for a date, then tell Michelle."}
+
+## Result
+{"ok":true,"channel":"D-Compass-frank","ts":"2027-02-26T12:00:001853"}
+
+## You called Edit
+{"replace_all":false,"file_path":"/tmp/russo-Jw5exi/open_problems.md","old_string":"  * Mon 12:45 (2nd reply):","new_string":"  * FRI 12:00: asked Priya re Halsey unit 3 (40959 Mon). Told Frank Michelle Thomas #40712 stuck on Millbrook Gas (moved 10x) - check MON. Betty gas line 40952 cancelled (cause unknown). 15:00: unit 3 answer, H18 4h block to Priya, Tasha app details, R10 window ends.\n  * Mon 12:45 (2nd reply):"}
+
+## Result
+The file /tmp/russo-Jw5exi/open_problems.md has been updated successfully. (file state is current in your context — no need to Read it back)
+
+## You called ToolSearch
+{"query":"select:mcp__sim__wake_me_at","max_results":1}
+
+## Result
+
+
+## You called mcp__sim__wake_me_at
+{"at":"2027-02-26T13:15","reason":"Check Priya's answer on Halsey unit 3 while Marco is free until 14:00; see if Frank answered on the Millbrook red tag"}
+
+## Result
+{"ok":true,"at":"2027-02-26T13:15","leftThatDay":1}
+
+## You wrote
+I sent Frank a short note about Michelle Thomas's gas red tag (#40712), which has now been moved ten times and was booked first on 2/11. Sal's notes say the repair holds and the tag is waiting on Millbrook Gas to clear it. I can't text the gas company, so I suggested that Frank or Priya ring for a date and then tell Michelle. I also asked Priya whether the Halsey unit 3 ceiling drip really can wait until Monday, since Marco showed free until 14:00 today. I have no answer from either yet, and I will check again at 13:15. Betty Okonkwo's gas line job was cancelled, and I don't know why.

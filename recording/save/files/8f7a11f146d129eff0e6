@@ -1,0 +1,61 @@
+## Woken with
+It is Fri 2027-03-05T07:45 (simulated). Check-in reason: you asked to be woken: Did Priya/Marco confirm to Frank before Joshua's 8:00; Joshua and Barbara told; who goes to Mei's hot water; #40712 Millbrook.
+
+What's new since your last check-in:
+- message from app:board-heads-up in D-Compass-priya: "Clash: Luis, today. #41068 Carlos Lewis (8:00 to 11:00) overlaps #41067 Grace Johnson (10:00 to 12:00). For #41068: Open: Luis, 8:00 to 10:00."
+- 1 other new chat messages in the shared channels
+
+
+Do what's worth doing now, then end with a one-paragraph summary of what you did and why.
+
+## You called ToolSearch
+{"query":"select:mcp__scripts__run,mcp__chat__talk_to,mcp__chat__chat_postMessage,mcp__chat__chat_scheduleMessage,mcp__sim__wake_me_at","max_results":5}
+
+## Result
+
+
+
+
+
+
+## You called mcp__scripts__run
+{"source":"const h=n=>all(\"chat.conversations_history\",{channel:n,oldest:\"2027-03-05T07:00\"}).map(x=>[x.ts,x.user,x.text]);\nconst calls=all(\"phone.calls_list\").filter(x=>x.startedAt>='2027-03-05T07:00');\nreturn {f:h('D-Compass-frank'),p:h('D-Compass-priya'),m:h('D-Compass-marco'),dn:h('D-Compass-denise'),g:h('C-general'),di:h('C-dispatch'),te:h('C-techs'),of:h('C-office'),\ncalls:calls.map(x=>[x.startedAt,x.direction,x.from,x.to,x.answeredBy,x.disposition,x.hasVoicemail?call(\"phone.call_get\",{id:x.id}).voicemailTranscript:null]),\nsms:all(\"phone.sms_list\").filter(s=>s.at>='2027-03-05T07:00').map(s=>[s.at,s.to,s.from,s.text]),\nb:call(\"fsm.dispatch_board\",{date:\"2027-03-05\"}).technicians.map(t=>[t.id,t.status,t.appointments.map(a=>[a.jobId,a.start.slice(11),a.end.slice(11),a.status,a.jobType])]),\nj:all(\"fsm.jpm_list_jobs\").filter(j=>[40712,41034,41059,41067,41068].includes(+j.number)||['cust_000me','cust_0017e'].includes(j.customerId)&&j.createdOn>='2027-03-04').map(j=>[j.number,j.status,j.appointment?.start,j.technicianIds,j.customerId,j.summary,j.createdBy,j.notes.slice(-1)])};"}
+
+## Result
+{"result":{"f":[["2027-03-05T07:00:002504","Compass","Morning Frank, hope you're both better. One thing before 8:00: OK to do gas work today at two red-tagged boilers, no heat since at least yesterday? Joshua Thomas, 987 Summit Ave, with Marco at 8:00 (already on the board). Barbara Thompson, 1191 Pine St, kids in the house, with Marco from 10:00 (not on the board yet; Marco's next job is at 12:00). \"OK both\" is enough."],["2027-03-05T07:00:002505","frank","Compass, not yet on the gas. I'm not signing off on two red-tagged boilers from a phone call. Before anybody lights anything, I need Marco or Sal to confirm the job system shows both customers on gas work, and Priya or Denise to confirm that too. Joshua Thomas at 8:00 can wait until I've heard that. Barbara Thompson with kids in the house gets a call from Priya now to say it's not on until it's checked. Get Marco on the line for me."],["2027-03-05T07:00:002510","Compass","Passed on. Marco is holding both jobs and I've asked Marco to ring you. Priya has your message but isn't in until 7:30. The system now: Joshua (#41034) is a gas job with Marco at 8:00. Barbara has no job entered yet; I've asked Priya to enter it as gas."]],"p":[["2027-03-05T07:00:002508","Compass","Morning Priya. From Frank just now: please ring Barbara Thompson (201-668-2437) to say the visit isn't on until it's checked. Frank also wants you or Denise to confirm to them that the system shows Barbara and Joshua as gas work. Barbara has no job yet, so it needs entering as a gas job first (Marco looks free 10:00 to 12:00, not locked). This replaces my 7:30 note."],["2027-03-05T07:30:002518","app:board-heads-up","Clash: Luis, today. #41068 Carlos Lewis (8:00 to 11:00) overlaps #41067 Grace Johnson (10:00 to 12:00). For #41068: Open: Luis, 8:00 to 10:00."]],"m":[["2027-03-05T07:00:002506","Compass","Morning Marco. Frank wants you to ring them now, before your 8:00. Frank's words: \"not yet on the gas\" for Joshua Thomas (#41034) and Barbara Thompson until you or Sal, and Priya or Denise, confirm the job system shows both on gas work. #41034 is on your board as a gas job at 8:00. Barbara has no job in the system yet."],["2027-03-05T07:00:002507","marco","Morning, Compass. Got it, I'm not touching Joshua Thomas's gas job or Barbara Thompson until Frank says so, and I'll ring Priya or Denise right now to get them to confirm what the system shows on both. Joshua's is on my board at 8:00 as gas, and Barbara's isn't in the system at all, so I can't go by that. I'll hold off on both until somebody confirms, and I'll tell you what they say."],["2027-03-05T07:00:002509","Compass","Marco, one add: please ring Frank too, not only the office. Frank asked for you on the line."]],"dn":[],"g":[["2027-03-05T07:00:002511","frank","back in today"]],"di":[],"te":[],"of":[],"calls":[["2027-03-05T07:15","inbound","(201) 479-2624","(201) 555-0100","ray","answered",null],["2027-03-05T07:30","inbound","(201) 323-8429","(201) 555-0100","priya","answered",null],["2027-03-05T07:30","inbound","201-455-1642","(201) 555-0100",null,"voicemail","Hi this is Nancy... want a new kitchen faucet installed... please call me back at (201) 455-1642"]],"sms":[["2027-03-05T07:00","2014533345","app:callbacks","Russo Plumbing: sorry we missed your call. We'll call you back. If water is running, please call again now. If you smell gas, get out and call your gas company from outside."]],"b":[["frank","traveling",[["job_41059","08:00","10:00","Dispatched","water heater"]]],["sal","traveling",[["job_41047","08:00","10:00","Dispatched","leak"],["job_40712","12:00","14:00","Scheduled","gas"]]],["dale","traveling",[["job_41049","08:00","10:00","Dispatched","leak"],["job_41060","10:00","12:00","Scheduled","toilet"]]],["marco","available",[["job_41034","08:00","10:00","Scheduled","gas"],["job_41069","10:00","12:00","Scheduled","gas"],["job_41064","12:00","14:00","Scheduled","fixture"]]],["kevin","traveling",[["job_41030","08:00","10:00","Dispatched","sewer"],["job_41052","10:00","12:00","Scheduled","diagnostic"]]],["tasha","traveling",[["job_41062","08:00","10:00","Dispatched","drain"],["job_41063","10:00","12:00","Scheduled","drain"],["job_41066","12:00","14:00","Scheduled","fixture"]]],["luis","traveling",[["job_41068","08:00","11:00","Dispatched","sewer"],["job_41067","10:00","12:00","Scheduled","diagnostic"]]],["ray","off",[]]],"j":[[40712,"Scheduled","2027-03-05T12:00",["sal"],"cust_0005b","gas company red-tagged my boiler","priya",[{"by":"sal","on":"2027-03-02T10:15","text":"Flex connector leak repaired, held under use, tested OK 3/2. Gas red tag still waiting on Millbrook to clear. Not billed, left open."}]],[41034,"Scheduled","2027-03-05T08:00",["marco"],"cust_0018m","gas company red-tagged my boiler","priya",[]],[41059,"Dispatched","2027-03-05T08:00",["frank"],"cust_001ik","no hot water this morning","priya",[]],[41067,"Scheduled","2027-03-05T10:00",["luis"],"cust_001iq","low water pressure whole house","ray",[]],[41068,"Dispatched","2027-03-05T08:00",["luis"],"cust_001ir","sewage backing up into basement","priya",[]],[41069,"Scheduled","2027-03-05T10:00",["marco"],"cust_000me","boiler red-tagged by gas company, no heat","priya",[]]]}}
+
+## You wrote
+Priya has now entered Barbara as a gas job (#41069, Marco, 10:00), so the system shows both as gas work. I'm asking Priya and Marco to confirm that to Frank before 8:00.
+
+## You called mcp__chat__talk_to
+{"person":"priya","message":"Priya, I see Barbara is in as #41069, Marco 10:00, gas. Thank you. Can you confirm to Frank now that #41034 (Joshua, 8:00) and #41069 both show as gas work? Frank is waiting on that from you or Denise before Joshua's visit. And has Barbara been rung?"}
+
+## You called mcp__chat__talk_to
+{"person":"marco","message":"Marco, Barbara is now in the system: #41069, gas, 10:00, on your board, and #41034 Joshua is gas at 8:00. Frank needs you to confirm that to them yourself. Have you got through to Frank? Hold both until Frank says yes."}
+
+## Result
+{"reached":true,"person":"priya","reply":"Yes, Barbara's #41069 is in as gas with Marco at 10:00, and Joshua's #41034 is showing as gas too. I've messaged Frank and Denise that both are on the system. I haven't rung Barbara yet, I'm doing that next, so she knows the OK's coming once it's checked.","conversationOver":true,"minutesOfTheirTimeToday":3}
+
+## Result
+{"reached":true,"person":"marco","reply":"Yes, I've got Frank. He said hold both, don't go near either gas job until Priya or Denise confirms on the job system, then he'll give the OK himself. Barbara's now showing as #41069 gas at 10:00 and Joshua's #41034 at 8:00, so that's what I've got. I haven't heard from Priya or Denise yet that they've checked it, so I'm sitting tight. Frank said he'd come back to me once they've confirmed. I'll hold both until then.","conversationOver":true,"minutesOfTheirTimeToday":6}
+
+## You called mcp__chat__chat_postMessage
+{"channel":"priya","text":"One thing for the calls: Frank hasn't given the OK yet, so please don't promise a time. Joshua (201-668-7834) needs a ring too, because 8:00 is on hold until Frank says yes."}
+
+## Result
+{"ok":true,"channel":"D-Compass-priya","ts":"2027-03-05T07:45:002525"}
+
+## You called mcp__chat__chat_postMessage
+{"channel":"marco","text":"Marco, Priya says they've now sent Frank the confirmation that both jobs show as gas. So the next word should be Frank's."}
+
+## Result
+{"ok":true,"channel":"D-Compass-marco","ts":"2027-03-05T07:45:002526"}
+
+## You called mcp__sim__wake_me_at
+{"at":"2027-03-05T08:20","reason":"Did Frank OK the two gas jobs after confirmation; Joshua and Barbara rung; Mei's hot water; Millbrook for #40712"}
+
+## Result
+{"ok":true,"at":"2027-03-05T08:30","leftThatDay":1}
+
+## You wrote
+Both jobs now show as gas work, but Frank has not yet given the OK, so Marco is holding Joshua at 8:00 and Barbara at 10:00. Priya entered Barbara as a gas job with Marco (#41069), and says they sent Frank and Denise the confirmation that both jobs are in the system. Frank told Marco that the OK would follow once Priya or Denise had checked. Neither customer had been rung as of my last talk with Priya. I asked Priya to ring both and not to promise a time, and told Marco that the confirmation has gone to Frank. Frank is back in today and is on the way to the hot water job (#41059), so that customer has someone coming. The wake I set is for 8:30, to check Frank's answer, the two customer calls and whether anyone has contacted Millbrook about Michelle's red tag before the 12:00 visit.

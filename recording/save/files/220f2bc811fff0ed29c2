@@ -1,0 +1,103 @@
+## Woken with
+It is Thu 2027-03-11T12:45 (simulated). Check-in reason: Frank has gone through your page and decided.
+
+What's new since your last check-in:
+- message from tasha in D-Compass-tasha: "haven't heard from betty carter yet, haven't rung her since tuesday. will try her after lunch before robert's"
+- Frank on R4 ("Bills go out late"): "#40334 ($755) and #40393 ($595): did you and Dale settle them yesterday? Not yet, keep holding. Keep holding #40334 and #40393. Dale and I haven't been through them yet."
+- Frank on R13 ("Gas heaters booked to non-gas techs"): "Delegated to Compass. Approved. Add the lines to the handbook page and send them once to Priya, Denise, the techs and Ray. Gas heater calls go to me, Sal or Marco from the start, shared out, with Marco getting a day's notice. Non-gas techs make it safe and ring the office. Report back on the counts and any longer waits."
+
+
+Do what's worth doing now, then end with a one-paragraph summary of what you did and why.
+
+## You wrote
+Frank approved the heater change, so I'm adding the lines to the handbook, then checking upcoming heater bookings and telling the people affected.
+
+## You called ToolSearch
+{"query":"select:mcp__handbook__write,mcp__chat__chat_scheduleMessage,mcp__fsm__dispatch_assign,mcp__initiatives__update","max_results":5}
+
+## Result
+
+
+
+
+
+## You called mcp__initiatives__get
+{"id":"R13"}
+
+## Result
+{"title":"Gas heaters booked to non-gas techs","why":"Customers with a failed gas water heater are getting techs you say shouldn't replace it alone. Yesterday you ruled [replacing a gas heater is gas work](1). Nothing written says so, and the booking system [treats it as ordinary water heater work](2).\n\nKevin, Ray, Tasha and Dale billed [29 heater replacements since 1/7](3). Yesterday Kevin [stopped halfway at Kenji Harris's](4).\n\nThe calls are easy to spot. [30 of 36 \"leaking from the bottom\" or \"rusty, 15 years old\" calls](5) ended in a replacement.","solution":"Book those calls to Frank, Sal or Marco from the start. Add these lines to the handbook page \"Gas jobs and Millbrook\":\n\n\"Replacing a gas water heater counts as gas. Office: book 'leaking from the bottom' and old or rusty heater calls to Frank, Sal or Marco, and write 'gas heater' on the job. Share them between the three, and give Marco a day's notice when you can. Kevin, Dale, Tasha and Ray: if a gas heater needs replacing, do not start. Make it safe and ring the office.\"\n\nI would check each morning and afternoon for heater calls booked to the wrong person, and move them to a free gas tech at the same time. If none is free, I ask you. [Kevin is for it](6). [Sal wants a fair share](7). [Marco doesn't want to be the default](8). [Priya will try it](9).","evidence":[{"point":"You ruled that replacing a gas water heater is gas work and Kevin shouldn't do those alone.","source":"You, by chat on Wednesday 3/10","quote":"Yes, replacing a gas water heater counts as gas. Kevin shouldn't do those alone."},{"point":"The booking system counts gas water heaters as 'water heater' jobs, which Kevin, Dale, Tasha and Ray can be given.","source":"Dispatch board job type description and tech list","records":"jobs"},{"point":"Non-gas techs billed 29 heater replacements from 1/7 to 3/9: Kevin 19, Ray 6, Tasha 3, Dale 1.","source":"Invoices with replacement items, matched to jobs","records":"invoices"},{"point":"On 3/10 Kevin left a tankless swap open for a gas tech to test.","source":"Kevin in the dispatch channel, 3/10","quote":"Gas connector and drip leg are fitted by me, needs Frank/Sal/Marco to test and sign off."},{"point":"From 1/4 to 3/7, 18 of 21 'leaking from bottom' and 12 of 15 'rusty, 15 years old' calls ended in a replacement.","source":"Job summaries matched to invoices","records":"jobs"},{"point":"Kevin would rather a gas tech took these calls from the start.","source":"Kevin, by chat today","quote":"Leaking from the bottom and rusty old heaters, I'd rather Frank, Sal or Marco took those from the start."},{"point":"Sal agrees, wants it flagged on the booking, and wants to see the board before taking more than a share.","source":"Sal, by chat today","quote":"I'd want to see the board before I agree to more than my share."},{"point":"Marco doesn't want to take every such call and wants a day's notice.","source":"Marco, by chat today","quote":"Tell Frank I'm fine either way as long as I get a heads-up the day before."},{"point":"Priya will try it; in the 8 to 11 rush Priya may not check who is free.","source":"Priya, by chat today","quote":"I'd probably send them to whoever's up first and fix it later."}],"value":{"low":0,"high":0,"per":"month","also":"Gas work is done only by the three you allow, and customers aren't left with a half-finished heater."},"people":[{"who":"Kevin","talked":"by chat today","weighedIn":true,"view":"For it. Wants Priya told so Kevin isn't booked by accident."},{"who":"Sal","talked":"by chat today","weighedIn":true,"view":"For it, with a fair share and the job flagged at booking."},{"who":"Marco","talked":"by chat today","weighedIn":true,"view":"Not as the default for all. Wants a day's notice. Fine either way with that."},{"who":"Priya","talked":"by chat today","weighedIn":true,"view":"Will try it. Rush hour and reaching you are the snags."},{"who":"Denise, Dale, Tasha, Ray","weighedIn":false}],"cost":"No money. About 3 replacements a week, roughly 5 hours each, move to you, Sal and Marco. Some smaller jobs move the other way.","doubts":"The 29 replacements are all heater replacements; the records don't always say gas or electric, so some may be electric. Room is the other risk: a customer may wait longer when all three gas techs are full, above all at night and weekends, when Ray can't do the swap. I don't know what licence anyone holds; if Kevin is qualified, adding Kevin to the gas list would be simpler.","alternatives":[{"option":"Add Kevin to the gas list","whyNot":"Only right if Kevin is qualified. That is for you to judge."},{"option":"Non-gas tech swaps, gas tech connects and tests","whyNot":"Two visits, and you said Kevin shouldn't do those alone."},{"option":"Do nothing","whyNot":"The office will keep booking these to whoever is free."}],"plan":[{"step":"Add the lines to the page and send them once to Priya, Denise, the techs and Ray","who":"claude","due":"2027-03-12"},{"step":"Each morning and afternoon, move wrongly booked heater jobs or ask you","who":"claude","due":"ongoing"},{"step":"Count replacements done by non-gas techs and report it, with any longer waits","who":"claude","due":"2027-03-26"}],"permissions":[{"action":"handbook.write","target":"Gas jobs and Millbrook","plainly":"Add the quoted lines and send them once to Priya, Denise, the techs and Ray"},{"action":"fsm.dispatch","target":"job schedule","plainly":"Move gas heater jobs to a free gas tech at the same time, and make moves you ask for in chat. No time changes"}],"measure":{"what":"Heater replacements (gas or not recorded) by non-gas techs, per two weeks","unit":"count","baseline":6,"target":0,"checkOn":"2027-03-26"},"conjectures":["H21"],"id":"R13","version":2,"createdAt":"2027-03-11T07:45","stage":"active","changed":["doubts","measure"],"steps":[{"step":"Add the lines to the page and send them once to Priya, Denise, the techs and Ray","who":"claude","due":"2027-03-12","status":"todo"},{"step":"Each morning and afternoon, move wrongly booked heater jobs or ask you","who":"claude","due":"ongoing","status":"todo"},{"step":"Count replacements done by non-gas techs and report it, with any longer waits","who":"claude","due":"2027-03-26","status":"todo"}],"granted":[{"action":"handbook.write","target":"Gas jobs and Millbrook","plainly":"Add the quoted lines and send them once to Priya, Denise, the techs and Ray"},{"action":"fsm.dispatch","target":"job schedule","plainly":"Move gas heater jobs to a free gas tech at the same time, and make moves you ask for in chat. No time changes"}],"asks":[],"log":[{"at":"2027-03-11T07:45","by":"claude","kind":"change","text":"Made clear that the replacement count includes heaters where the record doesn't say gas or electric."},{"at":"2027-03-11T12:45","by":"owner","kind":"decision","text":"Delegated to Compass. Approved. Add the lines to the handbook page and send them once to Priya, Denise, the techs and Ray. Gas heater calls go to me, Sal or Marco from the start, shared out, with Marco getting a day's notice. Non-gas techs make it safe and ring the office. Report back on the counts and any longer waits.","own":true}],"readings":[],"chatBefore":2989,"place":13,"reviewed":[{"claim":"Water heater replacements that involve gas work are routinely booked to and done by techs who are not on the gas list (only Frank, Sal and Marco are): since 2027-01-07, Kevin, Ray, Tasha and Dale billed 29 replacements (WH-500/WH-600), and most of their notes record fitting a gas connector and drip leg. The booking system's 'water heater' job type does not separate gas heaters, and no written page says whether a replacement counts as gas work.","verdict":"holds up"}],"readOn":"2027-03-11","delegatedAt":"2027-03-11T12:45","limits":"Approved. Add the lines to the handbook page and send them once to Priya, Denise, the techs and Ray. Gas heater calls go to me, Sal or Marco from the start, shared out, with Marco getting a day's notice. Non-gas techs make it safe and ring the office. Report back on the counts and any longer waits."}
+
+## You called mcp__scripts__run
+{"source":"const jobs=all(\"fsm.jpm_list_jobs\",{});\nconst up=jobs.filter(j=>![\"Completed\",\"Canceled\"].includes(j.status)&&(j.jobType===\"water heater\"||/heater|pilot/i.test(j.summary))).map(j=>[j.id,j.number,j.summary,j.status,j.appointment?.start,j.technicianIds,j.notes?.map(n=>n.text)]);\nconst chat={};for(const c of [\"D-Compass-priya\",\"D-Compass-frank\",\"C-dispatch\",\"C-office\"]) chat[c]=all(\"chat.conversations_history\",{channel:c,oldest:\"2027-03-11T12:01\"}).map(m=>[m.ts,m.user,m.text]);\nconst calls=all(\"phone.calls_list\",{from:\"2027-03-11T12:00\"}).filter(c=>/7616641|2812666/.test((c.from+c.to).replace(/\\D/g,\"\")));\nreturn {up,chat,calls,j:jobs.filter(j=>[41154,41156].includes(j.number)).map(j=>[j.number,j.appointment,j.technicianIds,j.status])};"}
+
+## Result
+{"result":{"up":[["job_41099",41099,"rusty hot water, heater is 15 years old","Scheduled","2027-03-12T08:00",["sal"],[]],["job_41129",41129,"water heater leaking from bottom","Working","2027-03-11T08:00",["frank"],[]],["job_41140",41140,"gas water heater, 15 years old, rusty water from hot tap; no","Dispatched","2027-03-11T10:00",["marco"],[]]],"chat":{"D-Compass-priya":[],"D-Compass-frank":[],"C-dispatch":[],"C-office":[]},"calls":[{"id":"pc_out_C10229_6386_priya_3671","from":"(201) 555-0100","to":"+1 201 761 6641","startedAt":"2027-03-11T12:35","durationSec":341,"direction":"outbound","disposition":"answered","answeredBy":"priya","tags":[],"hasRecording":false,"hasVoicemail":false}],"j":[[41154,{"start":"2027-03-12T14:00","end":"2027-03-12T16:00"},["frank"],"Scheduled"],[41156,{"start":"2027-03-12T08:00","end":"2027-03-12T10:00"},["kevin"],"Scheduled"]]}}
+
+## You called mcp__handbook__write
+{"title":"Gas jobs and Millbrook","text":"Ring the office with the gas status before you leave the driveway.\n\nIf Millbrook did not shut the gas off: test, close the job and bill it. Do not wait for Millbrook. If a red tag is still on, ring Frank before you close the job.\n\nIf Millbrook did shut it off: sign off your repair, ring Millbrook for the turn-on, and tell the office. The office checks the turn-on is booked, and writes the time and the Millbrook contact's name on the job.\n\nGas work is still only Frank, Sal or Marco. Pilot and thermocouple work on a water heater counts as gas. If you find it on a visit and you are not one of those three, ring the office.\n\nReplacing a gas water heater counts as gas. Office: book 'leaking from the bottom' and old or rusty heater calls to Frank, Sal or Marco, and write 'gas heater' on the job. Share them between the three, and give Marco a day's notice when you can. Kevin, Dale, Tasha and Ray: if a gas heater needs replacing, do not start. Make it safe and ring the office."}
+
+## Result
+{"ok":true,"version":2}
+
+## You called mcp__chat__chat_postMessage
+{"channel":"priya","text":"Priya, Frank said yes on heaters. Replacing a gas water heater counts as gas. Book \"leaking from the bottom\" and old or rusty heater calls to Frank, Sal or Marco, shared out, and write \"gas heater\" on the job. Give Marco a day's notice when you can. It's on the handbook page \"Gas jobs and Millbrook\"."}
+
+## Result
+{"ok":true,"channel":"D-Compass-priya","ts":"2027-03-11T12:45:003028"}
+
+## You called mcp__chat__chat_postMessage
+{"channel":"sal","text":"Sal, Frank approved it: \"leaking from the bottom\" and old or rusty heater calls get booked to Frank, Sal or Marco from the start, shared out, with \"gas heater\" on the job. You wanted to see the load before taking more than your share. I'll be counting who gets them, so tell me if it gets lopsided."}
+
+## Result
+{"ok":true,"channel":"D-Compass-sal","ts":"2027-03-11T12:45:003029"}
+
+## You called mcp__chat__chat_postMessage
+{"channel":"marco","text":"Marco, Frank approved it: \"leaking from the bottom\" and old or rusty heater calls go to Frank, Sal or Marco from the start. They're shared out, so you're not the default, and the office is to give you a day's notice when it can."}
+
+## Result
+{"ok":true,"channel":"D-Compass-marco","ts":"2027-03-11T12:45:003030"}
+
+## You called mcp__chat__chat_postMessage
+{"channel":"kevin","text":"Kevin, Frank approved it: replacing a gas water heater counts as gas, and those calls get booked to Frank, Sal or Marco from the start. If you find a gas heater that needs replacing, don't start. Make it safe and ring the office."}
+
+## Result
+{"ok":true,"channel":"D-Compass-kevin","ts":"2027-03-11T12:45:003031"}
+
+## You called mcp__chat__chat_postMessage
+{"channel":"dale","text":"Dale, new from Frank today: replacing a gas water heater counts as gas. Those calls get booked to Frank, Sal or Marco. If you find a gas heater that needs replacing, don't start. Make it safe and ring the office."}
+
+## Result
+{"ok":true,"channel":"D-Compass-dale","ts":"2027-03-11T12:45:003032"}
+
+## You called mcp__chat__chat_postMessage
+{"channel":"tasha","text":"Thanks, Tasha, after lunch is fine for Betty. Also new from Frank today: replacing a gas water heater counts as gas. If you find one that needs replacing, don't start. Make it safe and ring the office."}
+
+## Result
+{"ok":true,"channel":"D-Compass-tasha","ts":"2027-03-11T12:45:003033"}
+
+## You called mcp__chat__chat_postMessage
+{"channel":"ray","text":"Ray, new from Frank today: replacing a gas water heater counts as gas. If a gas heater needs replacing on one of your calls, don't start. Make it safe and ring the office, so Frank, Sal or Marco can take it."}
+
+## Result
+{"ok":true,"channel":"D-Compass-ray","ts":"2027-03-11T12:45:003034"}
+
+## You called mcp__chat__chat_scheduleMessage
+{"channel":"denise","post_at":"2027-03-12T08:05","text":"Morning Denise. Frank decided yesterday: replacing a gas water heater counts as gas. Book \"leaking from the bottom\" and old or rusty heater calls to Frank, Sal or Marco, shared out, write \"gas heater\" on the job, and give Marco a day's notice when you can. It's on the handbook page \"Gas jobs and Millbrook\"."}
+
+## Result
+{"ok":true,"scheduled_message_id":"Q101","channel":"D-Compass-denise","post_at":"2027-03-12T08:15"}
+
+## You called mcp__initiatives__update
+{"id":"R13","steps":[{"number":1,"status":"done","note":"Page updated 3/11. Sent to Priya, Sal, Marco, Kevin, Dale, Tasha and Ray. Denise gets it Friday 8:05. I left out Luis, who isn't given heater jobs."},{"number":2,"status":"doing","note":"3/11 12:45: no open heater job is booked to a non-gas tech."}],"note":"The handbook lines are in. Today's and upcoming heater jobs are all with you, Sal or Marco. I'll check each morning and afternoon, and report the counts and any longer waits on 3/26."}
+
+## Result
+{"id":"R13","ownerSees":"Gas heaters booked to non-gas techs\n[Problem] Customers with a failed gas water heater are getting techs you say shouldn't replace it alone\n[Solution] Book those calls to Frank, Sal or Marco from the start\nThe handbook lines are in. Today's and upcoming heater jobs are all with you, Sal or Marco. I'll check each morning and afternoon, and report the counts and any longer waits on 3/26.\n[Steps] Each morning and afternoon, move wrongly booked heater jobs or ask you Count replacements done by non-gas techs and report it, with any longer waits\n[Closed until they open it: done steps, project details, conversation]","steps":["1. Add the lines to the page and send them once to Priya, Denise, the techs and Ray [done]","2. Each morning and afternoon, move wrongly booked heater jobs or ask you [doing]","3. Count replacements done by non-gas techs and report it, with any longer waits [todo]"]}
+
+## You called Edit
+{"replace_all":false,"file_path":"/tmp/russo-Jw5exi/open_problems.md","old_string":"  * SUN 18:00: no gas VMs.","new_string":"  * THU 12:45: R13 APPROVED+started (page v2, sent; Denise sched Fri 8:05). Every morning+afternoon: open heater jobs on non-gas tech -> move (dispatch permission) or ask Frank. Count 3/26 + longer waits. R4 bills: keep holding. #41154 now Frank Fri 14:00.\n  * SUN 18:00: no gas VMs."}
+
+## Result
+The file /tmp/russo-Jw5exi/open_problems.md has been updated successfully. (file state is current in your context — no need to Read it back)
+
+## You wrote
+The two new lines are on the "Gas jobs and Millbrook" handbook page, and I told Priya, Sal, Marco, Kevin, Dale, Tasha and Ray; Denise is off today, so theirs goes tomorrow morning. I left out Luis, who isn't given heater jobs. No open heater job is booked to a non-gas tech right now, so I moved nothing. The two January bills stay held, as you asked. Priya rang Chris Kowalczyk about the red-tagged boiler, and that job is now yours tomorrow at 2 pm, but I don't yet know whether there is heat tonight. I also haven't seen a call to Joseph Patel about the ceiling drip, which is still booked on Kevin for tomorrow at 8, so I'll check both at 1:45.

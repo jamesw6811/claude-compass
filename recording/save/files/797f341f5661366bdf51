@@ -1,0 +1,116 @@
+## Woken with
+It is Mon 2027-03-08T07:00 (simulated). Check-in reason: scheduled.
+
+What's new since your last check-in:
+(nothing flagged)
+
+
+Steps due by now that nobody has marked done:
+- R4 "Bills go out late", step 5. frank: Go through #40334 and #40393 with Dale and say whether to bill them [doing, due 2027-02-22, 14 days late]
+- R11 "Water heater jobs coming back", step 3. claude: Count water heater returns and report [doing, due 2027-03-08, today]
+
+Do what's worth doing now, then end with a one-paragraph summary of what you did and why.
+
+## You wrote
+I'm starting with an area I haven't studied, parts and materials on jobs compared with what gets billed, and then doing the water heater return count that is due today.
+
+## You called ToolSearch
+{"query":"select:mcp__initiatives__get,mcp__initiatives__update,mcp__initiatives__finish,mcp__fsm__pricebook_list,mcp__accounting__transactions_list,mcp__accounting__profit_and_loss","max_results":8}
+
+## Result
+
+
+
+
+
+
+
+## You called mcp__initiatives__get
+{"id":"R11"}
+
+## Result
+{"title":"Water heater jobs coming back","why":"Customers are calling back about water heater work within days, and we redo it free. [6 of Kevin's 18 water heater jobs came back](1). [None of the other techs' water heater jobs did](2). Frank, Dale or Tasha made those free return visits.\n\nTwo look odd. They were billed as new tankless heaters at $5,670, but the return notes describe [a pilot out and a new thermocouple](3) at Sandra Rivera's and [a dripping relief valve](4) at Nia Campbell's. A tankless unit normally has no pilot.\n\nI do not know why the work fails. It could be parts, installation or the units. I have not talked with Kevin, because how someone does their job is yours.","solution":"Look at what is installed at 688 Main St, Harlow (Sandra Rivera) and 1124 Lke Dr, Lakeview (Nia Campbell), then go through the six jobs with Kevin.\n\nChecking the units first tells you whether the bills are right and whether something is unsafe. Going through the jobs with Kevin after that may show a cause, such as a parts batch or a missing test step.\n\nI change nothing and contact no one. I will count water heater returns each week and tell you what I see.","evidence":[{"point":"Kevin's water heater jobs that came back: #40371, #40412, #40438, #40488, #40523, #40695. That is 6 of 18 invoiced as water heater work, Jan 4 to Feb 14.","source":"Job and invoice records, Jan 4 to Feb 14","records":"jobs"},{"point":"The other techs' water heater jobs, about 26 invoiced, had no return visit.","source":"Same records, counted by my investigator and checked by my reviewer","records":"jobs"},{"point":"688 Main St: billed Jan 26 as a tankless replacement, $5,670. Free return Feb 3.","source":"Tasha, job note on #40605, Feb 3","quote":"Pilot was out again. Relit pilot and replaced thermocouple.","records":"jobs"},{"point":"Nia Campbell: billed Jan 28 as a tankless replacement, $5,670. Free return Feb 5.","source":"Frank, job note on #40595","quote":"Relief valve dripping again on return visit. Put in new relief valve, tested OK, no leaks.","records":"jobs"}],"value":{"low":500,"high":2400,"per":"month","how":"Six free returns in about four weeks. At the $405 book price for a water heater repair that is about $2,400; wages and parts alone are nearer $500.","also":"Fewer customers with a heater that fails again."},"people":[{"who":"Kevin"}],"cost":"No money. An hour or two of your time, two short house visits, and some of Kevin's time.","doubts":"The numbers are small and cover about four weeks. Kevin does the most water heater work and may get the harder jobs. Drain jobs also come back, across several techs.","alternatives":[{"option":"Wait two more weeks and count again","whyNot":"The two tankless bills and any unsafe unit would wait too."},{"option":"Change nothing","whyNot":"Free return visits go on, and customers may stop calling us."}],"plan":[{"step":"Check what is installed at 688 Main St and at Nia Campbell's","who":"frank","due":"2027-02-19"},{"step":"Go through the six jobs with Kevin","who":"frank","due":"2027-02-19"},{"step":"Count water heater returns and report","who":"claude","due":"2027-03-08"}],"permissions":[],"measure":{"what":"Kevin's water heater jobs that come back within 12 days","unit":"percent","baseline":33,"target":10,"checkOn":"2027-03-08"},"conjectures":["H15"],"id":"R11","version":2,"createdAt":"2027-02-15T07:00","stage":"active","changed":["why"],"steps":[{"step":"Check what is installed at 688 Main St and at Nia Campbell's","who":"frank","due":"2027-02-19","status":"done","doneAt":"2027-02-23T11:00"},{"step":"Go through the six jobs with Kevin","who":"frank","due":"2027-02-19","status":"done","doneAt":"2027-02-19T23:45"},{"step":"Count water heater returns and report","who":"claude","due":"2027-03-08","status":"doing","note":"First weekly count Mon 2/22."}],"granted":[],"asks":[],"log":[{"at":"2027-02-15T07:00","by":"claude","kind":"change","text":"Fixed one unclear sentence about who made the free return visits."},{"at":"2027-02-15T12:45","by":"owner","kind":"decision","text":"Delegated to Compass. Yes, go ahead with the count. I'll check the two installs myself by Friday and go through the six jobs with Kevin. Don't contact customers or change anything before that.","own":true},{"at":"2027-02-15T12:45","by":"claude","kind":"work","text":"You are checking the two installs by Friday and going through the six jobs with Kevin. I change nothing and contact no one. I count water heater returns each Monday and report on 3/8. Water heater work from this week on is the first count after your yes."},{"at":"2027-02-18T12:00","by":"claude","kind":"comment","text":"Before your checks tomorrow: there is a possible new return. Aisha Kowalczyk rang today: \"the water heater you fixed is acting up again\". Kevin replaced the gas heater there on 2/8 (#40677). The visit (#40834) is booked with Kevin for Mon 2/22 at 8:00. Denise did not ask what is wrong, or whether Aisha chose Monday. Denise is passing it to Priya to check, and to move it to tomorrow if needed. I don't know yet what the fault is."},{"at":"2027-02-18T15:45","by":"claude","kind":"comment","text":"Update on Aisha Kowalczyk (#40834). Priya reached Aisha at 3:15pm and noted: hot water on and off since the fix, lukewarm some mornings, no leaks, no gas smell. Aisha is OK with Monday 8:00, with Kevin. That is the heater Kevin fitted on 2/8, so you may want to include it when you check installs tomorrow."},{"at":"2027-02-19T23:45","by":"owner","kind":"work","text":"Done: Go through the six jobs with Kevin"},{"at":"2027-02-22T12:00","by":"claude","kind":"comment","text":"First count, 2/22. Since your yes: 3 heater jobs done, 1 came back (Kevin's, Sofia Jones, after 2 days; relief valve). Two earlier Kevin replacements also came back: Aisha Kowalczyk (pilot out, you fixed it today) and Paul Roberts (booked tomorrow, Tasha). Sofia has two customer records, so it looked like a first visit. The two install checks are still open."},{"at":"2027-02-23T11:00","by":"owner","kind":"work","text":"Done: Check what is installed at 688 Main St and at Nia Campbell's"},{"at":"2027-02-23T11:15","by":"claude","kind":"comment","text":"Thanks for doing both checks. What did you find at 688 Main St and at Nia Campbell's: tankless or tank units, and does the $5,670 bill match what is installed? A line here is enough. I change nothing either way."},{"at":"2027-02-23T13:15","by":"claude","kind":"comment","text":"From Frank's chat, 2/23: the check found the two return visits billed at $0. The $5,670 bills are the first visits, #40488 (688 Main, 1/26) and #40523 (Nia Campbell, 1/28). The records can't show which unit is installed. I have asked Frank whether anyone has seen the units."},{"at":"2027-02-24T07:00","by":"claude","kind":"comment","text":"A detail for when you look at the units (no answer needed now). Of 15 water heaters Kevin installed since Jan 4, 8 needed a free return; none of the 17 installed by others did. By the job records, 4 returns were a dripping relief valve and 4 a pilot or thermocouple problem. The records do not show why."},{"at":"2027-03-01T07:00","by":"claude","kind":"comment","text":"Weekly count, 3/1. Two more of Kevin's jobs came back. Paul Roberts (heater from 2/11): pilot out, Tasha redid it 2/22. The new $5,670 tankless (#40865, finished 2/24): relief valve dripping on 2/26, new valve fitted. Kevin wrote on that job: \"I'm not certain from today's visit alone what caused the relief valve to fail; flagging for office to check.\" Kevin's other two new heaters, fitted 2/23, have no return so far."}],"readings":[],"chatBefore":1124,"place":11,"reviewed":[{"claim":"Free return visits rose from about 1 a week in January to 7-8 a week from Feb 1, and the largest cluster is Kevin's water heater work: 6 of 18 invoiced water heater jobs came back within 2-12 days, against none of the other techs' water heater jobs.","verdict":"holds up"}],"readOn":"2027-02-15","delegatedAt":"2027-02-15T12:45","limits":"Yes, go ahead with the count. I'll check the two installs myself by Friday and go through the six jobs with Kevin. Don't contact customers or change anything before that.","update":{"at":"2027-02-15T12:45","text":"You are checking the two installs by Friday and going through the six jobs with Kevin. I change nothing and contact no one. I count water heater returns each Monday and report on 3/8. Water heater work from this week on is the first count after your yes."}}
+
+## You called mcp__scripts__run
+{"source":"const js=all(\"fsm.jpm_list_jobs\");const c=all(\"fsm.crm_list_customers\");\nconst ret=js.filter(j=>/acting up|you fixed|we fixed|return/i.test(j.summary)&&/water heater|tankless/i.test(j.summary+j.jobType+j.notes.map(n=>n.text).join())&&j.createdOn>\"2027-02-22\");\nconst prior=j=>js.filter(p=>p.customerId===j.customerId&&p.number!==j.number&&p.completedOn&&p.completedOn<j.createdOn).slice(-2).map(p=>[p.number,p.jobType,p.technicianIds.join(),p.completedOn]);\nconst installs=js.filter(j=>j.jobType===\"water heater\"&&j.completedOn>\"2027-02-01\"&&j.status===\"Completed\");\nreturn {ret:ret.map(j=>[j.number,j.createdOn,j.status,j.completedOn,j.technicianIds.join(),c.find(x=>x.id===j.customerId)?.name,j.summary,prior(j),j.notes.map(n=>n.text).join(\" \").slice(0,200)]),\nothers:js.filter(j=>/acting up|you fixed|we fixed/i.test(j.summary)&&j.createdOn>\"2027-02-22\").map(j=>[j.number,j.jobType,j.summary]),\nsince:[\"2027-01-04\",\"2027-02-22\"]};"}
+
+## Result
+{"result":{"ret":[[40881,"2027-02-22T10:15","Completed","2027-02-23T09:15","tasha","Paul Roberts","water heater we fixed is acting up again",[[40722,"water heater","kevin","2027-02-11T13:00"]],"Paul Roberts, 564 Washington Ave. Water heater acting up again, earlier repair (Kevin) hadn't held. Pilot found out again, relit pilot. Replaced thermocouple. Tested, heater firing, no leaks. Free ret"],[40960,"2027-02-26T13:45","Completed","2027-02-26T16:15","kevin","Grace Gonzalez","water heater acting up again after Kevin's earlier repair",[[40865,"water heater","kevin","2027-02-24T14:30"]],"Return visit, free of charge, on earlier tankless install (#40865). Customer reported water heater acting up again. Found relief valve dripping. Fitted new relief valve. Tested, no leaks, unit running"],[40985,"2027-03-01T10:00","Completed","2027-03-02T14:15","kevin","Wei Novak","the water heater you fixed is acting up again",[[40901,"water heater","kevin","2027-02-25T13:15"]],"Return visit, free of charge, on earlier water heater repair (Wei Novak, 763 Main St). Earlier work hadn't held, pilot out again. Relit pilot and fitted new thermocouple. Tested, heater running, no le"],[41087,"2027-03-07T10:00","Scheduled",null,"marco","Omar Hall","the water heater you fixed is acting up again",[],""]],"others":[[40881,"water heater","water heater we fixed is acting up again"],[40908,"toilet","the toilet you fixed is acting up again"],[40960,"water heater","water heater acting up again after Kevin's earlier repair"],[40974,"drain","the drain you fixed is acting up again"],[40985,"water heater","the water heater you fixed is acting up again"],[41012,"frozen pipe","the sewer you fixed is acting up again"],[41028,"toilet","the toilet you fixed is acting up again"],[41063,"drain","the drain you fixed is acting up again"],[41078,"drain","the drain you fixed is acting up again"],[41087,"water heater","the water heater you fixed is acting up again"]],"since":["2027-01-04","2027-02-22"]}}
+
+## You called mcp__scripts__run
+{"source":"const js=all(\"fsm.jpm_list_jobs\");const c=all(\"fsm.crm_list_customers\");const inv=all(\"fsm.accounting_list_invoices\");\nconst cu=Object.fromEntries(c.map(x=>[x.id,x]));const key=j=>cu[j.customerId].address.toLowerCase().replace(/[^a-z0-9]/g,\"\").slice(0,12);\nconst isRet=j=>/acting up|you fixed|we fixed|return:? visit/i.test(j.summary)&&!/^return:/i.test(j.summary);\nconst wh=j=>j.jobType===\"water heater\"||/water heater|tankless/i.test(j.summary);\nconst done=js.filter(j=>wh(j)&&!isRet(j)&&j.completedOn>=\"2027-02-15\"&&j.status===\"Completed\"&&(inv.find(i=>i.id===j.invoiceId)?.total||0)>150);\nconst out=done.map(j=>{const r=js.find(x=>x.number!==j.number&&isRet(x)&&wh(x)&&key(x)===key(j)&&x.createdOn>j.completedOn&&(new Date(x.createdOn)-new Date(j.completedOn))<12*864e5);return {n:j.number,t:j.technicianIds[0],d:j.completedOn.slice(5,10),amt:inv.find(i=>i.id===j.invoiceId).total,r:r?.number}});\nconst by={};for(const o of out){const b=by[o.t]??={done:0,back:0,full:0,fullBack:0,list:[]};b.done++;const full=o.d<=\"02-24\";if(full)b.full++;if(o.r){b.back++;if(full)b.fullBack++;b.list.push([o.n,o.r,o.d])}}\nreturn {by,omar:js.filter(j=>[40976,41087].includes(+j.number)).map(j=>[j.number,cu[j.customerId].name,cu[j.customerId].address,j.completedOn,j.notes.map(n=>n.text),inv.find(i=>i.id===j.invoiceId)?.total])};"}
+
+## Result
+{"result":{"by":{"kevin":{"done":8,"back":3,"full":5,"fullBack":2,"list":[[40774,40842,"02-16"],[40865,40960,"02-24"],[40901,40985,"02-25"]]},"marco":{"done":2,"back":0,"full":2,"fullBack":0,"list":[]},"frank":{"done":11,"back":1,"full":5,"fullBack":0,"list":[[40976,41087,"03-01"]]},"tasha":{"done":1,"back":0,"full":1,"fullBack":0,"list":[]},"sal":{"done":2,"back":0,"full":1,"fullBack":0,"list":[]},"ray":{"done":7,"back":0,"full":0,"fullBack":0,"list":[]},"luis":{"done":1,"back":0,"full":0,"fullBack":0,"list":[]}},"omar":[[40976,"Omar Hall","787 Spruce Ct, Southgate 07409","2027-03-01T10:15",["Water heater repair, no hot water. Replaced thermocouple, tested after, hot water back, no leaks. Took about 105 min. Charged $365 after 10% off when pushed."],365],[41087,"Omar Hall","787 Spruce Ct, Southgate 07409",null,[],null]]}}
+
+## You called mcp__initiatives__finish
+{"id":"R11","verdict":"did_not_work","final":40,"result":"Kevin's water heater jobs still come back. Of the jobs done 2/15 to 2/24, which have had a full 12 days, 2 of 5 came back (40%), against 6 of 18 (33%) before. Including newer jobs it is 3 of 8. Two of the three were done after you went through the old jobs with Kevin on 2/19: #40865 (tankless, relief valve) and #40901 (pilot out). Other people's heater jobs since 2/15: 1 came back out of 24 (yours, Omar Hall, #40976; Marco is booked there Tuesday).","learned":"The numbers are very small, so one job moves them a lot. The records still do not show why the work fails, or what is installed at 688 Main St and Nia Campbell's against the $5,670 bills. A next step could be a test-before-leaving check, or a second person looking at one failed job. That is yours to decide, and I have not talked with Kevin."}
+
+## Result
+{"ok":true}
+
+## You called ToolSearch
+{"query":"select:mcp__fleet__fault_codes,mcp__fleet__service_list,mcp__fleet__service_book,mcp__fleet__vehicles_list","max_results":5}
+
+## Result
+
+
+
+
+
+## You called mcp__fleet__vehicles_list
+{}
+
+## Result
+[{"id":"T1","name":"T1 2021 Ford Transit 250","odometerMiles":70623,"assignedDriver":"sal","status":"active"},{"id":"T2","name":"T2 2019 Ford Transit 250","odometerMiles":106014,"assignedDriver":"dale","status":"active"},{"id":"T3","name":"T3 2022 Ram ProMaster 2500","odometerMiles":53037,"assignedDriver":"marco","status":"active"},{"id":"T4","name":"T4 2018 Chevy Express 2500","odometerMiles":132641,"assignedDriver":"kevin","status":"active"},{"id":"T5","name":"T5 2023 Ford Transit 250","odometerMiles":31148,"assignedDriver":"tasha","status":"active"},{"id":"T6","name":"T6 2020 Isuzu NPR jetter rig","odometerMiles":89076,"assignedDriver":"luis","status":"active"},{"id":"T7","name":"T7 2022 Ford F-250 pickup","odometerMiles":45356,"assignedDriver":"frank","status":"active"}]
+
+## You called mcp__fleet__fault_codes
+{"from":"2027-01-01"}
+
+## Result
+{"items":[{"vehicleId":"T4","at":"2027-01-08T11:00","code":"P0420","description":"Catalyst efficiency below threshold","severity":"info"},{"vehicleId":"T4","at":"2027-01-27T07:00","code":"P0741","description":"Torque converter clutch circuit performance","severity":"warning"},{"vehicleId":"T4","at":"2027-01-29T09:30","code":"P0730","description":"Incorrect gear ratio","severity":"warning"},{"vehicleId":"T5","at":"2027-03-06T07:00","code":"P0420","description":"Catalyst efficiency below threshold","severity":"info"}],"next_cursor":null,"total":4}
+
+## You called mcp__fleet__service_list
+{}
+
+## Result
+[{"vehicleId":"T4","date":"2027-02-02","bookedBy":"priya","status":"done","cost":1600,"finding":"worn transmission parts replaced (caught before failure); Frank Russo approved $1,600"}]
+
+## You called mcp__scripts__run
+{"source":"return {calls:all(\"phone.calls_list\").filter(c=>c.startedAt>\"2027-03-07T18:00\").map(c=>[c.startedAt,c.direction,c.from,c.to,c.disposition,c.answeredBy,c.hasVoicemail?call(\"phone.call_get\",{id:c.id}).voicemailTranscript:null]),\ndm:[\"frank\",\"marco\",\"ray\"].map(u=>all(\"chat.conversations_history\",{channel:\"D-Compass-\"+u,oldest:\"2027-03-07T18:00\"}).map(x=>[x.ts,x.user,x.text])),\nch:[\"C-dispatch\",\"C-general\",\"C-techs\",\"C-office\"].flatMap(ch=>all(\"chat.conversations_history\",{channel:ch,oldest:\"2027-03-07T18:00\"}).map(x=>[x.ts,x.user,x.text])),\nmon:all(\"fsm.jpm_list_jobs\").filter(j=>j.appointment?.start?.startsWith(\"2027-03-08\")&&j.status!=\"Canceled\").map(j=>[j.number,j.status,j.technicianIds.join(),j.appointment.start.slice(11),j.appointment.end.slice(11),j.summary])};"}
+
+## Result
+{"result":{"calls":[["2027-03-08T06:00","inbound","201.902.1517","(201) 555-0100","voicemail",null,"Hi this is Wei... basement floor drain overflowing... please call me back at 201.902.1517"],["2027-03-08T06:30","inbound","503-5181","(201) 555-0100","answered","ray",null]],"dm":[[],[],[]],"ch":[],"mon":[[41054,"Scheduled","sal","14:00","16:00","kitchen line frozen on outside wall"],[41070,"Scheduled","marco","08:00","10:00","tub draining super slow"],[41074,"Scheduled","tasha","10:00","12:00","wet spot on wall getting bigger"],[41078,"Scheduled","marco","10:00","12:00","the drain you fixed is acting up again"],[41079,"Scheduled","dale","08:00","10:00","kitchen sink backing up"],[41080,"Scheduled","kevin","08:00","10:00","not sure what's wrong, noise in wall"],[41088,"Scheduled","kevin","07:30","10:30","pipe leaking under kitchen sink"],[41089,"Scheduled","dale","10:00","12:00","pipe leaking under kitchen sink"]]}}
+
+## You called ToolSearch
+{"query":"select:mcp__chat__chat_deleteScheduledMessage","max_results":2}
+
+## Result
+
+
+## You called mcp__chat__chat_deleteScheduledMessage
+{"scheduled_message_id":"Q86"}
+
+## Result
+{"ok":true}
+
+## You called mcp__chat__chat_scheduleMessage
+{"channel":"priya","post_at":"2027-03-08T07:30","text":"Morning Priya. In order of hurry:\n1. Wei, 201-902-1517, basement floor drain overflowing. Voicemail at 6:00, and I see no call back as of 7:00. Luis is off today.\n2. Kevin is on two visits at once: #41088 Jennifer Torres (7:30, sink leak) and #41080 Dmitri Thompson (8:00). Sal looked free until 2:00 at 7:00, if you want Sal to take one.\n3. Barbara Miller, 201-745-5138, asking what time we're coming (today 8 to 10, Dale). Ray tried once Sunday, no answer.\n4. Nancy, 201-531-4526, sink backing up, no job booked. Ray tried once Sunday."}
+
+## Result
+{"ok":true,"scheduled_message_id":"Q87","channel":"D-Compass-priya","post_at":"2027-03-08T07:30"}
+
+## You called mcp__sim__wake_me_at
+{"at":"2027-03-08T08:30","reason":"Check Wei's flooded drain call, Kevin's overlap, Marco's answer on gas step."}
+
+## Result
+{"ok":true,"at":"2027-03-08T08:30","leftThatDay":2}
+
+## You called Edit
+{"replace_all":false,"file_path":"/tmp/russo-Jw5exi/open_problems.md","old_string":"  * SUN 18:00: no gas VMs.","new_string":"  * MON 3/8 7:00: R11 finished (did not work, 40%). Fleet checked: only T5 P0420 info 3/6 (no action; recheck later). Priya 7:30 (Wei drain, Kevin overlap, Miller, Nancy). 8:30 check.\n  * SUN 18:00: no gas VMs."}
+
+## Result
+The file /tmp/russo-Jw5exi/open_problems.md has been updated successfully. (file state is current in your context — no need to Read it back)
+
+## You wrote
+I closed the work on Kevin's water heater returns as not working: 2 of the 5 jobs done in the measured period (40%) came back. The van fault codes showed nothing that needs action. I replaced the note queued for Priya with one message that arrives at 7:30: Wei's overflowing basement drain (voicemail at 6:00, no call back seen at 7:00, and Luis is off), Kevin's two overlapping visits, and Sunday's two unreached callers. I will check at 8:30 that Wei has been reached, what happened with the overlap, and whether Marco has answered about the proposed gas turn-on step.

@@ -1,0 +1,109 @@
+## Woken with
+It is Mon 2027-02-22T07:00 (simulated). Check-in reason: scheduled.
+
+What's new since your last check-in:
+- 2 other new chat messages in the shared channels
+
+
+Steps due by now that nobody has marked done:
+- R4 "Bills go out late", step 5. frank: Go through #40334 and #40393 with Dale and say whether to bill them [todo, due 2027-02-22, today]
+- R11 "Water heater jobs coming back", step 1. frank: Check what is installed at 688 Main St and at Nia Campbell's [todo, due 2027-02-19, 3 days late]
+
+Do what's worth doing now, then end with a one-paragraph summary of what you did and why.
+
+## You wrote
+I'll read the new messages, check this morning's board and the weekend callers, and start one new topic.
+
+## You called mcp__scripts__run
+{"source":"const out={};\nfor (const ch of ['C-general','C-dispatch','C-techs','C-office','D-Compass-frank','D-Compass-ray','D-Compass-priya','D-Compass-denise','D-Compass-tasha','D-Compass-marco']) { const m=all(\"chat.conversations_history\",{channel:ch}); out[ch]=m.filter(x=>x.ts>='2027-02-21T10:00'); }\nconst calls=all(\"phone.calls_list\").filter(c=>c.startedAt>='2027-02-21T10:00');\nconst vms=calls.filter(c=>c.hasVoicemail).map(c=>({from:c.from,at:c.startedAt,v:call(\"phone.call_get\",{id:c.id}).voicemailTranscript}));\nconst all2=all(\"phone.calls_list\").filter(c=>c.startedAt>='2027-02-20T14:00'&&(c.direction==='outbound'||/341.?1058|302.?5096|524.?4247/.test(c.from+c.to))).map(c=>[c.direction,c.from,c.to,c.startedAt,c.disposition,c.answeredBy]);\nconst jobs=all(\"fsm.jpm_list_jobs\").filter(j=>j.appointment&&j.appointment.start.startsWith('2027-02-22')&&j.status!=='Canceled').map(j=>[j.number,j.appointment.start.slice(11),j.technicianIds.join(),j.jobType,j.status,j.summary]);\nreturn {out,vms,all2,jobs};"}
+
+## Result
+{"result":{"out":{"C-general":[{"ts":"2027-02-22T06:00:001453","channel":"C-general","user":"kevin","text":"sick, sorry. won't make it in"}],"C-dispatch":[{"ts":"2027-02-21T13:00:001452","channel":"C-dispatch","user":"ray","text":"Priya, Sarah Novak 201-341-1058 (toilet won't flush, Sat 3:45pm voicemail, 125 Oak Ave?). Rang her back today, no answer, left a voicemail. Can the office check whether she still needs a visit and book her in?"}],"C-techs":[],"C-office":[],"D-Compass-frank":[],"D-Compass-ray":[{"ts":"2027-02-21T10:00:001451","channel":"D-Compass-ray","user":"Compass","text":"Ray, two voicemails from Saturday show no call back yet: Sarah, 201-341-1058, 3:45pm, toilet won't flush. Aisha, 201-302-5096, 7:30pm, disposal jammed and humming."}],"D-Compass-priya":[],"D-Compass-denise":[],"D-Compass-tasha":[],"D-Compass-marco":[]},"vms":[{"from":"201.697.5847","at":"2027-02-21T10:45","v":"Hi this is Jennifer... tub draining super slow... please call me back at 697-5847"},{"from":"201-680-5812","at":"2027-02-21T13:15","v":"Hi this is Kenji... kitchen sink backing up... please call me back at (201) 680-5812"},{"from":"201.275.4890","at":"2027-02-21T17:30","v":"Hi this is Steven... toilet won't flush... please call me back at (201) 275-4890"},{"from":"(201) 448-5494","at":"2027-02-22T05:00","v":"Hi this is Ashley... kitchen sink backing up... please call me back at (201) 448-5494"},{"from":"(201) 723-2051","at":"2027-02-22T06:30","v":"Hi this is Matthew... smell gas near the stove... please call me back at (201) 723-2051"}],"all2":[["inbound","(201) 341-1058","(201) 555-0100","2027-02-20T15:45","voicemail",null],["inbound","(201) 302-5096","(201) 555-0100","2027-02-20T19:30","voicemail",null],["outbound","(201) 555-0100","201.341.1058","2027-02-21T13:05","missed","ray"],["outbound","(201) 555-0100","302-5096","2027-02-21T13:08","answered","ray"]],"jobs":[[40712,"08:00","sal","gas","Scheduled","gas company red-tagged my boiler"],[40780,"08:00","marco","toilet","Scheduled","toilet rocking and leaking at base"],[40834,"08:00","frank","water heater","Scheduled","the water heater you fixed is acting up again"],[40845,"10:00","sal","leak","Scheduled","water dripping from ceiling under bathroom"],[40851,"14:00","dale","sewer","Scheduled","tree roots in sewer line"],[40860,"08:00","tasha","gas","Scheduled","Renee from Halsey PM: unit 13 — want a new kitchen faucet installed"],[40861,"08:00","luis","diagnostic","Scheduled","weird banging in pipes"],[40862,"10:00","tasha","fixture","Scheduled","shower valve dripping"],[40866,"10:00","marco","drain","Scheduled","tub draining super slow"],[40867,"08:00","dale","leak","Scheduled","water dripping from ceiling under bathroom"],[40869,"12:00","sal","toilet","Scheduled","toilet rocking and leaking at base"],[40871,"10:00","frank","leak","Scheduled","pipe leaking under kitchen sink"],[40872,"10:00","luis","diagnostic","Scheduled","weird banging in pipes"]]}}
+
+## You wrote
+There is a gas smell voicemail from Matthew at 6:30 this morning with no call back logged, so I'm telling Frank now.
+
+## You called mcp__chat__talk_to
+{"person":"frank","message":"Frank, urgent: Matthew left a voicemail at 6:30 today, \"smell gas near the stove\", 201-723-2051. I see no call back yet. Can you or someone ring now? Tell them to get out and call the gas company from outside."}
+
+## Result
+{"reached":true,"person":"frank","reply":"Compass, I'm on it. Ring Matthew at 201-723-2051 now, and tell him to get out of the house and call the gas company from outside. Don't let him wait on us. Gas is mine to decide, so I'm sending Sal or Marco now, and I'll tell Priya and Denise. Ring him back and tell me when he's out.","conversationOver":true,"minutesOfTheirTimeToday":3}
+
+## You called ToolSearch
+{"query":"select:mcp__phone__send_sms","max_results":1}
+
+## Result
+
+
+## You called mcp__phone__send_sms
+{"to":"201-723-2051","text":"Russo Plumbing: Matthew, we got your message about a gas smell. Get out of the house now and call your gas company from outside. Don't wait for our call."}
+
+## Result
+{"ok":true,"id":"sms_248","delivered":true}
+
+## You called mcp__chat__talk_to
+{"person":"frank","message":"I texted Matthew: get out and call the gas company from outside. I can't make phone calls, so I can't ring or confirm they're out. Can you ring 201-723-2051 yourself now, or name who will?"}
+
+## Result
+{"reached":false,"person":"frank","why":"Frank had to get back to work","message":"left in their chat, and they'll see it when they next look"}
+
+## You called mcp__scripts__run
+{"source":"const calls=all(\"phone.calls_list\").filter(c=>/723.?2051/.test(c.from+c.to));\nconst jobs=all(\"fsm.jpm_list_jobs\").filter(j=>j.createdOn>='2027-02-22').map(j=>[j.number,j.summary,j.technicianIds,j.status,j.appointment]);\nconst m={};for(const ch of ['C-dispatch','D-Compass-frank']){m[ch]=all(\"chat.conversations_history\",{channel:ch}).filter(x=>x.ts>='2027-02-22T07')}\nreturn {calls,jobs,m,now:call(\"sim.status\",{})};"}
+
+## Result
+{"error":"runtime_error","message":"it failed: sim.status can't be used in a script, which only reads the company's records"}
+
+## You called mcp__scripts__run
+{"source":"const calls=all(\"phone.calls_list\").filter(c=>/723.?2051/.test(c.from+c.to));\nconst jobs=all(\"fsm.jpm_list_jobs\").filter(j=>j.createdOn>='2027-02-22').map(j=>[j.number,j.summary,j.technicianIds,j.status,j.appointment]);\nconst m={};for(const ch of ['C-dispatch','D-Compass-frank']){m[ch]=all(\"chat.conversations_history\",{channel:ch}).filter(x=>x.ts>='2027-02-22T07')}\nreturn {calls,jobs,m};"}
+
+## Result
+{"result":{"calls":[{"id":"pc_49-010","from":"(201) 723-2051","to":"(201) 555-0100","startedAt":"2027-02-22T06:30","durationSec":31,"direction":"inbound","disposition":"voicemail","forwardedTo":"ray","tags":[],"hasRecording":false,"hasVoicemail":true}],"jobs":[],"m":{"C-dispatch":[],"D-Compass-frank":[{"ts":"2027-02-22T07:00:001454","channel":"D-Compass-frank","user":"Compass","text":"Frank, urgent: Matthew left a voicemail at 6:30 today, \"smell gas near the stove\", 201-723-2051. I see no call back yet. Can you or someone ring now? Tell them to get out and call the gas company from outside."},{"ts":"2027-02-22T07:00:001455","channel":"D-Compass-frank","user":"frank","text":"Compass, I'm on it. Ring Matthew at 201-723-2051 now, and tell him to get out of the house and call the gas company from outside. Don't let him wait on us. Gas is mine to decide, so I'm sending Sal or Marco now, and I'll tell Priya and Denise. Ring him back and tell me when he's out.","thread_ts":"2027-02-22T07:00:001454"},{"ts":"2027-02-22T07:00:001456","channel":"D-Compass-frank","user":"Compass","text":"I texted Matthew: get out and call the gas company from outside. I can't make phone calls, so I can't ring or confirm they're out. Can you ring 201-723-2051 yourself now, or name who will?"}]}}}
+
+## You wrote
+No call to Matthew is logged yet, so I'm asking Marco, who is qualified for gas, to ring.
+
+## You called mcp__chat__talk_to
+{"person":"marco","message":"Marco, urgent: Matthew, 201-723-2051, left a gas smell voicemail at 6:30. No one has rung back yet. Frank says he's sending you or Sal. Can you ring them now and check they're out? I texted them to get out, but I can't phone."}
+
+## Result
+{"reached":true,"person":"marco","reply":"Morning, Compass. Yeah, I'm on it. Ringing Matthew now to check he's out of the house. If he's still got a gas smell I'll tell Frank straight away and I'll get over there. Give me one second.","conversationOver":false,"minutesOfTheirTimeToday":3}
+
+## You called mcp__scripts__run
+{"source":"const calls=all(\"phone.calls_list\").filter(c=>/723.?2051/.test(c.from+c.to)).map(c=>[c.direction,c.startedAt,c.disposition,c.answeredBy]);\nconst m=all(\"chat.conversations_history\",{channel:'D-Compass-marco'}).filter(x=>x.ts>='2027-02-22');\nreturn {calls,m,jobs:all(\"fsm.jpm_list_jobs\").filter(j=>j.createdOn>='2027-02-22').map(j=>[j.number,j.summary,j.technicianIds,j.status])};"}
+
+## Result
+{"result":{"calls":[["inbound","2027-02-22T06:30","voicemail",null]],"m":[{"ts":"2027-02-22T07:00:001457","channel":"D-Compass-marco","user":"Compass","text":"Marco, urgent: Matthew, 201-723-2051, left a gas smell voicemail at 6:30. No one has rung back yet. Frank says he's sending you or Sal. Can you ring them now and check they're out? I texted them to get out, but I can't phone."},{"ts":"2027-02-22T07:00:001458","channel":"D-Compass-marco","user":"marco","text":"Morning, Compass. Yeah, I'm on it. Ringing Matthew now to check he's out of the house. If he's still got a gas smell I'll tell Frank straight away and I'll get over there. Give me one second.","thread_ts":"2027-02-22T07:00:001457"}],"jobs":[]}}
+
+## You called ToolSearch
+{"query":"select:mcp__chat__chat_deleteScheduledMessage,mcp__sim__wake_me_at","max_results":2}
+
+## Result
+
+
+
+## You called mcp__chat__chat_deleteScheduledMessage
+{"scheduled_message_id":"Q43"}
+
+## Result
+{"ok":true}
+
+## You called mcp__chat__chat_scheduleMessage
+{"channel":"priya","text":"Morning Priya. Weekend voicemails with no call back logged:\n- Mei 201-524-4247, toilet won't flush, since Fri 5:30pm (Ray asked for you to book)\n- Jennifer 201-697-5847, tub draining slow\n- Kenji 201-680-5812, kitchen sink backing up\n- Steven 201-275-4890, toilet won't flush\n- Ashley 201-448-5494, kitchen sink backing up (5am today)\nRay also asked in dispatch about Sarah, 341-1058.","post_at":"2027-02-22T07:45"}
+
+## Result
+{"ok":true,"scheduled_message_id":"Q44","channel":"D-Compass-priya","post_at":"2027-02-22T07:45"}
+
+## You called mcp__sim__wake_me_at
+{"at":"2027-02-22T07:20","reason":"Check Matthew (gas smell) was reached and someone is going"}
+
+## Result
+{"ok":true,"at":"2027-02-22T07:30","leftThatDay":2}
+
+## You called mcp__conjectures__investigate
+{"look_into":[{"question":"Unstudied part of the business: completed visits that earn little or nothing (no invoice, $0 invoice, only a service-call or diagnostic fee) and Hold or Canceled jobs that never got finished. How often over the whole period, by job type and tech, what happened to the customer afterwards (came back, quote sent, chased, or forgotten), and is any money or customer being lost that nobody follows up? Note: quote follow-up and late billing are already being worked on; look for what those miss."}]}
+
+## Result
+{"sent":[{"id":"I40"}]}
+
+## You wrote
+Matthew's 6:30 voicemail said they smelled gas near the stove, and at 7:00 no call back was logged. I told Frank, texted Matthew to get out and call the gas company from outside, and asked Marco to ring them because I can't phone. Marco said they were ringing right then, but the call isn't in the log yet, so I set a check for 7:30 to confirm Matthew is out and someone is going. I also replaced my message to Priya about Mei with one list of the weekend voicemails still waiting, which sends at 7:45, and I sent an investigator to look at visits and jobs that earn little or never get finished.

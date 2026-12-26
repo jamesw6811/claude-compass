@@ -1,0 +1,40 @@
+## Woken with
+It is Tue 2027-02-16T12:45 (simulated). Check-in reason: Frank has gone through your page and decided.
+
+What's new since your last check-in:
+- Frank on R2 ("Missed calls go unreturned"): "The two-week trial is over. Keep the call-back list and the sorry-we-missed-you text on? Keep both on. Keep both on. Target missed, but no cost and no complaints, so leave them running and we'll look again later."
+- Frank on R4 ("Bills go out late"): "Dale cannot remember two January jobs ($1,350). How should Denise bill them? Keep holding. Hold both. Dale and I go through them Monday, so don't bill $755 or $255 before then."
+- Frank on R10 ("Emergencies booked for a later day"): "Not yet. I'm on a job and I want to read it properly before I say yes or no. Nothing goes on the handbook until then."
+
+
+Do what's worth doing now, then end with a one-paragraph summary of what you did and why.
+
+## You wrote
+Frank kept the missed-call list and text on, and wants both January bills held until going through them with Dale on Monday. I'm recording that and telling Denise.
+
+## You called mcp__initiatives__update
+{"id":"R4","note":"You said hold #40334 and #40393 until you and Dale go through them on Monday. I have told Denise. Sal's #40749 ($340) is still waiting on a note, and that one stays Denise's call. I keep giving Denise the held list each afternoon.","addSteps":[{"step":"Go through #40334 and #40393 with Dale and say whether to bill them","who":"frank","due":"2027-02-22"}]}
+
+## Result
+{"id":"R4","ownerSees":"Bills go out late\n[Problem] Cash for finished work reaches you one to three weeks later than it could\n[Solution] Denise sends every ready bill each working day, instead of mostly on Fridays\n[Progress] Finished jobs still not billed after two days\n  Tue 2/2: 13, Thu 2/4: 8, Tue 2/16: 3\n  Draft bills on jobs finished more than two days ago. A bill sent is not yet money in.\nFinished jobs unbilled after two days: 3 ($1,690), down from 13 ($9,748). Target met. Jobs from 2/2 to 2/12 were mostly billed within a day (20 of 25 sent bills; before, 19 of 97). Of 11 older bills sent since 2/2 ($8,398), $3,778 is paid so far.\nYou said hold #40334 and #40393 until you and Dale go through them on Monday. I have told Denise. Sal's #40749 ($340) is still waiting on a note, and that one stays Denise's call. I keep giving Denise the held list each afternoon.\n[Steps] Send ready bills each working day, after seeing the first held list Each afternoon: give Denise the held jobs and ask the tech once for each missing note Go through #40334 and #40393 with Dale and say whether to bill them\n[Closed until they open it: done steps, project details, conversation]","steps":["1. Send each tech the list of their held jobs and ask for the notes [done]","2. Send ready bills each working day, after seeing the first held list [doing]","3. Each afternoon: give Denise the held jobs and ask the tech once for each missing note [doing]","4. Count jobs not billed after two days and report to Frank [done]","5. Go through #40334 and #40393 with Dale and say whether to bill them [todo]"]}
+
+## You called mcp__initiatives__update
+{"id":"R2","note":"You said keep the list and the text on. They are running as before. I will count missed callers never reached again on 3/1, against 39% now, and put the number here."}
+
+## Result
+{"id":"R2","ownerSees":"Missed calls go unreturned\n[Problem] People who call, miss you and leave no message mostly never hear from the shop, so work is likely going elsewhere\n[Solution] Priya and Denise get a phone page listing everyone still waiting for a call back, and missed callers get one short text\n[Progress] Missed callers with no message who were never reached\n  1/4 to 2/1: 77%, 2/1 to 2/13: 39%\n  First-time numbers, no voicemail. Reached means a later answered call. Earlier figure of 81% was my reviewer's count; recounted here as 77%.\nTwo weeks in: of first-time missed callers who left no message, 39% were never reached (17 of 44), against 77% before (92 of 120, same way of counting). 25% booked within a week, against 10% before. The target of 25% never reached is not met.\nYou said keep the list and the text on. They are running as before. I will count missed callers never reached again on 3/1, against 39% now, and put the number here.\n[Steps] Ring people on the list when the line is free\n[Closed until they open it: done steps, project details, conversation]","steps":["1. Build and test the call-back page, show Denise and Priya the text, then turn it on [done]","2. Ring people on the list when the line is free [doing]","3. Count how many missed callers were reached and booked, and report [done]"]}
+
+## You called mcp__chat__chat_postMessage
+{"channel":"denise","text":"Denise, Frank says keep #40334 (Michael Green) and #40393 (Joseph Jackson) held. Frank and Dale will go through them on Monday."}
+
+## Result
+{"ok":true,"channel":"D-Compass-denise","ts":"2027-02-16T12:45:001241"}
+
+## You called Edit
+{"replace_all":false,"file_path":"/tmp/russo-Jw5exi/open_problems.md","old_string":"  * Mon 12:45 (2nd reply):","new_string":"  * TUE 12:45 Frank: R2 keep list + text (recount 3/1 vs 39%). R4 hold 40334/40393, Frank+Dale Mon 2/22 (check Tue 2/23). R10 still not read; don't chase.\n  * Mon 12:45 (2nd reply):"}
+
+## Result
+The file /tmp/russo-Jw5exi/open_problems.md has been updated successfully. (file state is current in your context — no need to Read it back)
+
+## You wrote
+I recorded Frank's two decisions. The call-back list and the missed-call text stay on, and I'll count never-reached callers again on 3/1 against today's 39%. The two January bills stay held until Frank goes through them with Dale on Monday; I told Denise and added that step to the billing project so it doesn't get lost. Frank has not yet decided on the same-day emergency rule, so I won't chase it. At 1pm I'll check that both customers on Kevin's late afternoon have a tech on the way or a call.

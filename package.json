@@ -1,0 +1,27 @@
+{
+  "name": "plumbsim",
+  "version": "1.0.0",
+  "homepage": "https://github.com/jamesw6811/claude-compass",
+  "description": "Claude Compass in a simulated plumbing company: Claude finds what to improve, asks the owner, and carries it out with the staff.",
+  "scripts": {
+    "test": "tsc --noEmit && tsx test/all.ts",
+    "format": "prettier --write \"{src,test,scripts}/**/*.{ts,js,css,html}\"",
+    "agent": "tsx src/agent/cli.ts",
+    "dashboard": "tsx src/dashboard/serve.ts",
+    "demo": "tsx src/demo/serve.ts",
+    "documents": "tsx scripts/documents.ts"
+  },
+  "license": "ISC",
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.3",
+    "esbuild": "^0.28.2",
+    "tsx": "^4.23.16",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "prettier": "^3.10.3",
+    "typescript": "^7.1.2"
+  },
+  "type": "module"
+}

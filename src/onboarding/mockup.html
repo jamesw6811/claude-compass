@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Onboarding mockup for Compass</title>
+    <style>
+      /*BASE_CSS*/
+      /*SETUP_CSS*/
+    </style>
+  </head>
+  <body>
+    <script>
+      /*SHARED_JS*/
+      /*IN_BROWSER*/
+      /*SETUP_JS*/
+      setupView({
+        setup: onboarding.inBrowser(/*DATA*/ null),
+        leave: () => (location.href = "/explainer"),
+        begin: () => (location.href = "/week/#moment=work/0"),
+      });
+    </script>
+  </body>
+</html>

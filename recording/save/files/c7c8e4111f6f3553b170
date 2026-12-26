@@ -1,0 +1,19 @@
+## Woken with
+It is Tue 2027-02-23T14:15 (simulated). Check-in reason: someone messaged you.
+
+What's new since your last check-in:
+- message from frank in D-frank-kevin: "Kevin, Compass has your two installs: Sandra Rivera 688 Main (#40488) and Nia Campbell (#40523), both billed tankless. The return notes talk about a pilot, which a tankless doesn't have. Can you walk me through what you actually put in at both? I'll look at them myself too."
+- message from app:board-heads-up in D-Compass-priya: "Clash: Kevin, Wed 2/24. #40908 Jessica Thomas (8:00 to 10:00) overlaps #40865 Grace Gonzalez (8:00 to 10:00). For #40908: Open: Kevin, 10:00 to 12:00.
+Clash: Sal, today. #40910 Andrew Hall (14:00 to 17:00) overlaps #40897 Susan Ramirrez (14:00 to 16:00)."
+
+
+Do what's worth doing now, then end with a one-paragraph summary of what you did and why.
+
+## You called mcp__scripts__run
+{"source":"return all(\"fsm.jpm_list_jobs\").filter(j=>[40910,40897,40908,40865,40906].includes(j.number)).map(j=>[j.number,j.technicianIds,j.status,j.priority,j.appointment?.start]);"}
+
+## Result
+{"result":[[40865,["kevin"],"Scheduled","Normal","2027-02-24T08:00"],[40897,["sal"],"Working","Normal","2027-02-23T14:00"],[40906,["dale"],"Scheduled","High","2027-02-23T14:00"],[40908,["kevin"],"Scheduled","High","2027-02-24T10:00"],[40910,["marco"],"Dispatched","Emergency","2027-02-23T14:00"]]}
+
+## You wrote
+Frank has asked Kevin to walk through what was actually installed at both water heater addresses and plans to look at the units too, so that is now being handled. The two new double bookings are already cleared on the board: Kevin's second visit tomorrow is at 10:00, and Sal's new emergency went to Marco. I sent no messages.

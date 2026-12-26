@@ -1,0 +1,17 @@
+## Woken with
+It is Fri 2027-03-12T16:30 (simulated). Check-in reason: someone messaged you.
+
+What's new since your last check-in:
+- message from tasha in D-denise-tasha: "Got it, leaving it for Monday. Thanks for telling Compass. Heading home now."
+
+
+Do what's worth doing now, then end with a one-paragraph summary of what you did and why.
+
+## You called mcp__scripts__run
+{"source":"return {chat:all(\"chat.conversations_history\",{channel:\"D-Compass-frank\",oldest:\"2027-03-12T15:30\"}).map(m=>[m.ts,m.user,m.text]),calls:all(\"phone.calls_list\",{from:\"2027-03-12T15:30\"}).filter(c=>/7616641/.test((c.from+c.to).replace(/\\D/g,\"\"))||c.hasVoicemail).map(c=>[c.startedAt,c.from,c.to,c.answeredBy,c.hasVoicemail?call(\"phone.call_get\",{id:c.id}).voicemailTranscript:\"\"]),sms:all(\"phone.sms_list\",{}).filter(m=>m.at>=\"2027-03-12T15:30\"&&m.from!==\"app:callbacks\").map(m=>[m.at,m.from,m.to,m.text]),f:call(\"fsm.dispatch_board\",{date:\"2027-03-12\"}).technicians.filter(t=>t.id===\"frank\").map(t=>[t.status,t.appointments.map(a=>[a.jobId,a.status])])};"}
+
+## Result
+{"result":{"chat":[["2027-03-12T15:30:003151","Compass","Frank, before you finish: as of 3:30 I see no text or call to Chris Kowalczyk since this morning, and Chris has no heat. Denise confirms $520. When you're off this job, could you text the split and agree a repair time, today or over the weekend? If it has to wait until Monday, it's worth a call to check Chris has some way to stay warm."]],"calls":[],"sms":[],"f":[["onsite",[["job_41159","Completed"],["job_41134","Working"]]]]}}
+
+## You wrote
+Tasha's message needs nothing from me. As of 4:30 there is still no text or call to Chris Kowalczyk, and Frank is shown as still on the 2 o'clock job, so my 3:30 message is waiting for Frank; I'm not sending another on top of it. I checked the records only and changed nothing, and Chris stays first on my list for the next check-in.

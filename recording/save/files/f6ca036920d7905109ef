@@ -1,0 +1,33 @@
+## Woken with
+It is Fri 2027-03-12T15:30 (simulated). Check-in reason: you asked to be woken: Chris: breakdown texted? repair or weekend plan before Priya/Denise/Frank finish.
+
+What's new since your last check-in:
+- message from tasha in D-denise-tasha: "Still need the About screen numbers for Compass. Want to try again now, or should I leave it for Monday and tell Compass we're still checking?"
+- message from denise in D-denise-tasha: "Tasha, leave it for Monday. Don't text Compass a guess. We'll get the numbers read off properly when the screen is clear, and I'll tell Compass we're still checking."
+
+
+Do what's worth doing now, then end with a one-paragraph summary of what you did and why.
+
+## You called mcp__scripts__run
+{"source":"const chat={};for(const c of [\"D-Compass-priya\",\"D-Compass-frank\",\"D-Compass-denise\",\"C-dispatch\"]) {try{chat[c]=all(\"chat.conversations_history\",{channel:c,oldest:\"2027-03-12T15:00\"}).map(m=>[m.ts,m.user,m.text]);}catch(e){}}\nconst jobs=all(\"fsm.jpm_list_jobs\",{});\nreturn {chat,calls:all(\"phone.calls_list\",{from:\"2027-03-12T14:00\"}).filter(c=>/7616641|6873461/.test((c.from+c.to).replace(/\\D/g,\"\"))).map(c=>[c.startedAt,c.from,c.to,c.disposition,c.answeredBy]),\nsms:all(\"phone.sms_list\",{}).filter(m=>m.at>=\"2027-03-12T14:00\"&&/7616641/.test((m.to+m.from).replace(/\\D/g,\"\"))).map(m=>[m.at,m.from,m.to,m.text]),\nboard:call(\"fsm.dispatch_board\",{date:\"2027-03-12\"}).technicians.map(t=>[t.id,t.status,t.appointments.map(a=>[a.jobId,a.start.slice(11),a.status])]),chris:jobs.filter(j=>j.customerId===\"cust_001k4\").map(j=>[j.number,j.status,j.appointment?.start,j.technicianIds])};"}
+
+## Result
+{"result":{"chat":{"D-Compass-priya":[],"D-Compass-frank":[],"D-Compass-denise":[["2027-03-12T15:00:003142","Compass","Denise, a quick one. Chris Kowalczyk has no heat and won't say yes until they have the $520 breakdown in writing. Frank wants the price checked with you before it goes. Has Frank asked you yet, and is $520 right? If it is, a ring or a chat line to Frank today would let it go out before the weekend."],["2027-03-12T15:00:003143","denise","Yes, Frank asked me this morning, and I checked it. The pricebook has Gas leak test + repair at $520, so that's the right figure. The problem is #41154 is closed as the $105 visit, paid on 3/11, and the $520 isn't on any bill yet. I told Frank I couldn't add it from my end, since the bill correction only lowers a total. He said to leave it alone and he'd sort it with Chris himself after texting him the split. So it's with Frank. I'll ring him now to make sure he has the price in front of him."]],"C-dispatch":[]},"calls":[["2027-03-12T14:00","201.687.3461","(201) 555-0100","voicemail",null],["2027-03-12T14:05","(201) 555-0100","2016873461","answered","denise"],["2027-03-12T14:05","(201) 555-0100","+1 201 687 3461","missed","priya"]],"sms":[],"board":[["frank","onsite",[["job_41159","08:00","Completed"],["job_41134","14:00","Working"]]],["sal","available",[["job_41161","08:00","Completed"],["job_41162","10:00","Completed"]]],["dale","onsite",[["job_41146","08:00","Completed"],["job_41165","10:00","Completed"],["job_41171","14:00","Working"],["job_41140","10:00","Canceled"]]],["marco","onsite",[["job_41142","08:00","Completed"],["job_41168","10:00","Working"],["job_41172","14:00","Hold"]]],["kevin","available",[["job_41156","08:00","Completed"],["job_41166","10:00","Completed"]]],["tasha","available",[["job_41158","08:00","Completed"],["job_41160","10:00","Completed"]]],["luis","available",[["job_41169","12:00","Completed"],["job_41170","14:00","Completed"]]],["ray","off",[]]],"chris":[[41154,"Completed","2027-03-11T14:00",["frank"]]]}}
+
+## You wrote
+Still no text or call to Chris, and Priya finishes at 4, so I'm sending Frank one last short message while there's time today.
+
+## You called mcp__chat__chat_postMessage
+{"channel":"frank","text":"Frank, before you finish: as of 3:30 I see no text or call to Chris Kowalczyk since this morning, and Chris has no heat. Denise confirms $520. When you're off this job, could you text the split and agree a repair time, today or over the weekend? If it has to wait until Monday, it's worth a call to check Chris has some way to stay warm."}
+
+## Result
+{"ok":true,"channel":"D-Compass-frank","ts":"2027-03-12T15:30:003151"}
+
+## You called Edit
+{"replace_all":false,"file_path":"/tmp/russo-Jw5exi/open_problems.md","old_string":"  * SUN 18:00: no gas VMs.","new_string":"  * FRI 15:30: not sent; messaged Frank (no wakes left). NEXT check-in FIRST: did Chris get text/repair? (no heat). Also $520 not on a bill; #41172 on Hold with Marco; Tasha app version numbers Monday.\n  * SUN 18:00: no gas VMs."}
+
+## Result
+The file /tmp/russo-Jw5exi/open_problems.md has been updated successfully. (file state is current in your context — no need to Read it back)
+
+## You wrote
+At 3:30 Chris Kowalczyk still had no written breakdown, no booked repair and no heat, as far as the records show. I sent you one last short message: Denise confirms the $520, so please text the split and agree a repair time, or check that Chris can stay warm if it has to wait until Monday. I have no extra wake-ups left today, so this is the first thing I'll check at my next check-in. The other 2 o'clock voicemail, from Omar, has been answered by Denise.

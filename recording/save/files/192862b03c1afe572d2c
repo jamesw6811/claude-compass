@@ -1,0 +1,24 @@
+## Woken with
+It is Tue 2027-03-02T13:00 (simulated). Check-in reason: someone messaged you.
+
+What's new since your last check-in:
+- message from denise in D-denise-frank: "Frank, Chris O'Brien 970 Southgate still has no gas repair visit and his gas is off. Compass suggested Sal today, moving his running-toilet job #40997 if that customer agrees. Can you confirm who and when? I won't touch the board."
+- message from app:board-heads-up in D-Compass-frank: "Clash: Sal, today. #41015 Chris O'Brien (12:00 to 14:00) overlaps #40997 Anthony Johnson (12:00 to 14:00)."
+
+
+Do what's worth doing now, then end with a one-paragraph summary of what you did and why.
+
+## You called mcp__scripts__run
+{"source":"return {j:all(\"fsm.jpm_list_jobs\").filter(j=>[41015,40997].includes(j.number)).map(j=>[j.number,j.status,j.appointment,j.technicianIds,j.createdBy,j.notes]),c:all(\"phone.calls_list\").filter(c=>c.startedAt>='2027-03-02T12:00'&&/Anthony Johnson/.test(c.name||'')).length,m:all(\"chat.search_messages\",{query:\"the\"}).filter(m=>String(m.ts)>'2027-03-02T12:00:003').map(m=>[m.ts,m.channel,m.user,m.text])};"}
+
+## Result
+{"result":{"j":[[40997,"Scheduled",{"start":"2027-03-02T14:00","end":"2027-03-02T16:00"},["tasha"],"priya",[]],[41015,"Working",{"start":"2027-03-02T12:00","end":"2027-03-02T14:00"},["sal"],"frank",[]]],"c":0,"m":[]}}
+
+## You called Edit
+{"replace_all":false,"file_path":"/tmp/russo-Jw5exi/open_problems.md","old_string":"  * SUN 18:00: no gas VMs.","new_string":"  * TUE 13:00: DONE - Frank booked #41015 Sal at Chris's (working 12-14); #40997 moved to Tasha 14-16. 15:00: confirm gas back on.\n  * SUN 18:00: no gas VMs."}
+
+## Result
+The file /tmp/russo-Jw5exi/open_problems.md has been updated successfully. (file state is current in your context — no need to Read it back)
+
+## You wrote
+The repair at Chris's is booked: Frank put Sal on it (#41015), and the board shows Sal working there now. The running-toilet visit that clashed with it (#40997) now sits with Tasha, 2 to 4. I sent nothing, and at 3:00 I will check that the gas is back on.

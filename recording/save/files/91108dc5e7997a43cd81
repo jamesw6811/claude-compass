@@ -1,0 +1,141 @@
+const OFFICE = ["priya", "denise", "frank"];
+const GAS_TECHS = ["frank", "sal", "marco"];
+const WAIT_MINUTES = 60;
+const DAY = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+
+export function run(ctx: any) {
+  const now = String(ctx.now).slice(0, 16);
+  const today = now.slice(0, 10);
+  const clock = now.slice(11);
+  if (clock < "07:00" || clock > "17:00") return "outside 7 to 5";
+
+  const all = (tool: string, args: any) => {
+    const items: any[] = [];
+    let cursor: string | undefined;
+    do {
+      const page = ctx.api.call(tool, { ...args, limit: 500, cursor });
+      items.push(...page.items);
+      cursor = page.next_cursor;
+    } while (cursor);
+    return items;
+  };
+  const live = all("fsm.jpm_list_jobs", { from: today }).filter((j) => j.appointment && j.status !== "Canceled" && j.status !== "Hold");
+
+  const techs: any[] = ctx.api.call("fsm.technicians_list", {});
+  const names: any = {};
+  for (const t of techs) names[t.id] = t.name.split(" ")[0];
+  const customers: any = {};
+  const who = (j: any) => {
+    const c = customers[j.customerId] || (customers[j.customerId] = ctx.api.call("fsm.crm_get_customer", { id: j.customerId }));
+    return { name: c.name, street: String(c.address || "").split(",")[0], phones: c.phones || [] };
+  };
+  const time = (iso: string) => iso.slice(11, 16).replace(/^0/, "");
+  const window = (j: any) => time(j.appointment.start) + " to " + time(j.appointment.end);
+  const dayName = (date: string) => (date === today ? "today" : DAY[new Date(date + "T12:00:00Z").getUTCDay()] + " " + Number(date.slice(5, 7)) + "/" + Number(date.slice(8, 10)));
+  const addMinutes = (iso: string, m: number) => {
+    const d = new Date(iso.slice(0, 16) + ":00Z");
+    d.setUTCMinutes(d.getUTCMinutes() + m);
+    return d.toISOString().slice(0, 16);
+  };
+  const overlaps = (a: any, start: string, end: string) => a.appointment.start < end && start < a.appointment.end;
+
+  // Who could take this job, going only by the board, shift hours, time off and gas rules.
+  const off: any[] = ctx.api.call("hr.time_off_list", {}).items.filter((p: any) => p.status === "approved");
+  const boards: any = {};
+  const shift = (id: string, date: string) => {
+    const board = boards[date] || (boards[date] = ctx.api.call("fsm.dispatch_board", { date }));
+    const t = board.technicians.find((x: any) => x.id === id);
+    const m = String((t && t.hours) || "").match(/(\d\d:\d\d)-(\d\d:\d\d)/);
+    if (!m || !t.hours.includes(DAY[new Date(date + "T12:00:00Z").getUTCDay()])) return null;
+    if (off.some((p) => p.employeeId === id && p.date === date)) return null;
+    return { start: date + "T" + m[1], end: date + "T" + m[2] };
+  };
+  const isGas = (j: any) => j.jobType === "gas" || /\bgas (smell|leak|company)|red.?tag/i.test(j.summary || "");
+  const qualified = (t: any, j: any) => (isGas(j) ? GAS_TECHS.includes(t.id) : t.jobTypes.includes(String(j.jobType).replace(/ /g, "_")));
+  const free = (id: string, j: any, start: string, end: string) => {
+    const s = shift(id, start.slice(0, 10));
+    if (!s || start < s.start || end > s.end) return false;
+    return !live.some((o) => o.id !== j.id && o.technicianIds.includes(id) && !o.completedOn && (overlaps(o, start, end) || (o.arrivedOn && start <= addMinutes(now, 30))));
+  };
+  const suggest = (j: any, tech: string, start: string, end: string) => {
+    const others = techs
+      .filter((t) => t.active && t.role !== "contractor" && !j.technicianIds.includes(t.id) && qualified(t, j))
+      .sort((a, b) => Number(a.id === "frank") - Number(b.id === "frank"));
+    if (start >= now) {
+      const other = others.find((t) => free(t.id, j, start, end));
+      if (other) return " Open: " + names[other.id] + ", same time.";
+    }
+    const date = start.slice(0, 10);
+    for (let h = 8; h <= 15; h++) {
+      const s = date + "T" + String(h).padStart(2, "0") + ":00";
+      const e = addMinutes(s, 120);
+      if (s < now) continue;
+      const tied = techs.find((t) => t.id === tech);
+      if (tied && qualified(tied, j) && free(tech, j, s, e)) return " Open: " + names[tech] + ", " + time(s) + " to " + time(e) + ".";
+    }
+    return "";
+  };
+
+  const sent: any = ctx.state.get("sent") || {};
+  const waiting: any = ctx.state.get("waiting") || {};
+  const firstRun = !ctx.state.get("started");
+  const queue: any = {};
+  const say = (to: string, text: string) => (queue[to] = queue[to] || []).push(text);
+
+  const last10 = (p: string) => String(p).replace(/\D/g, "").slice(-10);
+  const contacted = (j: any) => {
+    const phones = who(j).phones.map(last10);
+    const since = j.appointment.start;
+    const texted = all("phone.sms_list", {}).some((s) => s.at >= today && phones.includes(last10(s.to)));
+    const rang = all("phone.calls_list", { from: since }).some((c) => c.disposition === "answered" && (phones.includes(last10(c.to)) || phones.includes(last10(c.from))));
+    return texted || rang;
+  };
+
+  for (const j of live) {
+    if (j.arrivedOn || j.completedOn || !j.appointment.start.startsWith(today)) continue;
+    if (now < addMinutes(j.appointment.start, WAIT_MINUTES) || now >= j.appointment.end) continue;
+    for (const tech of j.technicianIds) {
+      const busy = live.find((o) => o.id !== j.id && o.technicianIds.includes(tech) && o.arrivedOn && o.arrivedOn.startsWith(today) && !o.completedOn);
+      const key = "late:" + j.id + ":" + j.appointment.start + ":" + tech;
+      if (!busy || sent[key] || contacted(j)) continue;
+      const next = who(j);
+      const open = suggest(j, tech, now, addMinutes(now, 120));
+      say("priya", `${names[tech] || tech} is still at ${who(busy).street} (#${busy.number}). Not yet at #${j.number}: ${next.name}, ${next.street}, window ${window(j)}, ${next.phones[0] || "no phone on file"}. Ring them or move it?${open}`);
+      sent[key] = now;
+    }
+  }
+
+  for (let i = 0; i < live.length; i++) {
+    for (let k = i + 1; k < live.length; k++) {
+      const a = live[i], b = live[k];
+      if (a.completedOn || b.completedOn || (a.arrivedOn && b.arrivedOn)) continue;
+      if (!overlaps(a, b.appointment.start, b.appointment.end)) continue;
+      const tech = a.technicianIds.find((t: string) => b.technicianIds.includes(t));
+      if (!tech) continue;
+      const from = a.appointment.start > b.appointment.start ? a.appointment.start : b.appointment.start;
+      const until = a.appointment.end < b.appointment.end ? a.appointment.end : b.appointment.end;
+      if (addMinutes(from, 60) > until) continue;
+      const [older, newer] = String(a.createdOn) <= String(b.createdOn) ? [a, b] : [b, a];
+      const key = "clash:" + [a.id + "@" + a.appointment.start, b.id + "@" + b.appointment.start].sort().join("|") + ":" + tech;
+      if (sent[key]) continue;
+      // A later day can wait 30 minutes: the office often fixes these straight away.
+      if (!firstRun && from.slice(0, 10) > today && clock < "15:00") {
+        waiting[key] = waiting[key] || now;
+        if (now < addMinutes(waiting[key], 30)) continue;
+      }
+      sent[key] = now;
+      if (firstRun) continue;
+      const move = older.arrivedOn ? newer : newer.arrivedOn ? older : newer;
+      const to = OFFICE.includes(newer.createdBy) ? newer.createdBy : "priya";
+      const open = suggest(move, tech, move.appointment.start, move.appointment.end);
+      say(to, `Clash: ${names[tech] || tech}, ${dayName(from.slice(0, 10))}. #${newer.number} ${who(newer).name} (${window(newer)}) overlaps #${older.number} ${who(older).name} (${window(older)}).${open && ` For #${move.number}:${open}`}`);
+    }
+  }
+
+  for (const to of Object.keys(queue)) ctx.api.call("chat.chat_postMessage", { channel: to, text: queue[to].join("\n") });
+  ctx.state.set("sent", sent);
+  ctx.state.set("waiting", waiting);
+  ctx.state.set("started", true);
+  const out = Object.keys(queue).map((to) => to + ": " + queue[to].join(" / "));
+  return out.length ? out.join(" // ") : "nothing to say";
+}

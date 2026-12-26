@@ -1,0 +1,35 @@
+## Woken with
+It is Fri 2027-03-12T15:00 (simulated). Check-in reason: scheduled.
+
+What's new since your last check-in:
+(nothing flagged)
+
+
+Steps due by now that nobody has marked done:
+- R4 "Bills go out late", step 5. frank: Go through #40334 and #40393 with Dale and say whether to bill them [doing, due 2027-02-22, 18 days late]
+
+Do what's worth doing now, then end with a one-paragraph summary of what you did and why.
+
+## You called mcp__scripts__run
+{"source":"const chat={};for(const c of [\"D-Compass-priya\",\"D-Compass-frank\",\"D-Compass-denise\",\"C-dispatch\",\"C-general\"]) {try{chat[c]=all(\"chat.conversations_history\",{channel:c,oldest:\"2027-03-12T14:00\"}).map(m=>[m.ts,m.user,m.text]);}catch(e){}}\nconst jobs=all(\"fsm.jpm_list_jobs\",{});\nreturn {chat,calls:all(\"phone.calls_list\",{from:\"2027-03-12T14:00\"}).filter(c=>c.hasVoicemail||/7616641/.test((c.from+c.to).replace(/\\D/g,\"\"))).map(c=>[c.startedAt,c.from,c.to,c.disposition,c.answeredBy,c.hasVoicemail?call(\"phone.call_get\",{id:c.id}).voicemailTranscript:\"\"]),\nsms:all(\"phone.sms_list\",{}).filter(m=>m.at>=\"2027-03-12T14:00\"&&m.from!==\"app:callbacks\").map(m=>[m.at,m.from,m.to,m.text]),\nchris:jobs.filter(j=>j.customerId===\"cust_001k4\").map(j=>[j.number,j.status,j.appointment?.start,j.technicianIds]),\nsat:call(\"fsm.dispatch_board\",{date:\"2027-03-13\"}).technicians.map(t=>[t.id,t.hours,t.appointments.map(a=>[a.jobId,a.start.slice(11)])])};"}
+
+## Result
+{"result":{"chat":{"D-Compass-priya":[["2027-03-12T14:00:003138","Compass","Priya, before you finish at 4: I see no breakdown texted to Chris Kowalczyk, and Frank hasn't answered me. Could you phone Frank after the 2:00 job (or now if Frank picks up) so Chris gets it today and doesn't go the weekend with no heat? Also, Kevin is waiting for your answer on #41172 in dispatch. The board shows it on Sal."],["2027-03-12T14:00:003139","priya","Okay, Compass. Frank told me this morning not to send Chris the breakdown until he's checked the price with Denise, and I haven't sent anything. I'll ring Frank now and see if he's picked up. Kevin's been told #41172 is Sal's at 2, so he's clear. I'm going to call Frank now."]],"D-Compass-frank":[],"D-Compass-denise":[],"C-dispatch":[],"C-general":[]},"calls":[["2027-03-12T14:00","201.687.3461","(201) 555-0100","voicemail",null,"Hi this is Omar... want a new kitchen faucet installed... please call me back at (201) 687-3461"]],"sms":[["2027-03-12T14:00","sal","2013040139","Andrew, Sal from Russo. Millbrook's been to 350 Highland, no leak, gas on, house safe. Denise will ring you on hot water and the Millbrook charge."]],"chris":[[41154,"Completed","2027-03-11T14:00",["frank"]]],"sat":[["frank","Mon Tue Wed Thu Fri 07:00-17:00",[]],["sal","Mon Tue Wed Thu Fri 07:00-15:30",[]],["dale","Mon Tue Wed Thu Fri 07:00-15:30",[]],["marco","Mon Tue Wed Thu Fri 07:00-15:30",[]],["kevin","Mon Tue Wed Thu Fri 07:00-15:30",[]],["tasha","Mon Tue Wed Thu Fri 07:00-15:30",[]],["luis","Mon Tue Wed Thu Fri 07:00-15:30",[]],["ray","on call nights and weekends",[]]]}}
+
+## You wrote
+No breakdown has gone out yet, and Frank wants the price checked with Denise first, so I'm asking Denise whether that has happened.
+
+## You called mcp__chat__talk_to
+{"person":"denise","message":"Denise, a quick one. Chris Kowalczyk has no heat and won't say yes until they have the $520 breakdown in writing. Frank wants the price checked with you before it goes. Has Frank asked you yet, and is $520 right? If it is, a ring or a chat line to Frank today would let it go out before the weekend."}
+
+## Result
+{"reached":true,"person":"denise","reply":"Yes, Frank asked me this morning, and I checked it. The pricebook has Gas leak test + repair at $520, so that's the right figure. The problem is #41154 is closed as the $105 visit, paid on 3/11, and the $520 isn't on any bill yet. I told Frank I couldn't add it from my end, since the bill correction only lowers a total. He said to leave it alone and he'd sort it with Chris himself after texting him the split. So it's with Frank. I'll ring him now to make sure he has the price in front of him.","conversationOver":false,"minutesOfTheirTimeToday":3}
+
+## You called Edit
+{"replace_all":false,"file_path":"/tmp/russo-Jw5exi/open_problems.md","old_string":"  * SUN 18:00: no gas VMs.","new_string":"  * FRI 15:00 REVIEW: $520 confirmed (Denise), Frank texts Chris; Denise ringing Frank. 15:30: sent? Omar VM 201-687-3461 rung? Open items keep dates from Thu review (Mon 3/15: R4 ask once, H12, Ray nights/weekend VMs; Tue 3/16: H18, heater returns, R7-9).\n  * SUN 18:00: no gas VMs."}
+
+## Result
+The file /tmp/russo-Jw5exi/open_problems.md has been updated successfully. (file state is current in your context — no need to Read it back)
+
+## You wrote
+Chris Kowalczyk's $520 price is confirmed: Denise checked it against the price list and is ringing Frank now, so the written breakdown is Frank's to text. It had not gone out at 3 pm, and Chris still has no heat. Denise also said the $520 is not on any bill yet, and that Frank plans to sort that out with Chris directly. I'll check at 3:30 whether the text went, while there is still time to arrange a repair or a weekend plan. The two January bills stay held as Frank asked, and I'll raise them again on Monday.

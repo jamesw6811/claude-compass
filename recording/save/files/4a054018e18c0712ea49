@@ -1,0 +1,30 @@
+## Woken with
+It is Thu 2027-02-04T07:45 (simulated). Check-in reason: you asked to be woken: Check Frank's two 8:00 visits: has William Gonzalez been offered another time, or Frank said what to do..
+
+What's new since your last check-in:
+- message from app:board-heads-up in D-Compass-priya: "Clash: Frank, today. #40629 William Gonzalez (8:00 to 10:00) overlaps #40595 Nia Campbell (8:00 to 10:00)."
+- 1 other new chat messages in the shared channels
+
+
+Do what's worth doing now, then end with a one-paragraph summary of what you did and why.
+
+## You called mcp__scripts__run
+{"source":"const dm=all(\"chat.search_messages\",{query:\"Compass\"}).filter(m=>String(m.ts)>=\"2027-02-04T07\").map(m=>[m.ts,m.channel,m.user,m.text]); const d=all(\"chat.conversations_history\",{channel:\"C-dispatch\"}).filter(m=>String(m.ts)>=\"2027-02-04T07\").map(m=>[m.ts,m.user,m.text]); const j=[\"job_40595\",\"job_40629\"].map(id=>{const x=call(\"fsm.jpm_get_job\",{id}); return [id,x.status,x.technicianIds,x.appointment,x.arrivedOn,x.timesMoved]}); const calls=all(\"phone.calls_list\").filter(c=>c.startedAt>=\"2027-02-04T06\"&&/297.?8717/.test(c.to+c.from)); return {dm,d,j,calls,v:call(\"fleet.vehicle_locations\",{}).filter(v=>v.vehicleId===\"T7\")};"}
+
+## Result
+{"result":{"dm":[["2027-02-04T07:00:000662","D-Compass-frank","Compass","Before you head out: you now have two visits at 8:00 today. Kevin is marked sick.\n- Nia Campbell, 1124 Lke Dr (#40595), repeat visit\n- William Gonzalez, 667 Maple Ct (#40629), heater leaking from the bottom, +1 201 297 8717\nI'd keep Nia at 8:00 and have William rung now to offer 10:00. You're free then, and I found no other water heater tech free at 8. Priya starts at 7:30. Do you want to ring, or should Priya?"],["2027-02-04T07:00:000663","D-Compass-priya","Compass","Morning. Frank has two visits at 8:00 (Nia Campbell #40595 and William Gonzalez #40629, +1 201 297 8717), with Kevin sick. I've asked Frank whether to offer William 10:00, when Frank is free. Please check with Frank when you get in, so William isn't left waiting."]],"d":[["2027-02-04T07:00:000667","dale","Heading out to Fatima Young's, 543 Hawthorne Rd, for 8. The tub drain quote."]],"j":[["job_40595","Dispatched",["frank"],{"start":"2027-02-04T08:00","end":"2027-02-04T10:00"},null,0],["job_40629","Scheduled",["frank"],{"start":"2027-02-04T10:00","end":"2027-02-04T12:00"},null,1]],"calls":[{"id":"pc_out_C11373_3006_priya_1549","from":"(201) 555-0100","to":"+1 201 297 8717","startedAt":"2027-02-04T07:35","durationSec":125,"direction":"outbound","disposition":"answered","answeredBy":"priya","tags":[],"hasRecording":false,"hasVoicemail":false}],"v":[{"vehicleId":"T7","driver":"frank","x":11,"y":8,"moving":true,"at":"2027-02-04T07:45"}]}}
+
+## You called mcp__chat__chat_postMessage
+{"channel":"frank","text":"Sorted, no answer needed. Priya rang William Gonzalez at 7:35 and William is now at 10:00. You have only Nia Campbell at 8:00."}
+
+## Result
+{"ok":true,"channel":"D-Compass-frank","ts":"2027-02-04T07:45:000670"}
+
+## You called Edit
+{"replace_all":false,"file_path":"/tmp/russo-Jw5exi/open_problems.md","old_string":"- Sal's missing SharkBites:","new_string":"- Thu 07:45: Frank double fixed (Priya rang William 07:35, now 10:00). Clash warning fired to Priya (2nd real case): add to R6 note at afternoon.\n- Sal's missing SharkBites:"}
+
+## Result
+The file /tmp/russo-Jw5exi/open_problems.md has been updated successfully. (file state is current in your context — no need to Read it back)
+
+## You wrote
+Frank's double 8:00 is fixed: Priya rang William Gonzalez at 7:35 and moved the visit to 10:00, so Frank has only Nia Campbell's repeat visit at 8:00. The warning program also flagged that clash to Priya this morning. I sent Frank one short line to say no answer is needed.

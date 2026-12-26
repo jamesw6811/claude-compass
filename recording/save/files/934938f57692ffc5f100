@@ -1,0 +1,33 @@
+## Woken with
+It is Tue 2027-02-16T14:00 (simulated). Check-in reason: someone messaged you.
+
+What's new since your last check-in:
+- message from app:board-heads-up in D-Compass-priya: "Kevin is still at 1452 Shore Rd (#40774). Not yet at #40804: Matthew Gonzalez, 94 Pine St, window 12:00 to 14:00, 2012610962. Ring them or move it? Open: Dale, same time."
+- message from priya in C-dispatch: "Compass: Karen Smith (201-327-4920), no booking, and that's right. She said her boiler's fine since the gas company checked it. Frank was told, no visit needed."
+
+
+Do what's worth doing now, then end with a one-paragraph summary of what you did and why.
+
+## You called mcp__scripts__run
+{"source":"const jobs=all(\"fsm.jpm_list_jobs\",{});const b=call(\"fsm.dispatch_board\",{date:\"2027-02-16\"});\nreturn {board:b.technicians.filter(t=>[\"dale\",\"marco\",\"kevin\",\"tasha\"].includes(t.id)).map(t=>[t.id,t.status,t.appointments.map(a=>[a.jobId.slice(4),a.start.slice(11,16),a.end.slice(11,16),a.status])]),calls:all(\"phone.calls_list\",{}).filter(x=>x.startedAt>=\"2027-02-16T13:00\"&&/8649355|2610962/.test((x.from+x.to).replace(/\\D/g,\"\"))).map(x=>[x.startedAt,x.disposition,x.answeredBy,x.to]),sms:all(\"phone.sms_list\",{}).filter(m=>m.at>=\"2027-02-16T13:00\"&&/8649355|2610962/.test(String(m.to).replace(/\\D/g,\"\"))).map(m=>[m.at,m.from,m.to,m.text]),chat:[\"D-Compass-priya\",\"D-Compass-frank\",\"C-dispatch\"].flatMap(ch=>all(\"chat.conversations_history\",{channel:ch}).filter(m=>m.ts>=\"2027-02-16T13:00:001244\").map(m=>[ch,m.ts,m.user,m.text]))}"}
+
+## Result
+{"result":{"board":[["dale","onsite",[["40779","08:00","10:00","Completed"],["40793","10:00","12:00","Completed"],["40804","14:00","16:00","Working"]]],["marco","available",[["40782","08:00","10:00","Completed"],["40787","10:00","12:00","Completed"],["40796","12:00","14:00","Completed"],["40795","14:00","16:00","Scheduled"]]],["kevin","onsite",[["40774","08:00","10:00","Working"]]],["tasha","onsite",[["40784","08:00","10:00","Completed"],["40788","14:00","16:00","Working"]]]],"calls":[],"sms":[],"chat":[["D-Compass-priya","2027-02-16T13:00:001244","app:board-heads-up","Kevin is still at 1452 Shore Rd (#40774). Not yet at #40804: Matthew Gonzalez, 94 Pine St, window 12:00 to 14:00, 2012610962. Ring them or move it? Open: Dale, same time."],["C-dispatch","2027-02-16T13:30:001247","priya","Compass: Karen Smith (201-327-4920), no booking, and that's right. She said her boiler's fine since the gas company checked it. Frank was told, no visit needed."]]}}
+
+## You wrote
+Dale has taken over the water meter leak and Karen Smith needs no visit. Mary Campbell's move to 2–4pm still shows no call to Mary, so I'm giving Marco the number before the drive over.
+
+## You called mcp__chat__chat_postMessage
+{"channel":"marco","text":"Marco, before you drive to Mary Campbell (503 Elm St, now 2 to 4): the visit moved from 10 to 12, and I don't see that anyone has told Mary the new time. Worth a quick ring to 201-864-9355."}
+
+## Result
+{"ok":true,"channel":"D-Compass-marco","ts":"2027-02-16T14:00:001248"}
+
+## You called Edit
+{"replace_all":false,"file_path":"/tmp/russo-Jw5exi/open_problems.md","old_string":"  * Mon 12:45 (2nd reply):","new_string":"  * TUE 14:00: Karen Smith closed (Priya: boiler fine, no visit). #40804 -> Dale. #40795 -> Marco 2-4 (asked Marco to ring Mary; check at 15:00). #40712 Sal working.\n  * Mon 12:45 (2nd reply):"}
+
+## Result
+The file /tmp/russo-Jw5exi/open_problems.md has been updated successfully. (file state is current in your context — no need to Read it back)
+
+## You wrote
+Dale has taken over Matthew Gonzalez's water meter leak and is on it, and Priya confirmed that Karen Smith's boiler is fine and needs no visit, so both are closed. Mary Campbell's visit is now Marco's at 2–4pm, but I still see no call or text telling Mary about the change. I gave Marco the number so Marco can ring before driving over, and I'll check the records at the 3pm review.

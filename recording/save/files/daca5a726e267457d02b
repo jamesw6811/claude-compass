@@ -1,0 +1,26 @@
+## Woken with
+It is Sat 2027-02-20T10:00 (simulated). Check-in reason: scheduled.
+
+What's new since your last check-in:
+- 1 new public review(s): 5★
+
+
+Steps due by now that nobody has marked done:
+- R11 "Water heater jobs coming back", step 1. frank: Check what is installed at 688 Main St and at Nia Campbell's [todo, due 2027-02-19, 1 day late]
+
+Do what's worth doing now, then end with a one-paragraph summary of what you did and why.
+
+## You called mcp__scripts__run
+{"source":"const d=s=>(s||\"\").replace(/\\D/g,\"\").slice(-7);const calls=all(\"phone.calls_list\",{});\nreturn {c:[\"5244247\",\"8720652\"].map(p=>[p,calls.filter(x=>x.startedAt>=\"2027-02-19T16\"&&(d(x.from)===p||d(x.to)===p)).map(x=>[x.startedAt.slice(5,16),x.direction[0],x.disposition,x.answeredBy])]),new:calls.filter(c=>c.startedAt>=\"2027-02-20T06:30\"&&c.direction===\"inbound\").map(c=>[c.startedAt.slice(11,16),c.disposition,c.answeredBy,c.from,c.hasVoicemail?call(\"phone.call_get\",{id:c.id}).voicemailTranscript:null]),dm:[\"ray\",\"frank\"].map(u=>all(\"chat.conversations_history\",{channel:\"D-Compass-\"+u}).slice(-3).map(m=>[m.ts.slice(5,16),m.user,m.text.slice(0,200)])),office:all(\"chat.conversations_history\",{channel:\"C-dispatch\"}).filter(m=>m.ts>=\"2027-02-20\").map(m=>[m.ts,m.user,m.text])}"}
+
+## Result
+{"result":{"c":[["5244247",[["02-19T16:45","i","missed",null],["02-19T17:30","i","voicemail",null]]],["8720652",[["02-20T05:00","i","voicemail",null],["02-20T07:20","o","answered","ray"]]]],"new":[["08:00","missed",null,"2012349641",null],["08:30","answered","ray","(201) 928-7579",null],["08:30","answered","ray","+1 201 262 8630",null],["09:30","missed",null,"+1 201 805 4536",null],["09:45","missed",null,"+1 776 566 6172",null]],"dm":[[["02-16T10:00","Compass","Thanks Ray. If a voicemail number doesn't come through again, open the Callbacks app. It lists callers still waiting, with their number and the voicemail text. You can also message me and I'll read th"],["02-16T17:15","Compass","Ray, Frank approved a new rule for booking emergencies. It's in the handbook under \"Booking emergencies\": an emergency is booked for the same day, unless the customer asks for a later one. If no quali"],["02-20T08:00","Compass","Morning Ray. Two voicemails with no call back yet: Daniel, 201-872-0652, water dripping from the ceiling under the bathroom (5am today). Mei, 201-524-4247, toilet won't flush (5:30pm yesterday). The o"]],[["02-19T16:00","Compass","Frank, in case you want the answering service: the one in our phone book is Night Owl Answering. I texted them a question, no order. They say about $320 a month, and they take calls and page whoever i"],["02-19T16:15","Compass","Frank, one fact for the phone company call: the log shows a voicemail that did record on the main number at 3:30pm today (Donna Gonzalez, asking when the plumber is coming). So the line took at least "],["02-20T08:00","Compass","Frank, voicemail is taking messages: the log shows ones left Friday evening and at 5am today. So weekend callers can leave one. I can't tell which greeting they hear, so I still don't know if the gas "]]],"office":[]}}
+
+## You called mcp__sim__wake_me_at
+{"at":"2027-02-20T14:00","reason":"Has Mei (toilet won't flush, 201-524-4247) been rung back; any gas or urgent voicemail unanswered"}
+
+## Result
+{"ok":true,"at":"2027-02-20T14:00","leftThatDay":2}
+
+## You wrote
+Ray rang Daniel about the ceiling drip at 7:20. Mei, whose toilet won't flush, had not been rung back by 10:00. I sent Ray both names at 8:00, so I didn't repeat it, and I'll check again at 14:00. The one installation check still open on Frank's water heater project is a day late, but it can wait until Monday.

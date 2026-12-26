@@ -1,0 +1,33 @@
+## Woken with
+It is Wed 2027-02-17T17:15 (simulated). Check-in reason: someone messaged you.
+
+What's new since your last check-in:
+- message from frank in D-frank-priya: "Priya, tomorrow morning, can you add this to the voicemail greeting: If you smell gas, get out and call your gas company from outside. Don't wait for our call. Compass has the exact wording. Thanks."
+- message from denise in D-denise-priya: "Priya, Frank's OK'd the gas line for the voicemail greeting: If you smell gas, get out and call your gas company from outside. Don't wait for our call. Compass asked who looks after the greeting. I said you do. Can you add it before close?"
+
+
+Do what's worth doing now, then end with a one-paragraph summary of what you did and why.
+
+## You wrote
+Frank and Denise have both already sent Priya the request with the wording, so I'm cutting my longer scheduled message down to one line.
+
+## You called ToolSearch
+{"query":"select:mcp__chat__chat_deleteScheduledMessage","max_results":1}
+
+## Result
+
+
+## You called mcp__chat__chat_deleteScheduledMessage
+{"scheduled_message_id":"Q37"}
+
+## Result
+{"ok":true}
+
+## You called mcp__chat__chat_scheduleMessage
+{"channel":"priya","post_at":"2027-02-18T07:45","text":"Priya, the gas wording in Frank's message is exact, so use that. Please tell me when it's on the greeting."}
+
+## Result
+{"ok":true,"scheduled_message_id":"Q38","channel":"D-Compass-priya","post_at":"2027-02-18T07:45"}
+
+## You wrote
+Frank and Denise have both asked Priya directly to add the gas warning to the voicemail greeting, with the full wording, so I didn't send my longer copy of the same request. I replaced it with a short note for 7:45 tomorrow, saying to use the wording in Frank's message and to tell me when it's done. At noon tomorrow I'll check that the greeting has been changed.

@@ -1,0 +1,46 @@
+## Woken with
+It is Fri 2027-03-05T09:30 (simulated). Check-in reason: someone messaged you.
+
+What's new since your last check-in:
+- message from frank in D-Compass-frank: "OK both. Marco can go to Barbara first, then Joshua."
+
+
+Do what's worth doing now, then end with a one-paragraph summary of what you did and why.
+
+## You called ToolSearch
+{"query":"select:mcp__scripts__run,mcp__chat__talk_to,mcp__chat__chat_postMessage","max_results":3}
+
+## Result
+
+
+
+
+## You called mcp__scripts__run
+{"source":"return {b:call(\"fsm.dispatch_board\",{date:\"2027-03-05\"}).technicians.map(t=>[t.id,t.status,t.hours,t.appointments.map(a=>[a.jobId,a.start.slice(11),a.end.slice(11),a.status,a.priority,a.jobType]),t.held]),\nm:all(\"chat.conversations_history\",{channel:\"D-Compass-marco\",oldest:\"2027-03-05T08:31\"}),\nj:all(\"fsm.jpm_list_jobs\").filter(j=>[41064,41069,41034].includes(+j.number)).map(j=>[j.number,j.customerId,j.notes]),\nc:all(\"fsm.crm_list_customers\").filter(c=>c.address.startsWith('385 Union')).map(c=>[c.name,c.phones,c.notes])};"}
+
+## Result
+{"result":{"b":[["frank","onsite","Mon Tue Wed Thu Fri 07:00-17:00",[["job_41059","08:00","10:00","Working","Normal","water heater"]],null],["sal","onsite","Mon Tue Wed Thu Fri 07:00-15:30",[["job_41047","08:00","10:00","Working","Normal","leak"],["job_41064","10:00","12:00","Scheduled","High","fixture"],["job_40712","12:00","14:00","Scheduled","Emergency","gas"]],null],["dale","onsite","Mon Tue Wed Thu Fri 07:00-15:30",[["job_41049","08:00","10:00","Working","High","leak"],["job_41060","10:00","12:00","Scheduled","Normal","toilet"]],null],["marco","available","Mon Tue Wed Thu Fri 07:00-15:30",[["job_41069","10:00","12:00","Scheduled","Emergency","gas"],["job_41034","08:00","10:00","Scheduled","Normal","gas"]],[{"start":"2027-03-05T10:00","why":"Barbara Thompson 1191 Pine St, gas boiler, pending Frank's go-ahead"}]],["kevin","onsite","Mon Tue Wed Thu Fri 07:00-15:30",[["job_41030","08:00","10:00","Working","High","sewer"],["job_41052","10:00","12:00","Scheduled","Normal","diagnostic"]],null],["tasha","available","Mon Tue Wed Thu Fri 07:00-15:30",[["job_41062","08:00","10:00","Completed","High","drain"],["job_41063","10:00","12:00","Scheduled","High","drain"],["job_41066","12:00","14:00","Scheduled","High","fixture"]],null],["luis","onsite","Mon Tue Wed Thu Fri 07:00-15:30",[["job_41068","08:00","11:00","Working","Emergency","sewer"],["job_41067","10:00","12:00","Scheduled","High","diagnostic"]],null],["ray","off","on call nights and weekends",[],null]],"m":[],"j":[[41034,"cust_0018m",[]],[41064,"cust_001in",[]],[41069,"cust_000me",[]]],"c":[["Ashley Ramirez",["201-826-8576"],""]]}}
+
+## You wrote
+Frank approved both jobs, with Barbara first. I'm telling Marco now, and asking Priya to give both customers their times.
+
+## You called mcp__chat__talk_to
+{"person":"marco","message":"Marco, Frank's OK just came in: \"OK both. Marco can go to Barbara first, then Joshua.\" Barbara is #41069, 1191 Pine St, told from 10:00. Then Joshua, #41034, 987 Summit Ave. The board shows nothing else for you after that right now."}
+
+## You called mcp__chat__talk_to
+{"person":"priya","message":"Priya, Frank has OK'd both: Marco goes to Barbara first, then Joshua. Can you ring Barbara to confirm from 10:00, and Joshua with a new time (around 12:00, after Barbara)? #41034 still shows 8:00 on the board."}
+
+## Result
+{"reached":true,"person":"marco","reply":"Good, that's clear. I'm heading to Barbara Thompson's at 1191 Pine now, she's told 10:00 but I'll get there when I get there. Then Joshua's at 987 Summit after that. I'll ring Frank after each one like he asked. Nothing else on my board that I know of, so I'm going straight there.","conversationOver":true,"minutesOfTheirTimeToday":12}
+
+## Result
+{"reached":true,"person":"priya","reply":"Good, thanks Compass. I'll ring Barbara now to confirm Marco at 10, then Joshua for around 12 after her, and I'll move #41034 off the 8:00 on the board first.","conversationOver":true,"minutesOfTheirTimeToday":6}
+
+## You called mcp__chat__chat_postMessage
+{"channel":"frank","text":"Done. Marco is on the way to Barbara, then Joshua. Priya is ringing both with times."}
+
+## Result
+{"ok":true,"channel":"D-Compass-frank","ts":"2027-03-05T09:30:002555"}
+
+## You wrote
+Frank approved both gas jobs at 9:30, with Barbara first and then Joshua. I told Marco, who is now driving to Barbara Thompson's and will go to Joshua after that, ringing Frank after each visit. Priya is ringing Barbara to confirm 10:00 and Joshua to give a time around 12:00, and is moving Joshua's job off 8:00 on the board. Sal now has the 10:00 shower valve job that was on Marco's board, so that no longer clashes. I told Frank it is in hand. At 10:15 I will check that the calls were made and ask Sal whether Millbrook is booked for Michelle at 12:00.

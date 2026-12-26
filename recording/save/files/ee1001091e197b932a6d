@@ -1,0 +1,78 @@
+## Woken with
+It is Thu 2027-03-11T07:00 (simulated). Check-in reason: scheduled.
+
+What's new since your last check-in:
+(nothing flagged)
+
+
+Steps due by now that nobody has marked done:
+- R4 "Bills go out late", step 5. frank: Go through #40334 and #40393 with Dale and say whether to bill them [doing, due 2027-02-22, 17 days late]
+- R12 "Gas jobs left waiting on Millbrook", step 1. claude: Write the handbook page and send it once to Sal, Marco, Denise and Priya [doing, due 2027-03-10, 1 day late]
+
+Do what's worth doing now, then end with a one-paragraph summary of what you did and why.
+
+## You wrote
+I'm checking overnight calls and replies first, including any gas voicemails, the two January bills and whether all the gas page messages went out.
+
+## You called mcp__scripts__run
+{"source":"const since=\"2027-03-10T15:45\";\nconst dm={};for(const u of [\"frank\",\"sal\",\"denise\",\"priya\",\"ray\",\"dale\",\"marco\",\"luis\",\"kevin\",\"tasha\"]){const h=all(\"chat.conversations_history\",{channel:\"D-Compass-\"+u,oldest:since}).filter(m=>!m.user.startsWith(\"app\")&&m.user!==\"Compass\");if(h.length)dm[u]=h.map(m=>m.ts.slice(5,16)+\" \"+m.text)}\nconst sh={};for(const c of [\"C-general\",\"C-dispatch\",\"C-techs\",\"C-office\"]){sh[c]=all(\"chat.conversations_history\",{channel:c,oldest:since}).map(m=>m.ts.slice(5,16)+\" \"+m.user+\": \"+m.text)}\nconst J=all(\"fsm.jpm_list_jobs\",{});\nreturn {dm,sh,calls:all(\"phone.calls_list\",{}).filter(x=>x.startedAt>=since).map(x=>[x.startedAt.slice(5),x.direction,x.from,x.to,x.disposition,x.answeredBy,x.hasVoicemail?call(\"phone.call_get\",{id:x.id}).voicemailTranscript:\"\"]),\njobs:J.filter(j=>[41099,41129,40334,40393].includes(j.number)).map(j=>[j.number,j.status,j.appointment,j.technicianIds,j.notes.slice(-2)]),\ninv:all(\"fsm.accounting_list_invoices\",{}).filter(i=>[\"inv_88433\",\"inv_88494\"].includes(i.id)).map(i=>[i.id,i.status]),\nkj:J.filter(j=>j.technicianIds.includes(\"kevin\")&&j.appointment?.start?.startsWith(\"2027-03-11\")).map(j=>[j.number,j.appointment.start,j.summary])};"}
+
+## Result
+{"result":{"dm":{"frank":["03-10T16:00 Yes, replacing a gas water heater counts as gas. Kevin shouldn't do those alone. Take #41129 yourself if you can, I'll cover #41099 with Sal or Marco. Priya, check the booking on Kenji's address first.","03-10T17:00 Yes, I'll do #41129 myself at 8:00 tomorrow. Move it to me and tell Kevin first thing."]},"sh":{"C-general":[],"C-dispatch":[],"C-techs":[],"C-office":[]},"calls":[["03-10T15:45","inbound","201.836.9247","(201) 555-0100","answered","priya",""],["03-10T15:50","outbound","(201) 555-0100","(201) 836-9247","answered","priya",""],["03-10T16:00","inbound","840-4662","(201) 555-0100","answered","denise",""],["03-10T16:15","inbound","+1 201 853 7257","(201) 555-0100","answered","denise",""],["03-10T16:45","inbound","201.498.3779","(201) 555-0100","voicemail",null,"Hi this is Dmitri... low water pressure whole house... please call me back at (201) 498-3779"],["03-10T17:15","inbound","+1 201 572 5191","(201) 555-0100","answered","ray",""],["03-10T17:45","inbound","+1 557 532 8094","(201) 555-0100","missed",null,""],["03-10T19:00","inbound","+1 762 902 2417","(201) 555-0100","missed",null,""],["03-10T22:45","inbound","406-3893","(201) 555-0100","voicemail",null,"Hi this is Donna... toilet keeps running... please call me back at (201) 406-3893"],["03-10T22:45","inbound","2013820593","(201) 555-0100","missed",null,""],["03-11T00:20","outbound","(201) 555-0100","2014063893","answered","ray",""]],"jobs":[[40334,"Completed",{"start":"2027-01-12T08:00","end":"2027-01-12T10:00"},["dale"],[]],[40393,"Completed",{"start":"2027-01-18T08:00","end":"2027-01-18T10:00"},["dale"],[]],[41099,"Scheduled",{"start":"2027-03-12T08:00","end":"2027-03-12T10:00"},["kevin"],[]],[41129,"Scheduled",{"start":"2027-03-11T08:00","end":"2027-03-11T10:00"},["kevin"],[]]],"inv":[["inv_88433","Draft"],["inv_88494","Draft"]],"kj":[[41129,"2027-03-11T08:00","water heater leaking from bottom"],[41143,"2027-03-11T10:00","toilet keeps running"]]}}
+
+## You called mcp__scripts__run
+{"source":"const J=all(\"fsm.jpm_list_jobs\",{});const inv=all(\"fsm.accounting_list_invoices\",{});const byJob={};for(const i of inv)byJob[i.jobId]=i;\nconst gas=[\"frank\",\"sal\",\"marco\"];\nconst wk=d=>{const t=new Date(d.slice(0,10)+\"T00:00:00Z\");t.setUTCDate(t.getUTCDate()-((t.getUTCDay()+6)%7));return t.toISOString().slice(5,10)};\nconst W={};\nconst wh=J.filter(j=>j.jobType===\"water heater\"&&j.appointment&&j.status!==\"Canceled\"&&j.appointment.start>=\"2027-01-04\"&&j.appointment.start<\"2027-03-08\");\nconst rep=wh.filter(j=>byJob[j.id]?.items.some(x=>[\"WH-500\",\"WH-600\"].includes(x.code)&&x.unitPrice>1000));\nfor(const j of J){if(!j.appointment||j.status===\"Canceled\")continue;const s=j.appointment.start;if(s<\"2027-02-08\"||s>=\"2027-03-08\")continue;const t=j.technicianIds[0];if(!gas.includes(t))continue;const k=wk(s);W[k]=W[k]||{frank:0,sal:0,marco:0};W[k][t]++}\nconst sumNon=rep.filter(j=>!gas.includes(j.technicianIds[0]));\nconst sw={};for(const j of sumNon){const k=wk(j.appointment.start);sw[k]=(sw[k]||0)+1}\nconst summ={};for(const j of rep){const s=/leak|rust|no hot|old|replace|years/i.test(j.summary)?j.summary.slice(0,40):j.summary.slice(0,40);summ[s]=(summ[s]||0)+1}\nconst sumAll={};for(const j of wh){const s=j.summary.slice(0,40);sumAll[s]=sumAll[s]||[0,0];sumAll[s][0]++;if(rep.includes(j))sumAll[s][1]++}\nconst dur=sumNon.filter(j=>j.arrivedOn&&j.completedOn).map(j=>(new Date(j.completedOn)-new Date(j.arrivedOn))/36e5);\nreturn {wh:wh.length,rep:rep.length,non:sumNon.length,byWeekNon:sw,gasJobsPerWeek:W,sumAll,hrs:dur.reduce((a,b)=>a+b,0)/dur.length};"}
+
+## You called mcp__chat__chat_scheduledMessages_list
+{}
+
+## Result
+{"result":{"wh":97,"rep":39,"non":26,"byWeekNon":{"01-04":1,"01-11":4,"01-18":4,"01-25":3,"02-01":3,"02-08":3,"02-15":2,"02-22":3,"03-01":3},"gasJobsPerWeek":{"02-08":{"frank":8,"sal":15,"marco":15},"03-01":{"frank":7,"sal":15,"marco":17},"02-15":{"frank":9,"sal":16,"marco":17},"02-22":{"frank":7,"sal":16,"marco":17}},"sumAll":{"tree roots in sewer line":[1,0],"no hot water this morning":[18,3],"pilot keeps going out":[21,1],"water heater leaking from the bottom":[1,1],"tub draining super slow":[1,0],"water heater leaking from bottom":[21,18],"rusty hot water, heater is 15 years old":[15,12],"Renee from Halsey PM: unit 10 — rusty ho":[1,1],"the water heater you fixed is acting up ":[8,0],"return: replace with tankless at $5670 a":[1,1],"water heater we fixed is acting up again":[2,0],"Renee from Halsey PM: unit 12 — rusty ho":[1,1],"gas company red-tagged boiler":[1,0],"Renee from Halsey PM: unit 11 — water he":[1,0],"water heater acting up again after Kevin":[1,0],"water heater leaking from bottom, repair":[1,1],"kitchen sink backing up, Ray's weekend c":[1,0],"rusty hot water, 15-year-old heater":[1,0]},"hrs":5.5673076923076925}}
+
+## Result
+[{"id":"Q99","channel":"D-Compass-kevin","post_at":"2027-03-11T07:00","text":"Morning Kevin. Frank is doing #41129 (leaking water heater, 1217 Southgate Blvd) at 8:00 today, so don't go to it. Frank's words yesterday: \"Yes, I'll do #41129 myself at 8:00 tomorrow.\" The board may still show you until Priya moves it."},{"id":"Q100","channel":"D-Compass-priya","post_at":"2027-03-11T07:30","text":"Morning Priya. Frank asked last night for #41129 (8:00, 1217 Southgate Blvd) to move from Kevin to Frank: \"Yes, I'll do #41129 myself at 8:00 tomorrow. Move it to me and tell Kevin first thing.\" I can't change the board, so could you move it first? I've told Kevin. Frank also wrote yesterday: \"Priya, check the booking on Kenji's address first.\" (#41099; Frank will cover it with Sal or Marco, so it shouldn't stay with Kevin.)"}]
+
+## You called mcp__initiatives__update
+{"id":"R12","steps":[{"number":1,"status":"done","note":"Page written 3/10 with your text. Sent to Sal, Marco, Denise, Priya and Ray the same day."}]}
+
+## Result
+{"id":"R12","ownerSees":"Gas jobs left waiting on Millbrook\n[Problem] Households with a gas repair can be left waiting, and we can be left unpaid, because there is no written step for Millbrook Gas\n[Solution] Add a handbook page, \"Gas jobs and Millbrook\", and send it once to the techs, Denise and Priya\n[Steps] Check each gas job: closed the same day, or turn-on time written on it\n[Closed until they open it: done steps, project details, conversation]","steps":["1. Write the handbook page and send it once to Sal, Marco, Denise and Priya [done]","2. Check each gas job: closed the same day, or turn-on time written on it [todo]"]}
+
+## You called mcp__chat__talk_to
+{"person":"kevin","message":"Morning Kevin. Two things. Frank is taking #41129 at 8:00, so you don't go. And Frank has ruled that replacing a gas water heater is gas work. I want to suggest the office books \"leaking from the bottom\" and old rusty heater calls to Frank, Sal or Marco from the start, so you're not stopped halfway like on #41099. How would that work for you? Anything I'm missing?"}
+
+## You called mcp__chat__talk_to
+{"person":"marco","message":"Morning Marco. Frank has ruled that replacing a gas water heater is gas work. I want to suggest the office books \"leaking from the bottom\" and old rusty heater calls to Frank, Sal or Marco from the start. That's about 3 replacements a week moving to you three, with some of your other jobs going to Dale, Tasha or Kevin. Would that work, and what would you change?"}
+
+## Result
+{"reached":true,"person":"kevin","reply":"Yeah, morning. That works for me, honestly. Leaking from the bottom and rusty old heaters, I'd rather Frank, Sal or Marco took those from the start. I got stopped halfway on Kenji's and that wasted everyone's morning, including Kenji's. I'd still take the plain swaps and the non-gas side if they're booked to me, but if the call's a gas one, send it to the gas guys first. Nothing I'm missing that I can see. Just tell Priya so she doesn't put me on it by accident.","conversationOver":true,"minutesOfTheirTimeToday":3}
+
+## You called mcp__chat__talk_to
+{"person":"sal","message":"Sal, one question before your day starts. Frank has ruled that replacing a gas water heater is gas work. I want to suggest the office books \"leaking from the bottom\" and old rusty heater calls to Frank, Sal or Marco from the start. That's about 3 replacements a week moving to you three, with some other jobs going to Dale, Tasha or Kevin. Would that work, and what would you change?"}
+
+## Result
+{"reached":true,"person":"marco","reply":"Morning, Compass. Honestly, I'd rather not be the default for every leaking-from-the-bottom call. Three a week on top of my own list would have me running into the same gas-job holds we had last week, and I'd be tied up on the water heater calls when Sal or Dale might be free. Keep the ones I'm already on, and if the office wants me on the rusty heaters, give me a heads-up the day before so I can plan my list. Otherwise I'm fine with it. What's Frank's call?","conversationOver":false,"minutesOfTheirTimeToday":3}
+
+## Result
+{"reached":true,"person":"sal","reply":"Morning Compass. Honestly, the idea makes sense to me. Gas water heater swaps are gas work and Frank's already said so, so it's better they go to whoever's qualified from the start, not after someone's half done it. Leaking-from-the-bottom and old rusty heaters are mostly gas-side jobs anyway, so that split works. What I'd change: Dale, Tasha and Kevin need to know which ones they're still taking, or they'll end up standing in the driveway with a heater they can't touch. And I'd want the office to flag it on the booking, not just tell the techs after. Other than that, fine by me. Three a week is a lot of gas jobs to add to my day, so I'd want to see the board before I agree to more than my share.","conversationOver":true,"minutesOfTheirTimeToday":3}
+
+## You called mcp__chat__talk_to
+{"person":"marco","message":"It's Frank's call, and I'll put your view to him: not the default for every one, shared with Sal and Frank, and a heads-up the day before for rusty heater calls. Nothing changes until he answers."}
+
+## Result
+{"reached":true,"person":"marco","reply":"Sounds right, thanks Compass. Tell Frank I'm fine either way as long as I get a heads-up the day before. I'll keep working my list till he says.","conversationOver":true,"minutesOfTheirTimeToday":6}
+
+## You called mcp__scripts__run
+{"source":"const J=all(\"fsm.jpm_list_jobs\",{}).filter(j=>j.status!==\"Canceled\"&&j.appointment&&j.appointment.start>=\"2027-01-04\"&&j.appointment.start<\"2027-03-08\");\nconst gas=[\"frank\",\"sal\",\"marco\"];const p=J.filter(j=>/pilot/i.test(j.summary));\nconst lead=J.filter(j=>/leaking from (the )?bottom|rusty.*(heater|hot water)|hot water.*rusty/i.test(j.summary));\nconst d=J.filter(j=>/leaking from (the )?bottom|rusty/i.test(j.summary));\nconst byT=a=>a.reduce((o,j)=>(o[j.technicianIds[0]]=(o[j.technicianIds[0]]||0)+1,o),{});\nreturn {pilot:byT(p),lead:byT(d),leadSameDayLead:d.filter(j=>j.createdOn.slice(0,10)<j.appointment.start.slice(0,10)).length,n:d.length};"}
+
+## Result
+{"result":{"pilot":{"kevin":5,"ray":5,"tasha":2,"marco":2,"frank":6,"sal":1},"lead":{"kevin":17,"marco":4,"ray":8,"tasha":2,"sal":4,"frank":8},"leadSameDayLead":26,"n":43}}
+
+## You called Edit
+{"replace_all":false,"file_path":"/tmp/russo-Jw5exi/open_problems.md","old_string":"  * SUN 18:00: no gas VMs.","new_string":"  * THU 3/11 7:00: R12 step1 done. H21 views: Kevin yes (tell Priya); Sal yes if split clear, booking flags it, wants board before more than share; Marco not default for every one, heads-up day before. Data 1/4-3/7: 43 \"leaking bottom/rusty\" calls (31 non-gas), 39 replacements, ~5.5h each. 7:45: ask Priya (+VMs Dmitri 498-3779, Donna 406-3893 rung?), then recommend; R4 question on page.\n  * SUN 18:00: no gas VMs."}
+
+## Result
+The file /tmp/russo-Jw5exi/open_problems.md has been updated successfully. (file state is current in your context — no need to Read it back)
+
+## You wrote
+No gas voicemails came in overnight, and both January bills are still drafts. All the gas page messages went out, so that step is now marked done. On the water heater ruling, Kevin and Sal like the idea of booking leaking-from-the-bottom and old rusty heater calls to the gas-qualified techs from the start, though Sal wants to see the board before taking more than a fair share. Marco does not want to be the default for every one and wants a heads-up the day before. At 7:45 I'll check that #41129 moved to Frank and get Priya's view, then put a recommendation on Frank's page for the 1 pm sitting, along with the question about the two bills.

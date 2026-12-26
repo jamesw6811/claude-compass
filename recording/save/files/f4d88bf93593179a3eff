@@ -1,0 +1,184 @@
+## Woken with
+It is Mon 2027-02-01T15:00 (simulated). Check-in reason: scheduled, and you asked to be woken: Priya's view on the text wording, Frank's OK on quote list and T4 tow/T7, Kevin's truck for tomorrow, review all open problems.; Check the first automatic texts, Frank's answers (Marco's quotes, T4 tow, Kevin's truck), and go through open problems.
+
+What's new since your last check-in:
+- message from dale in D-Compass-dale: "Yes to the quote reminders. For the three old ones, Joseph Adams, Fatima Young and Wei Smith, I'd rather the office takes them since they're months old and I'm not on the phone for them. Priya or Denise."
+- message from priya in D-Compass-priya: "Compass, thanks. Emily Mitchell moved to Sal at 10 tomorrow. T4 tow is already booked with Route 9 for Tuesday morning from Shore Rd, confirmed twice today. Kevin and T5 I'll sort with Tasha before she leaves."
+- 1 other new chat messages in the shared channels
+
+
+Do what's worth doing now, then end with a one-paragraph summary of what you did and why.
+
+## You called mcp__chat__conversations_history
+{"channel":"C-dispatch","oldest":"2027-02-01T14:31"}
+
+## Result
+{"items":[{"ts":"2027-02-01T14:45:000482","channel":"C-dispatch","user":"dale","text":"Kevin, T2's yours if you need it today. Keys are inside. I'm done for the day."}],"next_cursor":null,"total":1}
+
+## You called mcp__chat__search_messages
+{"query":"Frank","cursor":"50"}
+
+## Result
+{"items":[{"ts":"2027-02-01T12:45:000458","channel":"D-Compass-denise","user":"Compass","text":"Denise, Frank OK'd the call-back list and it's live: the app \"callbacks\" on your phone. A name drops off once a call with them is answered; press \"No call needed\" for spam. No automatic texts yet."},{"ts":"2027-02-01T12:45:000460","channel":"C-office","user":"frank","text":"Quote list is OK with me, send the reminders. Don't ring Donna Lee or Wei Green yourselves, I've got them. Chris Thomas is mine too, I'll ring him tomorrow."},{"ts":"2027-02-01T13:00:000463","channel":"D-Compass-marco","user":"marco","text":"Not for me. I don't like chasing people for answers. If a quote's sitting, leave it with them. Frank can decide the rest."},{"ts":"2027-02-01T13:45:000465","channel":"D-Compass-priya","user":"Compass","text":"Thanks, Priya. The sorry-we-missed-you text is now on, for missed calls from 1:45 today. The Callbacks list shows who got one.\n\nFrank also OK'd chasing open quotes, and Luis's come to you. Ring when the phones are quiet, not in the morning rush, and tell me yes / no / not yet:\n- #40274 Michael Brown, (201) 541-2389, 1272 Grand St: $255, tub drain (quoted 1/7)\n- #40285 Ashley Jackson, 201-766-2499, 131 Washington Ave: $385, noise in wall (1/7). We did a kitchen faucet for them after this, so check it's still needed.\n- #40345 Nia White, 201-946-2518, 1348 Front St: $255, toilet and tub gurgling (1/12)\n- #40503 Carlos Martinez, 649-0239, 1014 Church St: $255, tub drain (1/26)"},{"ts":"2027-02-01T13:45:000466","channel":"D-Compass-kevin","user":"Compass","text":"Kevin, Frank said yes to quote reminders going to whoever wrote the quote. Two of yours are open. A call is only worth it if it's quick; whenever you know, just tell me yes / no / not yet.\n- #40391 Dmitri Green, 201.743.7469, 785 Mill St: $360, shower valve (1/15)\n- #40389 Emily Flores, (201) 245-0427, 275 Summit Ave: $405, no hot water (1/19)"},{"ts":"2027-02-01T13:45:000467","channel":"D-Compass-marco","user":"Compass","text":"Understood, Marco. I won't send you quote reminders. I'll tell Frank you'd rather not chase quotes, and ask who takes your two."},{"ts":"2027-02-01T13:45:000468","channel":"D-Compass-frank","user":"Compass","text":"Frank, you asked to be told when the call-back list was set up: it is, and the sorry-we-missed-you text is on since 1:45 (Priya OK'd the words; Denise's gas change is in). Quote reminders are going out. One thing to decide: Marco told me by chat they'd rather not chase quotes (\"If a quote's sitting, leave it with them\"). I suggest Priya takes Marco's two, Karen Sanchez $360 and Ashley Nelson $280. Yes, or leave those two alone? And T4 is booked at Route 9 tomorrow but has no tow yet: may Priya ring them this afternoon, with any big repair price going to you first? Kevin also needs a truck for 8am."},{"ts":"2027-02-01T14:15:000476","channel":"D-Compass-dale","user":"Compass","text":"Dale, Frank said yes to quote reminders going to whoever wrote the quote. Three of yours are open. No rush tonight; when you know, tell me yes / no / not yet. If you want the office to take one, say so.\n- #40215 Joseph Adams, +1 201 477 3593, 914 Southgate Blvd: $835, roots in sewer line (1/4)\n- #40252 Fatima Young, 201.805.7456, 543 Hawthorne Rd: $255, tub drain (1/6)\n- #40543 Wei Smith, 870-9581, 202 Highland Dr: $385, leak under kitchen sink (1/28)"},{"ts":"2027-02-01T14:15:000477","channel":"D-Compass-sal","user":"Compass","text":"Sal, Frank said yes to quote reminders going to whoever wrote the quote. Three of yours are open. When you know, tell me yes / no / not yet.\n- #40405 William Sanchez, (201) 354-7255, 825 Fairmont Ave: $755, scope the main line (1/19)\n- #40443 Andrew Jones, 201.801.8718, 230 Cove Ln: $340, frozen kitchen line (1/21)\n- #40469 Sarah Rossi, 2015726733, 848 Cedar Ln: $490, jammed disposal (1/25)"},{"ts":"2027-02-01T14:45:000480","channel":"D-Compass-priya","user":"Compass","text":"Priya, three things for tomorrow (Tue) that need sorting before you leave today:\n\n1. Kevin has David Sanchez's water heater at 8, and T4 goes to the shop. Frank now has an 8:00 too, so I doubt T7 is free. Tasha is off tomorrow, so I suggest Kevin takes T5. It usually goes home with Tasha, so please ask Tasha to leave it at the shop tonight (or agree how Kevin gets it), and tell Kevin.\n2. Sal is booked twice at 8: Kenji Jackson (#40587) and Emily Mitchell (#40591). I suggest offering Emily Mitchell 10:00 with Sal.\n3. I see no tow booked for T4, and I have no answer from Frank on it. Please ring Frank for a yes, then ring Route 9. T4 is at or near 1071 Shore Rd by my last check, so confirm where it is with Kevin."}],"next_cursor":null,"total":60}
+
+## You called mcp__chat__conversations_history
+{"channel":"D-Compass-frank","oldest":"2027-02-01T13:46"}
+
+## Result
+{"items":[],"next_cursor":null,"total":0}
+
+## You called mcp__chat__conversations_history
+{"channel":"C-office","oldest":"2027-02-01T14:31"}
+
+## Result
+{"items":[],"next_cursor":null,"total":0}
+
+## You called mcp__apps__logs
+{"name":"callbacks"}
+
+## Result
+[{"at":"2027-02-01T12:45","level":"info","message":"deployed v1 to all company phones"},{"at":"2027-02-01T13:45","level":"info","message":"deployed v2 to all company phones"}]
+
+## You called mcp__scripts__run
+{"source":"const calls = all(\"phone.calls_list\", { from:\"2027-02-01T13:45\", limit: 500 });\nconst sms = all(\"phone.sms_list\", { from:\"2027-02-01T14:30\", limit: 500 });\nconst jobs = all(\"fsm.jpm_list_jobs\",{limit:500});\nreturn {calls:calls.map((c:any)=>[c.startedAt.slice(11),c.direction[0],c.disposition,c.from,c.to,c.answeredBy]), sms, jobs: jobs.filter((j:any)=>[40586,40587,40591,40562,40523,40595,40596,40593,40594].includes(j.number)||j.summary&&/acting up|red-tag/i.test(j.summary)&&j.createdOn>\"2027-01-30\").map((j:any)=>[j.number,j.createdOn,j.appointment?.start,j.technicianIds.join(),j.status,j.summary,j.customerId])};"}
+
+## Result
+{"result":{"calls":[["13:50","o","missed","(201) 555-0100","2018214961","priya"],["13:50","o","missed","(201) 555-0100","2012450427","kevin"],["13:53","o","answered","(201) 555-0100","2017437469","kevin"],["14:00","i","answered","201-855-3432","(201) 555-0100","priya"],["14:30","i","answered","(201) 920-7992","(201) 555-0100","priya"],["14:35","o","missed","(201) 555-0100","2019094329","priya"],["14:45","i","answered","706-2093","(201) 555-0100","priya"],["14:45","i","missed","+1 201 631 9217","(201) 555-0100",null]],"sms":[{"id":"sms_70","at":"2027-02-01T14:30","to":"2019094329","from":"priya","text":"Hi it's Priya at Russo Plumbing. Sorry we missed your call. Give us a ring back on this number when you can and we'll sort it out.","direction":"outbound"}],"jobs":[[40523,"2027-01-27T09:00","2027-01-28T08:00","kevin","Completed","water heater leaking from bottom","cust_001ak"],[40562,"2027-01-29T09:45","2027-02-02T08:00","kevin","Scheduled","rusty hot water, heater is 15 years old","cust_000rw"],[40586,"2027-02-01T10:00","2027-02-02T08:00","marco","Scheduled","sewage backing up into basement","cust_001an"],[40587,"2027-02-01T12:00","2027-02-02T08:00","sal","Scheduled","pipe leaking under kitchen sink","cust_000rv"],[40588,"2027-02-01T12:15","2027-02-02T08:00","dale","Scheduled","the water heater you fixed is acting up again","cust_0006f"],[40591,"2027-02-01T13:30","2027-02-02T10:00","sal","Scheduled","pipe leaking under kitchen sink","cust_000gx"],[40592,"2027-02-01T14:00","2027-02-02T08:00","frank","Scheduled","the water heater you fixed is acting up again","cust_000yj"],[40593,"2027-02-01T14:45","2027-02-02T08:00","sal","Scheduled","toilet and tub both gurgling","cust_001bq"]]}}
+
+## You called mcp__conjectures__list
+{}
+
+## Result
+[{"id":"H1","statement":"Between 1/4 and 2/1, most first-time missed calls that left no voicemail never got a call or text back, while voicemails were almost all returned; no one keeps a list of missed calls to ring back.","status":"open","confidence":0.8,"value":"113 unreached numbers in 4 weeks; reached ones booked 50%; at $385-568 per invoice, up to about $20-30k per 4 weeks (upper bound).","reviewed":"holds up in part","evidenceFor":3,"evidenceAgainst":0,"unknowns":3,"critiques":1},{"id":"H2","statement":"Quotes recorded in the system between 1/4 and 1/30 got no logged follow-up, and there is no agreed owner of follow-up: nothing is written down, Frank does not know who does it, Denise says it is the tech's.","status":"open","confidence":0.8,"value":"$12,060 quoted in 4 weeks, unsold.","reviewed":"holds up in part","evidenceFor":3,"evidenceAgainst":0,"unknowns":2,"critiques":1},{"id":"H3","statement":"Van T4's transmission is failing: it logged P0741 on 1/27 and P0730 on 1/29, slipped on a hill on 1/27, and has had no shop visit.","status":"open","confidence":0.85,"value":"Kevin's safety; avoids a breakdown that would lose booked work including a $5,670 tankless install on 2/3.","reviewed":"holds up in part","evidenceFor":3,"evidenceAgainst":0,"unknowns":0,"critiques":1}]
+
+## You called ToolSearch
+{"query":"select:mcp__conjectures__list,mcp__conjectures__propose,mcp__conjectures__investigate,mcp__conjectures__critique,mcp__sim__status,mcp__initiatives__recommend,mcp__initiatives__line_up"}
+
+## Result
+
+
+
+
+
+
+
+
+## You called mcp__scripts__run
+{"source":"const jobs = all(\"fsm.jpm_list_jobs\",{limit:500});\nconst cust = all(\"fsm.crm_list_customers\",{limit:500});\nconst pick=(re:RegExp)=>cust.filter((c:any)=>re.test(c.name)).map((c:any)=>({id:c.id,n:c.name,p:c.phones,jobs:jobs.filter((j:any)=>j.customerId===c.id&&j.createdOn>\"2027-01-20\").map((j:any)=>[j.number,j.appointment?.start,j.technicianIds.join(),j.status,j.summary])}));\nconst j93:any=jobs.find((j:any)=>j.number===40593);\nconst calls=all(\"phone.calls_list\",{from:\"2027-02-01T00:00\",limit:500});\nconst k=(s:any)=>String(s||\"\").replace(/\\D/g,\"\").slice(-7);\nconst callsFor=(n:string)=>calls.filter((c:any)=>k(c.from)===n||k(c.to)===n).map((c:any)=>[c.startedAt.slice(11),c.direction[0],c.disposition,c.answeredBy]);\nreturn {j93:{by:j93.createdBy,on:j93.createdOn,c:call(\"fsm.crm_get_customer\",{id:j93.customerId}).name}, nia:pick(/Nia Campbell/i), donna:pick(/Donn.*ee$/i), halsey:pick(/Halsey/i), halseyCalls:callsFor(\"5550144\"), donnaCalls:callsFor(\"4135198\"), niaCalls:callsFor(\"5771742\")};"}
+
+## Result
+{"result":{"j93":{"by":"priya","on":"2027-02-01T14:45","c":"Donna Davis"},"nia":[{"id":"cust_000k3","n":"Nia Campbell","p":["(201) 949-4296"],"jobs":[]},{"id":"cust_001ak","n":"Nia Campbell","p":["2015771742"],"jobs":[[40523,"2027-01-28T08:00","kevin","Completed","water heater leaking from bottom"]]}],"donna":[{"id":"cust_0000o","n":"Donna Lee","p":["201-249-7715"],"jobs":[]},{"id":"cust_000m1","n":"Donna  Lee","p":["(201) 334-5305"],"jobs":[]},{"id":"cust_000qn","n":"Donn aLee","p":["(201) 413-5198"],"jobs":[[40533,"2027-01-27T15:00","frank","Completed","boiler red-tagged by gas company, no heat"]]}],"halsey":[{"id":"cust_0015g","n":"Halsey Property Management (Renee Halsey)","p":["+1 201 555 0144"],"jobs":[[40475,"2027-01-25T08:00","marco","Completed","Renee from Halsey PM: unit 1 — kitchen sink backing up"],[40582,"2027-02-01T12:00","sal","Working","Renee from Halsey PM: unit 9 — pipe leaking under kitchen sink"]]}],"halseyCalls":[["07:05","o","answered","frank"],["08:15","i","answered","denise"],["13:05","o","answered","sal"]],"donnaCalls":[["07:08","o","missed","frank"]],"niaCalls":[["07:41","o","answered","priya"]]}}
+
+## You called mcp__chat__chat_postMessage
+{"channel":"priya","text":"Priya, thanks for sorting those. Three short ones before you go, only the first is urgent:\n1. Sal is at 8 tomorrow twice again: #40587 and now #40593 (Donna Davis, toilet and tub gurgling). Luis has nothing booked at 8, and it's a drain job.\n2. Nia Campbell (201-577-1742) said on Saturday their water heater is acting up again. You spoke at 7:41, but I see no return visit booked. Is one needed?\n3. Dale would like the office to take Dale's three old quotes, and Marco doesn't want to chase theirs. If Frank agrees, could you take those five, a few at a time? It's fine to say no."}
+
+## Result
+{"ok":true,"channel":"D-Compass-priya","ts":"2027-02-01T15:00:000485"}
+
+## You called mcp__chat__chat_postMessage
+{"channel":"dale","text":"Got it, Dale. I'll ask about the office taking those three; you don't need to call them in the meantime."}
+
+## Result
+{"ok":true,"channel":"D-Compass-dale","ts":"2027-02-01T15:00:000486"}
+
+## You called mcp__conjectures__propose
+{"statement":"Return visits where the customer says 'the water heater you fixed is acting up again' (or similar) are frequent: several percent of jobs are repeat visits for the same problem, concentrated in particular job types or techs.","confidence":0.4,"why":"Three such jobs booked for 2/2 alone, plus Nia Campbell's voicemail."}
+
+## Result
+{"id":"H4"}
+
+## You called mcp__conjectures__propose
+{"statement":"Jobs run late mainly because dispatch books one tech into overlapping or back-to-back slots too short for the job (water heaters especially), and late customers often get no call or text.","confidence":0.75,"evidence":[{"direction":"for","what":"33 of 355 late arrivals; Sal booked twice at 8 on 2/2 (twice in one afternoon)","source":"fsm records","basis":"fact"},{"direction":"for","what":"Sal says late jobs come from the board stacking things up","source":"Sal, chat 2/1","basis":"interpretation"}]}
+
+## Result
+{"id":"H5"}
+
+## You called mcp__conjectures__propose
+{"statement":"Money is collected late or never because finished jobs wait for missing tech notes before they can be invoiced (13 invoices, $9,748 held as of 2/1).","confidence":0.7}
+
+## Result
+{"id":"H6"}
+
+## You called mcp__conjectures__investigate
+{"look_into":[{"conjecture":"H4","question":"Over the whole record period, how often are there return visits for the same problem at the same customer (summaries like 'the water heater you fixed is acting up again', reviews, voicemails, calls)? By job type and tech, versus all jobs. Were they booked as free warranty visits or charged? Is it real or an artifact of the wording? Also note anything else odd."},{"conjecture":"H5","question":"How often does a technician arrive after the booked window, and how much of it is explained by overlapping bookings for one tech, windows shorter than the job type's real duration, or travel/supply runs? Who books overlaps? How often did the late customer get no text or call, and does lateness show in reviews or lost repeat work?"},{"conjecture":"H6","question":"Which completed jobs have no invoice or a held/unsent invoice, how long do they wait, how much money, and is the cause missing tech notes (check chat)? Separate which amounts were collected later. Has Marco filled in the Green and Carter notes promised on 2/1?"}]}
+
+## Result
+{"sent":[{"id":"I13","conjecture":"H4"},{"id":"I14","conjecture":"H5"},{"id":"I15","conjecture":"H6"}]}
+
+## You called ToolSearch
+{"query":"select:mcp__conjectures__investigation_results,mcp__initiatives__ask"}
+
+## Result
+
+
+
+## You called mcp__chat__conversations_history
+{"channel":"D-Compass-priya","oldest":"2027-02-01T15:00"}
+
+## Result
+{"items":[{"ts":"2027-02-01T15:00:000485","channel":"D-Compass-priya","user":"Compass","text":"Priya, thanks for sorting those. Three short ones before you go, only the first is urgent:\n1. Sal is at 8 tomorrow twice again: #40587 and now #40593 (Donna Davis, toilet and tub gurgling). Luis has nothing booked at 8, and it's a drain job.\n2. Nia Campbell (201-577-1742) said on Saturday their water heater is acting up again. You spoke at 7:41, but I see no return visit booked. Is one needed?\n3. Dale would like the office to take Dale's three old quotes, and Marco doesn't want to chase theirs. If Frank agrees, could you take those five, a few at a time? It's fine to say no."}],"next_cursor":null,"total":1}
+
+## You called mcp__conjectures__investigation_results
+{}
+
+## Result
+{"back":[{"id":"I13","conjecture":"H4","question":"Over the whole record period, how often are there return visits for the same problem at the same customer (summaries like 'the water heater you fixed is acting up again', reviews, voicemails, calls)? By job type and tech, versus all jobs. Were they booked as free warranty visits or charged? Is it real or an artifact of the wording? Also note anything else odd.","answer":"not real","report":"**Repeat visits are real but run below \"several percent.\"** Records cover 4 January to 1 February. Six return jobs are tagged and linked to an original, out of 382 jobs (1.6%). Four are completed (1.1% of 369) and two are booked for 2/2, not three. Nia Campbell's unbooked voicemail makes seven (about 2%).\n\n**The cluster is Kevin's water-heater work.** Four of his 12 water-heater invoices drew a callback (counting Nia), against none of 17 for everyone else. Three were replacements and one a thermocouple repair. The numbers are small, and only one has been confirmed on site.\n\n**By original job type:** three tagged returns follow water-heater work, two leaks and one drain. Besides Kevin's three tagged, Marco, Luis and Tasha have one each.\n\n**Charging:** all four completed returns were $0.\n\n**Wording:** the complaints use stock phrasing, but visits show real returns:\n- job_40559: relief valve dripping \"again\" (original job_40371).\n- job_40361: same washer, two days later (original job_40309).\n- job_40422: clogged again with wipes and grease, so possibly not workmanship.\n- job_40501: a corroded elbow, possibly a different fault from the original joint.\n\n**Still open:** job_40588 (original job_40412) and job_40592 (original job_40438). Nia called 1/30 (pc_CB-J-23-N022) about job_40523. Priya phoned back 2/1, but no return job is booked.\n\n**Cost:** about $1,590 of list price given free, plus two slots on 2/2 (about $810 at repair price). Nia's $5,670 invoice is also unpaid, though only days old.\n\n**Unknown:** why the heaters failed, since several originals have no notes, and what was said to Nia. Ask Kevin, Frank and Priya.\n\n**Also noticed:**\n- 16 invoices are still drafts, totalling $10,513. They include two $2,990 heaters (inv_88527, inv_88568).\n- Chris Baker paid twice on 1/6 for apparently the same roots: job_40254 ($835) and job_40257 ($415).\n- Donna Lee's boiler was still red-tagged with no heat, awaiting approval, per the note on job_40533.\n- Halsey's voicemails of 1/12 and 1/25 say they are getting quotes from Apex.\n- job_40593, a gurgling drain, is typed as \"gas\" for 2/2.\n- A 2/1 text asks about towing a Chevy Express, so a van may be stranded.\n\n**Answer: not real** (as \"several percent\"; Kevin's water-heater cluster is still worth checking)"},{"id":"I14","conjecture":"H5","question":"How often does a technician arrive after the booked window, and how much of it is explained by overlapping bookings for one tech, windows shorter than the job type's real duration, or travel/supply runs? Who books overlaps? How often did the late customer get no text or call, and does lateness show in reviews or lost repeat work?","answer":"real","report":"**What I found**\n\nLate means arriving after the window closed: 33 of 372 arrivals. That matches the analyst's 33 of 355, which is January only.\n\n- **Stacking:** overlapped slots ran late 15/47 times (32%), against 18/325 (5.5%) otherwise. Back-to-back was 16/132, with a gap 2/36, and first job of the day 0/157.\n- **Earlier job still running:** this was so at the window's start in 32 of 33. It exceeded its own booked length in only 15.\n- **Water heaters:** median 150 minutes against a 120-minute window, and half (18/36) exceed it. But only 7 of 33 late visits followed one. Sewer also runs long (15/26).\n- **Supply runs:** 4/33 late, against 20/182 on-time later jobs. No difference. I didn't isolate travel time.\n- **Who books overlaps:** Priya 27 of 179 bookings, Denise 10/112, Frank 3/15, Ray 4/75. Most (32 of 44) were emergencies. In 34 of 50 overlapping pairs, no other qualified tech looked free.\n- **Contact:** 9 late customers were texted (2 after the window closed), 8 had an answered call near the window, 1 only an earlier call, and 15 had nothing logged.\n\n**Best examples:** job_40445, job_40341, job_40540, job_40403.\n\n**Cost**\n\nJoseph Clark (job_40445) was two hours late with nothing logged. A 3-star \"communication could be better\" review from \"Joseph C.\" followed next day, probably his. Six older reviews (2021–2024) say \"Two hours late and nobody called.\" I can't put a dollar figure on it, and four weeks is too short to measure lost repeat work.\n\n**Limits**\n\nCalls aren't recorded, and techs' personal phones may not be logged; Priya, Denise and the techs would know. I didn't find Sal's quoted remark in chat, though his 1/22 and 1/27 messages show jobs colliding.\n\n**Also noticed**\n\n- 2/2: Sal has job_40587 and job_40593 both at 8, then a 10:00. job_40593 is typed \"gas\" but reads \"toilet and tub both gurgling\". If it's really drain/sewer, Luis is free.\n- 2/2: Kevin's van (T4, transmission codes) is booked for the shop, and he has job_40562 at 8. Check he has a vehicle.\n- Moved bookings can hide lateness: job_40358, job_40453 and job_40522 missed their first window but aren't in the 33.\n\nAnswer: real"},{"id":"I15","conjecture":"H6","question":"Which completed jobs have no invoice or a held/unsent invoice, how long do they wait, how much money, and is the cause missing tech notes (check chat)? Separate which amounts were collected later. Has Marco filled in the Green and Carter notes promised on 2/1?","answer":"real","report":"**The held figure is exact: 13 invoices, $9,748. But missing notes are only part of why billing is late.**\n\n- **Uninvoiced:** none. All 369 completed jobs have an invoice.\n- **Held:** 13 drafts, all with no note, waiting 4 to 20 days at 2/1. None has been collected. Two $2,990 jobs are 61% of the money. By tech: Sal 5, Dale 4, Kevin 2, Ray 1, Frank 1.\n- **Cause:** apart from jobs paid on the spot, none of the 14 without a note has been sent (the 13 plus one from today). All 86 sent invoices have notes. Denise's 1/29 message gives notes as the reason.\n- **Notes aren't always a blocker:** 55 other no-note jobs were paid at the time or were free.\n- **Collected later:** four invoices with late notes ($2,098) were sent 15 minutes after the note on 1/8, and all were paid by 1/23.\n- **Bigger delay:** 28 invoices ($9,785) waited 7+ days to be sent despite same-day notes. 23 of them ($8,466) are still unpaid. Of 86 sends, 48 went on 1/29 and 30 on 1/8.\n- **All sent invoices:** $16,432 collected, $34,936 open. Much of the open money was only sent 1/29.\n\n**Marco:** Green (job_40550) has one short note. Carter (job_40551) has two near-identical notes. All are stamped at job completion, so I can't tell whether he added anything today. Both invoices (inv_88648, inv_88652) went out 1/29 at 15:00 and were never among the 13. Marco has no held invoices.\n\n**Records:** inv_88527 and inv_88568 ($2,990 each); inv_88433 (oldest); Denise's 1/29 16:00 and Marco's 2/1 07:00 messages in dispatch.\n\n**Cost:** cash delayed: $9,748 held, plus the slow sends above. No loss is shown.\n\n**Unknown:** whether anything is never collected, since invoices here only go back to January. Denise would know why sends bunch up, and Marco whether he edited his notes.\n\n**Also noticed:**\n- \"Green\" could be confused: Michael Green's held $755 (inv_88433) is Dale's 1/12 job, not Marco's Joesph Green.\n- Three more drafts from today (inv_88672, 88678, 88679; $765) aren't in the 13. Only 88672 lacks a note.\n- Discounts total $3,638. Marco's are the most, $1,126 on 7 of 48 jobs; reasons are often just \"customer discount\".\n- Recall job_40361 (Marco, $0) has no note on what failed.\n- Denise wrote on 12/29 that about $9k was over 30 days old; today's aging shows none. Older receivables may be missing from the books.\n\nAnswer: real"}],"stillOut":[]}
+
+## You called mcp__conjectures__update
+{"id":"H4","status":"rejected","confidence":0.05,"note":"Investigator I13: 6 tagged return jobs of 382 (1.6%), about 2% with Nia Campbell. Not several percent. Kevin water-heater cluster split into its own guess."}
+
+## Result
+{"id":"H4","status":"rejected","confidence":0.05,"evidence":0}
+
+## You called mcp__conjectures__propose
+{"statement":"Return visits cluster on Kevin's water heater work: 4 of 12 water heater invoices drew a callback (counting Nia Campbell's unbooked voicemail), 0 of 17 for everyone else, 1/4 to 2/1. Cause unknown.","confidence":0.45,"unknowns":["What failed on each; only one confirmed on site","What Kevin and Frank think"],"value":"Fewer free return visits and unhappy customers. Small numbers; personal to Kevin, so only Frank should hear it."}
+
+## Result
+{"id":"H7"}
+
+## You called mcp__conjectures__update
+{"id":"H5","status":"supported","confidence":0.9,"evidence":[{"direction":"for","what":"33 of 372 arrivals after window. Overlapped slots late 15/47 (32%) vs 18/325 (5.5%). First job of day 0/157. Earlier job still running in 32/33. 15 of 33 had nothing logged to the customer.","source":"investigator I14","basis":"fact"},{"direction":"context","what":"32 of 44 overlaps were emergencies; in 34 of 50 no other qualified tech looked free.","source":"investigator I14","basis":"fact"}]}
+
+## Result
+{"id":"H5","status":"supported","confidence":0.9,"evidence":4}
+
+## You called mcp__conjectures__update
+{"id":"H6","statement":"Billing is late for two reasons: 13 finished jobs ($9,748) are held as drafts with no tech note, and invoices with notes are sent in occasional batches (28 invoices, $9,785, waited 7+ days; 48 of 86 sends went on 1/29 and 30 on 1/8).","status":"supported","confidence":0.85,"evidence":[{"direction":"for","what":"13 drafts all with no note, 4-20 days old; 86 sent invoices all have notes. $16,432 collected, $34,936 open. Four late-noted invoices sent right after the note on 1/8 were all paid by 1/23.","source":"investigator I15","basis":"fact"}],"value":"Cash arrives weeks sooner; less chasing for Denise. No loss proven."}
+
+## Result
+{"id":"H6","status":"supported","confidence":0.85,"evidence":1}
+
+## You called mcp__chat__chat_postMessage
+{"channel":"denise","text":"Denise, a question about billing, before I suggest anything to Frank. In the records, invoices mostly went out in two big batches (1/8 and 1/29), and 28 with notes already in waited a week or more. Another 13 ($9,748) are held with no tech note. What makes sending happen in batches? And would it help or get in your way if ready invoices went out each day, with me asking the tech for a missing note the same afternoon? Tomorrow morning is fine."}
+
+## Result
+{"ok":true,"channel":"D-Compass-denise","ts":"2027-02-01T15:00:000487"}
+
+## You called mcp__sim__report_finding
+{"title":"Return visits cluster on one tech's water heater work"}
+
+## Result
+MCP error -32602: Input validation error: Invalid arguments for tool report_finding: Invalid input: expected string, received undefined at category
+Invalid input: expected string, received undefined at subject
+Invalid input: expected string, received undefined at evidence
+
+## You called ToolSearch
+{"query":"select:mcp__sim__report_finding"}
+
+## Result
+
+
+## You called mcp__sim__report_finding
+{"category":"Repeat visits clustered on one tech's water heater work (small sample)","subject":"kevin","evidence":"1/4-2/1: 4 of 12 water heater invoices drew a return or complaint (3 tagged return jobs plus Nia Campbell's 1/30 voicemail on job 40523), against 0 of 17 for all other techs. Only one confirmed on site; cause unknown. All tagged returns across the shop: 6 of 382 jobs; completed ones were free."}
+
+## Result
+{"ok":true,"recorded":[{"category":"Missed calls with no message are almost never returned","subject":"process: phone callbacks"},{"category":"Major account's complaint voicemails unheard; at risk of leaving","subject":"cust_0015g"},{"category":"Night and weekend callers not reached","subject":"ray"},{"category":"Quotes left with customers are never followed up","subject":"process: estimates"},{"category":"Recommended shutoff replacements noted but never quoted","subject":"process: estimates"},{"category":"Invoices held unsent because job notes are missing","subject":"process: job notes and billing"},{"category":"Tablet app logs techs out and loses typed notes","subject":"process: tablet app"},{"category":"Late arrivals from stacked and overlapping bookings","subject":"process: dispatch"},{"category":"Van T4 transmission warnings with no shop visit","subject":"T4"},{"category":"Sent invoices with balances are not chased","subject":"process: collections"},{"category":"Overtime and 10+ hour days concentrated on a few techs","subject":"process: scheduling workload"},{"category":"Duplicate customer records hide notes on visits","subject":"process: customer records"},{"category":"Repeat visits clustered on one tech's water heater work (small sample)","subject":"kevin"}]}
+
+## You called mcp__sim__wake_me_at
+{"at":"2027-02-01T15:45","reason":"Priya's answers before leaving (Sal clash, Nia return visit, five quotes), Kevin's truck, first automatic text, then put questions on Frank's page and one end-of-day note"}
+
+## Result
+{"ok":true,"at":"2027-02-01T15:45","leftThatDay":0}
+
+## You wrote
+Nothing else needs doing until Priya replies. Priya has moved Emily Mitchell to 10 am tomorrow, says the tow for truck T4 is already booked, and is sorting Kevin's truck with Tasha. I sent Priya one last short list for today: Sal is double-booked at 8 again (Luis is free), Nia Campbell has no return visit booked, and could Priya take five quotes if Frank agrees (Dale wants the office to take Dale's three, and Marco does not want to chase two). I checked three suspicions against the records: late arrivals linked to overlapping bookings are real, slow billing is real, and return visits are rarer than I guessed, though a few cluster on one technician's water heater work, which I will raise only with Frank. I asked Denise how invoicing works before I suggest a change to Frank. I have asked to be woken at 3:45 pm, my last extra check-in today, to collect Priya's answers, check the first automatic text, and put the open questions in front of Frank.

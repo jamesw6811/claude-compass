@@ -1,0 +1,40 @@
+## Woken with
+It is Mon 2027-03-01T16:15 (simulated). Check-in reason: you asked to be woken: Check the seven voicemail callers were rung before the office closes, and Frank's answer on the gas greeting..
+
+What's new since your last check-in:
+- message from app:board-heads-up in D-Compass-priya: "Dale is still at 1081 Laurel Ave (#40963). Not yet at #40979: Danniel Green, 804 Washington Ave, window 14:00 to 16:00, 2012929976. Ring them or move it? Open: Frank, same time.
+Tasha is still at 432 Union Ave (#40987). Not yet at #40984: Steven AAdams, 902 Chestnut St, window 14:00 to 16:00, 201-798-1971. Ring them or move it? Open: Frank, same time.
+Marco is still at 1368 Highland Dr (#40964). Not yet at #40986: Susan Moore, 1465 Lake Dr, window 14:00 to 16:00, +1 201 506 4178. Ring them or move it?"
+- message from app:board-heads-up in D-Compass-denise: "Clash: Tasha, Tue 3/2. #40996 Betty Thompson (8:00 to 10:00) overlaps #40993 Dmitri Green (8:00 to 10:00). For #40996: Open: Frank, same time."
+- message from luis in D-Compass-luis: "Nothing back from Michelle Martin on the $255 yet. Not heard."
+- 1 other new chat messages in the shared channels
+
+
+Do what's worth doing now, then end with a one-paragraph summary of what you did and why.
+
+## You called mcp__scripts__run
+{"source":"const calls=all(\"phone.calls_list\");const d7=p=>String(p||'').replace(/\\D/g,'').slice(-7);\nconst who={Daniel:'8599804',David:'5194861',MarkC:'5347855'};const o={};for(const [k,v] of Object.entries(who))o[k]=calls.filter(c=>c.startedAt>='2027-03-01T00:00'&&(d7(c.from)===v||d7(c.to)===v)).map(c=>[c.startedAt,c.direction,c.durationSec]);\nconst vm=calls.filter(c=>c.startedAt>='2027-03-01T12:00'&&c.direction==='inbound'&&c.hasVoicemail).map(c=>[c.startedAt,c.from,call(\"phone.call_get\",{id:c.id}).voicemailTranscript,calls.some(x=>x.direction==='outbound'&&x.startedAt>c.startedAt&&d7(x.to)===d7(c.from))]);\nconst jobs=all(\"fsm.jpm_list_jobs\").filter(j=>(j.appointment?.start||'').startsWith('2027-03-02')||[40979,40984,40986].includes(j.number)).map(j=>[j.number,j.status,j.appointment?.start?.slice(5),j.technicianIds?.join(),j.priority,j.jobType,j.summary,j.createdBy]);\nreturn {o,vm,jobs,msgs:all(\"chat.search_messages\",{query:\"the\"}).filter(m=>String(m.ts)>='2027-03-01T15:01').map(m=>[m.ts,m.channel,m.user,m.text])};"}
+
+## Result
+{"result":{"o":{"Daniel":[],"David":[],"MarkC":[]},"vm":[["2027-03-01T12:15","718-2949","Hi this is Mark... water heater leaking from bottom... please call me back at 201.718.2949",true],["2027-03-01T13:30","+1 201 916 9456","Hi this is William... leak at the water meter... please call me back at 201.916.9456",false],["2027-03-01T14:00","2017888284","Hi this is Sandra... pipe burst in garage, water everywhere... please call me back at 2017888284",true]],"jobs":[[40712,"Scheduled","03-02T10:00","sal","Emergency","gas","gas company red-tagged my boiler","priya"],[40979,"Working","03-01T14:00","frank","Emergency","water heater","water heater leaking from bottom, repair at $405 quoted and ","priya"],[40984,"Scheduled","03-02T08:00","luis","High","diagnostic","weird banging in pipes","priya"],[40985,"Scheduled","03-02T08:00","kevin","High","water heater","the water heater you fixed is acting up again","denise"],[40986,"Scheduled","03-01T14:00","marco","High","toilet","toilet won't flush","priya"],[40989,"Scheduled","03-02T08:00","marco","Emergency","frozen pipe","pipe burst in garage, water everywhere, urgent","priya"],[40990,"Scheduled","03-02T08:00","sal","Normal","drain","kitchen sink backing up","priya"],[40991,"Scheduled","03-02T08:00","dale","High","drain","toilet and tub both gurgling","priya"],[40992,"Scheduled","03-02T10:00","dale","High","frozen pipe","kitchen line frozen on outside wall","priya"],[40993,"Scheduled","03-02T08:00","tasha","High","leak","wet spot on wall getting bigger","priya"],[40994,"Canceled","03-02T08:00","frank","Emergency","water heater","water heater leaking from bottom, shut off at cold inlet, ur","priya"],[40995,"Scheduled","03-02T10:00","marco","High","diagnostic","tub draining super slow","priya"],[40996,"Scheduled","03-02T08:00","tasha","Emergency","leak","pipe leaking under kitchen sink","denise"],[40997,"Scheduled","03-02T12:00","sal","High","toilet","toilet keeps running","priya"]],"msgs":[["2027-03-01T15:45:002039","C-dispatch","marco","Thomas Wright done, ran a long way behind on that one, sorry. Betty Nelson 211 Mill St is next, heading there now."],["2027-03-01T16:00:002046","D-Compass-luis","luis","Nothing back from Michelle Martin on the $255 yet. Not heard."]]}}
+
+## You called mcp__scripts__run
+{"source":"const calls=all(\"phone.calls_list\").filter(c=>c.startedAt>='2027-03-01T10:00'&&/5064178/.test((c.from+c.to).replace(/\\D/g,'')));\nconst j=all(\"fsm.jpm_list_jobs\").filter(j=>[40982,40986].includes(j.number)).map(j=>[j.number,j.status,j.appointment,j.technicianIds,j.notes]);\nreturn {calls:calls.map(c=>[c.startedAt,c.direction,c.durationSec,c.disposition]),j};"}
+
+## Result
+{"result":{"calls":[["2027-03-01T10:30","inbound",366,"answered"],["2027-03-01T10:35","outbound",264,"answered"],["2027-03-01T15:11","outbound",413,"answered"]],"j":[[40982,"Scheduled",{"start":"2027-03-01T12:00","end":"2027-03-01T14:00"},["marco"],[]],[40986,"Scheduled",{"start":"2027-03-01T14:00","end":"2027-03-01T16:00"},["marco"],[]]]}}
+
+## You called mcp__chat__chat_postMessage
+{"channel":"denise","text":"Denise, before you go: William, 201-916-9456, left a voicemail at 1:30 about a leak at the water meter, and Daniel, 201-859-9804, about a gurgling toilet and tub (last night). I see no call back to either. If you can't get to them, tell me and I'll pass them to Ray."}
+
+## Result
+{"ok":true,"channel":"D-Compass-denise","ts":"2027-03-01T16:15:002047"}
+
+## You called Edit
+{"replace_all":false,"file_path":"/tmp/russo-Jw5exi/open_problems.md","old_string":"  * SUN 18:00: no gas VMs.","new_string":"  * MON 3/1 16:15: asked Denise William 916-9456 (meter leak) + Daniel 859-9804; David, Mark Campbell still unrung (old, low). Susan Moore rung 15:11. Luis: 40950 not heard. TUE AM: greeting answer (Frank); were these rung; #40994 Emergency water heater cancelled for 3/2 - why (emergency-day study).\n  * SUN 18:00: no gas VMs."}
+
+## Result
+The file /tmp/russo-Jw5exi/open_problems.md has been updated successfully. (file state is current in your context — no need to Read it back)
+
+## You wrote
+At 4:15 I still saw no call back to Daniel or to a newer caller, William, who reported a leak at the water meter at 1:30. I asked Denise to ring them before leaving, or to tell me so I can pass them to Ray. David (noise in a wall) and Mark Campbell (running toilet) also have no call back yet. My question to Frank about the gas line on the greeting went out at 4:15 and is not answered yet, so I do not count it as fixed. Luis has heard nothing on the $255 quote. Tomorrow morning I will check the greeting and these callers first, then study where new customers come from.

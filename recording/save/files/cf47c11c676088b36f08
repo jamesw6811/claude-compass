@@ -1,0 +1,43 @@
+## Woken with
+It is Wed 2027-02-24T06:30 (simulated). Check-in reason: someone messaged you.
+
+What's new since your last check-in:
+- message from app:board-heads-up in D-Compass-priya: "Clash: Marco, Wed 2/24. #40911 Perez, David (8:00 to 10:00) overlaps #40895 Joseph Kim (8:00 to 10:00). For #40911: Open: Marco, 12:00 to 14:00."
+- message from priya in D-Compass-priya: "Waiting. There's no job for Halsey unit 9 on the board, so it isn't booked yet."
+- message from frank in D-Compass-frank: "Compass, Dale didn't come in, so the bill review is not done. #40334, #40393 and #40618 stay on hold until tomorrow morning. I'll go through them with him first thing."
+
+
+Do what's worth doing now, then end with a one-paragraph summary of what you did and why.
+
+## You called mcp__scripts__run
+{"source":"const jobs=all(\"fsm.jpm_list_jobs\");\nreturn {m:['D-Compass-frank','D-Compass-priya','C-general','C-office','C-dispatch'].map(ch=>[ch,all(\"chat.conversations_history\",{channel:ch}).filter(x=>x.ts>'2027-02-23T15:00:001611'&&x.user!=='app:board-heads-up')]),\ntoday:jobs.filter(j=>j.appointment?.start.startsWith('2027-02-24')&&j.status!=='Canceled').map(j=>[j.number,j.appointment.start.slice(11),j.technicianIds.join(),j.status,j.priority,j.jobType]),\ndale:jobs.filter(j=>j.number===40906).map(j=>[j.technicianIds,j.status,j.notes]),\nvm:all(\"phone.calls_list\").filter(c=>c.startedAt>'2027-02-23T15:00'&&c.direction==='inbound'&&c.disposition!=='answered').map(c=>[c.from,c.startedAt,c.disposition,c.hasVoicemail?call(\"phone.call_get\",{id:c.id}).voicemailTranscript:''])};"}
+
+## Result
+{"result":{"m":[["D-Compass-frank",[{"ts":"2027-02-23T16:15:001626","channel":"D-Compass-frank","user":"frank","text":"Compass, Dale didn't come in, so the bill review is not done. #40334, #40393 and #40618 stay on hold until tomorrow morning. I'll go through them with him first thing."}]],["D-Compass-priya",[{"ts":"2027-02-23T15:45:001620","channel":"D-Compass-priya","user":"Compass","text":"Priya, before you go: is Halsey unit 9 (slow tub) still waiting for a visit, or is it sorted? \"Sorted\" or \"waiting\" is enough."},{"ts":"2027-02-23T15:45:001622","channel":"D-Compass-priya","user":"priya","text":"Waiting. There's no job for Halsey unit 9 on the board, so it isn't booked yet."}]],["C-general",[]],["C-office",[]],["C-dispatch",[]]],"today":[[40712,"10:00","sal","Scheduled","Emergency","gas"],[40851,"08:00","dale","Scheduled","High","sewer"],[40865,"08:00","kevin","Scheduled","Normal","water heater"],[40883,"08:00","sal","Scheduled","Emergency","water heater"],[40895,"08:00","marco","Scheduled","High","fixture"],[40898,"10:00","marco","Scheduled","High","toilet"],[40899,"08:00","tasha","Scheduled","High","toilet"],[40902,"10:00","tasha","Scheduled","High","leak"],[40906,"14:00","dale","Scheduled","High","toilet"],[40907,"10:00","dale","Scheduled","Normal","diagnostic"],[40908,"10:00","kevin","Scheduled","High","toilet"],[40909,"08:00","luis","Scheduled","Normal","diagnostic"],[40911,"12:00","marco","Scheduled","High","fixture"],[40912,"10:00","luis","Scheduled","High","sewer"]],"dale":[[["dale"],"Scheduled",[]]],"vm":[["+1 207 744 6238","2027-02-23T15:15","missed",""],["201.223.5723","2027-02-23T16:45","voicemail","Hi this is Susan... wet spot on wall getting bigger... please call me back at 2012235723"],["+1 201 870 6249","2027-02-23T18:45","missed",""],["+1 201 349 7375","2027-02-23T19:00","missed",""],["2015645619","2027-02-23T19:30","voicemail","Hi this is Betty... weird banging in pipes... please call me back at 2015645619"]]}}
+
+## You called mcp__chat__chat_scheduleMessage
+{"channel":"priya","text":"Thanks, Priya. If it helps for Halsey unit 9: Luis shows nothing booked from 12:00 today and does drains.","post_at":"2027-02-24T07:45"}
+
+## Result
+{"ok":true,"scheduled_message_id":"Q54","channel":"D-Compass-priya","post_at":"2027-02-24T07:45"}
+
+## You called mcp__conjectures__investigate
+{"look_into":[{"question":"Unstudied: what customers are told before a visit. Are they given an on-the-way text or a call, or the visit price, and how often do they ask (notes, voicemails, chat, reviews)? Look at the whole period: who sends texts, how often visits have no contact beforehand, and whether that goes with customers not home, cancellations, extra calls or bad reviews."}]}
+
+## Result
+{"sent":[{"id":"I42"}]}
+
+## You called mcp__sim__wake_me_at
+{"at":"2027-02-24T07:15","reason":"Is Dale in for 8:00 #40851 (out yesterday); gas greeting status"}
+
+## Result
+{"ok":true,"at":"2027-02-24T07:15","leftThatDay":2}
+
+## You called Edit
+{"replace_all":false,"file_path":"/tmp/russo-Jw5exi/open_problems.md","old_string":"  * Mon 12:45 (2nd reply):","new_string":"  * WED 06:30: unit 9 waiting (suggested Luis 12:00 to Priya). Frank+Dale bills+Fatima THU/today first thing. 07:15: Dale in? #40851/40907/40906. Investigator out: pre-visit contact.\n  * Mon 12:45 (2nd reply):"}
+
+## Result
+The file /tmp/russo-Jw5exi/open_problems.md has been updated successfully. (file state is current in your context — no need to Read it back)
+
+## You wrote
+I gave Priya one suggestion for the unbooked Halsey unit 9 tub, to send at 7:45: Luis has nothing booked from noon today. Frank has moved the bill review to first thing, because Dale didn't come in yesterday. Dale has jobs at 8, 10 and 2 today, so I set a check for 7:15 to see whether Dale is in and to look at the gas greeting. I also sent an investigator to look at what customers are told before a visit, which I haven't studied.

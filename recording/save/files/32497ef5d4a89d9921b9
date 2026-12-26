@@ -1,0 +1,17 @@
+## Woken with
+It is Tue 2027-03-09T08:30 (simulated). Check-in reason: you asked to be woken: Frank's answer on pilot work and greeting; William and Thomas callers rung..
+
+What's new since your last check-in:
+(nothing flagged)
+
+
+Do what's worth doing now, then end with a one-paragraph summary of what you did and why.
+
+## You called mcp__scripts__run
+{"source":"for(const u of [\"frank\",\"priya\",\"denise\"]) print(u, all(\"chat.conversations_history\",{channel:\"D-Compass-\"+u}).filter(m=>m.ts>=\"2027-03-09T08:00\").map(m=>m.ts.slice(0,16)+\" \"+m.user+\": \"+m.text));\nprint(all(\"chat.conversations_history\",{channel:\"C-dispatch\"}).filter(m=>m.ts>=\"2027-03-09\").map(m=>m.user+\": \"+m.text));\nreturn [\"41103\",\"41104\",\"41111\"].map(n=>{const j=call(\"fsm.jpm_get_job\",{id:\"job_\"+n});return [n,j.status,j.appointment.start,j.technicianIds,j.notes]});"}
+
+## Result
+{"result":[["41103","Canceled","2027-03-09T10:00",["luis"],[]],["41104","Scheduled","2027-03-09T10:00",["luis"],[]],["41111","Working","2027-03-09T08:00",["frank"],[{"by":"priya","on":"2027-03-09T07:45","text":"Told Betty Nguyen Frank is on the way, due around 8. She is waiting outside by the front door. Told her to get out and call 911 or Millbrook Gas if she smells gas before he arrives."}]]],"printed":["frank [\"2027-03-09T08:00 Compass: Thanks. I've told Denise and Priya, and I see no upcoming pilot call booked on anyone else. One gap: does replacing a gas water heater count too? Dale, Kevin and Tasha are each on a water heater call this morning (#41094, #41095, #41096), and the bookings don't say if the heaters are gas. The greeting question can wait until you're free.\"]","priya [\"2027-03-09T08:00 Compass: Priya, from Frank this morning: pilot and thermocouple calls on a water heater count as gas. Frank, Sal or Marco only, not Ray or the other techs.\"]","denise [\"2027-03-09T08:00 Compass: Denise, from Frank this morning: pilot and thermocouple calls on a water heater count as gas. Book them on Frank, Sal or Marco only, not Ray or the other techs.\"]","[]"]}
+
+## You wrote
+Nothing more needed sending at 8:30. Priya cancelled Elizabeth Hill's duplicate visit, and Frank is at the one gas-smell call, where Priya's note shows the caller was told to wait outside. Frank has not yet answered whether replacing a gas water heater counts as gas work, or whether the greeting line is playing. Both can wait until Frank is off the job, and the gas page is ready for the 1:00 sitting.

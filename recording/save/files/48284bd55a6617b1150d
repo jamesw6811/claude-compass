@@ -1,0 +1,63 @@
+## Woken with
+It is Tue 2027-03-02T10:45 (simulated). Check-in reason: you asked to be woken: Did Millbrook's crew get to 970 Southgate and make it safe? Also Michelle Thomas #40712 visit and remaining voicemails..
+
+What's new since your last check-in:
+- message from app:board-heads-up in D-Compass-priya: "Clash: Marco, today. #41013 Donna Martinez (14:00 to 16:00) overlaps #41012 Michelle Clark (14:00 to 16:00). For #41013: Open: Frank, same time."
+- message from priya in D-Compass-priya: "Compass: not yet. Millbrook said a crew was sending to 970 Southgate, I haven't had confirmation they've been. Chris isn't back in as far as I know. I'll ring Millbrook once the line's clear."
+
+
+Do what's worth doing now, then end with a one-paragraph summary of what you did and why.
+
+## You called mcp__scripts__run
+{"source":"return {t:all(\"fleet.trips_list\",{from:\"2027-03-02T09:30\"}).filter(t=>t.vehicleId==='T3'),loc:call(\"fleet.vehicle_locations\").items?.filter(v=>v.vehicleId==='T3')??call(\"fleet.vehicle_locations\"),m:all(\"chat.search_messages\",{query:\"970\"}).filter(m=>m.ts>'2027-03-02T09:30').map(m=>[m.ts,m.channel,m.user,m.text]),j:all(\"fsm.jpm_list_jobs\").filter(j=>j.number===40712||j.customerId==='cust_001hi').map(j=>[j.number,j.status,j.appointment?.start,j.notes?.slice(-1)])};"}
+
+## Result
+{"result":{"t":[{"vehicleId":"T3","driver":"marco","start":"2027-03-02T10:00","end":"2027-03-02T11:00","startLoc":"11.6,11.47","endLoc":"340 Southgate Blvd, Southgate 07409","miles":8.5,"idleMin":0}],"loc":[{"vehicleId":"T7","driver":"frank","x":12.14,"y":10.87,"moving":false,"at":"2027-03-02T10:45"},{"vehicleId":"T1","driver":"sal","x":14.78,"y":13.51,"moving":false,"at":"2027-03-02T10:45"},{"vehicleId":"T2","driver":"dale","x":7.27,"y":12.37,"moving":false,"at":"2027-03-02T10:45"},{"vehicleId":"T3","driver":"marco","x":11.6,"y":11.47,"moving":true,"at":"2027-03-02T10:45"},{"vehicleId":"T4","driver":"kevin","x":10.23,"y":10.23,"moving":false,"at":"2027-03-02T10:45"},{"vehicleId":"T5","driver":"tasha","x":12.09,"y":9.94,"moving":false,"at":"2027-03-02T10:45"},{"vehicleId":"T6","driver":"luis","x":16.72,"y":14.83,"moving":false,"at":"2027-03-02T10:45"}],"m":[["2027-03-02T10:30:002159","D-Compass-priya","Compass","Priya, when you get a gap: has Millbrook's crew been to 970 Southgate, and is Chris back in? A short line is enough."],["2027-03-02T10:30:002161","D-Compass-priya","priya","Compass: not yet. Millbrook said a crew was sending to 970 Southgate, I haven't had confirmation they've been. Chris isn't back in as far as I know. I'll ring Millbrook once the line's clear."]],"j":[[40712,"Scheduled","2027-03-04T08:00",[{"by":"sal","on":"2027-03-02T10:15","text":"Flex connector leak repaired, held under use, tested OK 3/2. Gas red tag still waiting on Millbrook to clear. Not billed, left open."}]],[40988,"Completed","2027-03-01T14:00",[{"by":"luis","on":"2027-03-01T17:15","text":"Kitchen sink backing up. Roots at cleanout ~40ft. Cleared main line with cable. Tested OK, line flowing, no leaks."}]]]}}
+
+## You called mcp__scripts__run
+{"source":"const c=all(\"fsm.crm_list_customers\");return all(\"fsm.jpm_list_jobs\").filter(j=>(j.appointment?.start||'').startsWith('2027-03-02')&&j.technicianIds?.includes('marco')).map(j=>{const x=c.find(y=>y.id===j.customerId);return [j.number,j.status,j.appointment.start,x?.name,x?.address,x?.phones,j.summary]});"}
+
+## Result
+{"result":[[40989,"Completed","2027-03-02T08:00","Fatima Rodriguez","757 Union Ave, Old Town 07407",["+1 201 655 1862"],"pipe burst in garage, water everywhere, urgent"],[40995,"Dispatched","2027-03-02T10:00","Elizabeth Anderson","340 Southgate Blvd, Southgate 07409",["(201) 581-2626"],"tub draining super slow"],[41005,"Scheduled","2027-03-02T12:00","Michael Kowalczyk","533 Union Ave, Old Town 07407",["201.298.4647"],"toilet rocking and leaking at base"],[41012,"Scheduled","2027-03-02T14:00","Michelle Clark","639 Summit Ave, East Ridge 07405",["+1 201 674 3934"],"the sewer you fixed is acting up again"]]}
+
+## You wrote
+Millbrook's arrival is still not confirmed, and Marco's van is on a route to 340 Southgate Blvd, which is Marco's 10:00 job and not 970, so I'm telling Frank now.
+
+## You called mcp__chat__talk_to
+{"person":"frank","message":"Frank, 970 Southgate at 10:45: Priya has no confirmation Millbrook has been, and as far as Priya knows Chris is still not back in. Marco's van record shows it heading to 340 Southgate Blvd (the 10:00 tub job), not 970. It may only be the record, so I'm not saying Marco isn't going. I suggest Denise or Priya rings Millbrook now for an arrival time, then rings Chris."}
+
+## Result
+{"reached":false,"person":"frank","why":"Frank is on a job with a customer","message":"left in their chat, and they'll see it when they next look"}
+
+## You called mcp__chat__talk_to
+{"person":"denise","message":"Denise, urgent: can you ring Millbrook Gas now? Priya reported a gas smell at 970 Southgate Blvd (Chris O'Brien) at about 8 and has no confirmation their crew has been, and Priya is tied up on the lines. Please get an arrival time, then ring Chris on 201-834-0169: stay out until Millbrook clears it, and is Chris somewhere warm? Tell Frank and me."}
+
+## Result
+{"reached":true,"person":"denise","reply":"Compass, I'm on it. Ringing Millbrook now. Earlier this morning Priya had Millbrook logged and a crew going, and Marco's on site at Southgate, so I'll get the arrival time and then ring Chris and tell him to stay outside until they clear it. I'll let Frank and you know as soon as I have it.","conversationOver":false,"minutesOfTheirTimeToday":3}
+
+## You called mcp__chat__talk_to
+{"person":"denise","message":"Thank you. One correction: don't count on Marco being there. Marco told Frank this morning they weren't at 970 then, and the van record doesn't show it going there now."}
+
+## You called mcp__chat__chat_postMessage
+{"channel":"priya","text":"Priya, leave Millbrook with Denise: Denise is ringing them and Chris now, so you don't both call."}
+
+## Result
+{"reached":true,"person":"denise","reply":"Okay, thanks for the correction. I didn't know Marco wasn't there. I'll ring Millbrook now and ask for an arrival time, and I'll ring Chris straight after to tell him to stay out. If Millbrook can't say when they're coming, I'll tell Frank so he can chase it from his end.","conversationOver":false,"minutesOfTheirTimeToday":6}
+
+## Result
+{"ok":true,"channel":"D-Compass-priya","ts":"2027-03-02T10:45:002169"}
+
+## You called mcp__chat__talk_to
+{"person":"denise","message":"What did Millbrook and Chris say?"}
+
+## Result
+{"reached":true,"person":"denise","reply":"I haven't rung either of them yet, Compass. I've been on the callbacks and the voicemails, and I only just heard your correction. I'm ringing Millbrook now, and I'll ring Chris right after and tell him to stay outside until they clear it. I'll come back to you and Frank as soon as I have an arrival time.","conversationOver":false,"minutesOfTheirTimeToday":9}
+
+## You called Edit
+{"replace_all":false,"file_path":"/tmp/russo-Jw5exi/open_problems.md","old_string":"  * SUN 18:00: no gas VMs.","new_string":"  * TUE 10:45: no crew confirmation at 970; Marco's van to 340 Southgate not 970. Frank messaged (on job). Denise ringing Millbrook + Chris (not yet at 10:45+). NOON FIRST: her answer; if none, Frank. #40712 red tag still waiting Millbrook (rebooked Thu) - could ask same Millbrook call later, not now.\n  * SUN 18:00: no gas VMs."}
+
+## Result
+The file /tmp/russo-Jw5exi/open_problems.md has been updated successfully. (file state is current in your context — no need to Read it back)
+
+## You wrote
+At 10:45 there was still no confirmation that Millbrook's crew had been to 970 Southgate, and as far as Priya knows, Chris is not back in. Marco's van record shows it heading to the 10:00 job at 340 Southgate Blvd, not to 970. I left that in a message for Frank, who was with a customer. Denise agreed to ring Millbrook for an arrival time and then ring Chris, but had not made either call when I last asked. I told Priya to leave the calls to Denise, and I will check Denise's answer first at the noon check-in.

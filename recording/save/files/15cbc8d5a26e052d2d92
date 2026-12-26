@@ -1,0 +1,17 @@
+## Woken with
+It is Mon 2027-02-08T08:00 (simulated). Check-in reason: someone messaged you.
+
+What's new since your last check-in:
+- message from ray in D-Compass-ray: "Ray: when someone says they smell gas, first thing I tell them is to get everyone out of the house, no light switches, no phones inside, and call Millbrook Gas from outside. Then I say I'm coming. At night it's the same. I don't go in until Millbrook has checked the line and said it's safe. Wei White on Friday went that way and it worked."
+
+
+Do what's worth doing now, then end with a one-paragraph summary of what you did and why.
+
+## You called mcp__conjectures__update
+{"id":"H13","evidence":[{"direction":"context","what":"Ray, by chat Mon 2/8: tells callers to get everyone out, no light switches, no phones inside, call Millbrook Gas from outside, then says he is coming; same at night; does not go in until Millbrook says safe","source":"Ray, D-Compass-ray","basis":"interpretation"}]}
+
+## Result
+{"id":"H13","status":"open","confidence":0.9,"evidence":4}
+
+## You wrote
+Ray answered with clear wording for a caller who smells gas: get everyone out, no light switches or phones inside, call Millbrook Gas from outside, and it is the same at night. I added it to my notes as the starting text for the handbook lines I plan to suggest to Frank. I sent nothing back. At 8:30 I'll ask Priya and Denise what they tell callers, ask Priya about the 1:00 lunch, and check that Dale reached Omar Davis.

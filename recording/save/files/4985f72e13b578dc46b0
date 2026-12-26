@@ -1,0 +1,32 @@
+## Woken with
+It is Thu 2027-02-25T12:00 (simulated). Check-in reason: scheduled.
+
+What's new since your last check-in:
+- message from app:board-heads-up in D-Compass-priya: "Kevin is still at 763 Main St (#40901). Not yet at #40929: Sandra Adams, 1363 Lake Dr, window 10:00 to 12:00, 201-419-5101. Ring them or move it?"
+
+
+Steps due by now that nobody has marked done:
+- R4 "Bills go out late", step 5. frank: Go through #40334 and #40393 with Dale and say whether to bill them [doing, due 2027-02-22, 3 days late]
+
+Do what's worth doing now, then end with a one-paragraph summary of what you did and why.
+
+## You called mcp__scripts__run
+{"source":"return {dm:all(\"chat.search_messages\",{query:\"the\"}).filter(m=>m.ts>'2027-02-25T09'&&m.user!=='app:board-heads-up').map(m=>[m.ts,m.channel,m.user,m.text.slice(0,300)]),d:call(\"fsm.accounting_list_invoices\",{status:\"Draft\"}).items.map(i=>[i.id,i.total,i.createdOn]),inv:[\"inv_88433\",\"inv_88494\",\"inv_88720\"].map(id=>{const i=call(\"fsm.accounting_get_invoice\",{id});return [id,i.status,i.total,i.balance]}),board:call(\"fsm.dispatch_board\",{date:\"2027-02-25\"}).technicians.map(t=>[t.id,t.status,t.appointments.map(a=>[a.jobId,a.start.slice(11),a.status])]),j:all(\"fsm.jpm_list_jobs\").filter(x=>x.createdOn>'2027-02-25T09').map(x=>[x.number,x.priority,x.summary,x.appointment?.start,x.technicianIds])}"}
+
+## Result
+{"result":{"dm":[["2027-02-25T10:30:001732","D-Compass-denise","Compass","Denise, a question for when you have a minute. Calls like \"water heater leaking from the bottom\" or \"heater is 15 years old\" ran past their 2-hour slot 29 times out of 33. Would booking those for 4 hours work for you, or is there a reason not to? Nothing changes without Frank."],["2027-02-25T10:30:001733","D-Compass-denise","denise","Compass, I'm not the one to set booking lengths, that's Frank. From the office side, a 4-hour block would clear the board better for water heaters, as long as Priya still gets room for the urgent calls. Check with Frank and Priya before changing anything."]],"d":[["inv_88433",755,"2027-01-12T10:15"],["inv_88494",595,"2027-01-18T09:15"],["inv_88851",340,"2027-02-12T14:30"],["inv_88898",280,"2027-02-17T08:30"],["inv_89017",255,"2027-02-25T10:30"],["inv_89020",415,"2027-02-25T11:30"]],"inv":[["inv_88433","Draft",755,755],["inv_88494","Draft",595,595],["inv_88720","Paid",595,0]],"board":[["frank","available",[["job_40930","08:30","Completed"]]],["sal","onsite",[["job_40915","08:00","Completed"],["job_40919","10:00","Completed"],["job_40918","12:00","Working"]]],["dale","onsite",[["job_40922","08:00","Completed"],["job_40923","10:00","Working"],["job_40931","12:00","Scheduled"]]],["marco","onsite",[["job_40920","08:00","Completed"],["job_40921","10:00","Working"],["job_40929","12:00","Scheduled"]]],["kevin","onsite",[["job_40901","08:00","Working"],["job_40932","12:00","Scheduled"]]],["tasha","available",[["job_40928","10:00","Completed"],["job_40933","12:00","Scheduled"],["job_40934","14:00","Scheduled"]]],["luis","available",[]],["ray","off",[["job_40927","07:15","Completed"]]]],"j":[[40931,"Normal","tub draining super slow","2027-02-25T12:00",["dale"]],[40932,"High","no hot water this morning","2027-02-25T12:00",["kevin"]],[40933,"Normal","low water pressure whole house","2027-02-25T12:00",["tasha"]],[40934,"High","shower valve dripping","2027-02-25T14:00",["tasha"]],[40935,"High","pipe leaking under kitchen sink","2027-02-26T08:00",["tasha"]]]}}
+
+## You called mcp__initiatives__update
+{"id":"R4","steps":[{"number":5,"status":"doing","note":"At 12:00 Thursday #40334 and #40393 are still unsent drafts. Dale has visits booked from 8:00 into the early afternoon. Both stay held until you decide."}]}
+
+## Result
+{"id":"R4","ownerSees":"Bills go out late\n[Problem] Cash for finished work reaches you one to three weeks later than it could\n[Solution] Denise sends every ready bill each working day, instead of mostly on Fridays\n[Progress] Finished jobs still not billed after two days\n  Tue 2/2: 13, Thu 2/4: 8, Tue 2/16: 3\n  Draft bills on jobs finished more than two days ago. A bill sent is not yet money in.\nFinished jobs unbilled after two days: 3 ($1,690), down from 13 ($9,748). Target met. Jobs from 2/2 to 2/12 were mostly billed within a day (20 of 25 sent bills; before, 19 of 97). Of 11 older bills sent since 2/2 ($8,398), $3,778 is paid so far.\nYou said hold #40334 and #40393 until you and Dale go through them on Monday. I have told Denise. Sal's #40749 ($340) is still waiting on a note, and that one stays Denise's call. I keep giving Denise the held list each afternoon.\n[Steps] Send ready bills each working day, after seeing the first held list Each afternoon: give Denise the held jobs and ask the tech once for each missing note Go through #40334 and #40393 with Dale and say whether to bill them\n[Closed until they open it: done steps, project details, conversation]","steps":["1. Send each tech the list of their held jobs and ask for the notes [done]","2. Send ready bills each working day, after seeing the first held list [doing]","3. Each afternoon: give Denise the held jobs and ask the tech once for each missing note [doing]","4. Count jobs not billed after two days and report to Frank [done]","5. Go through #40334 and #40393 with Dale and say whether to bill them [doing]"]}
+
+## You called mcp__chat__chat_postMessage
+{"channel":"frank","text":"Frank, one safety item is still open: I can't tell whether the gas line is on the voicemail greeting. Have you or Priya heard it on the recording? A yes or no is enough."}
+
+## Result
+{"ok":true,"channel":"D-Compass-frank","ts":"2027-02-25T12:00:001746"}
+
+## You wrote
+The two held bills, #40334 and #40393, were still unsent drafts at noon, and Dale has visits booked from 8:00 into the early afternoon. I noted that on the billing project on Frank's page rather than sending a separate reminder. I did send Frank one short question about the gas line on the voicemail greeting, because it's a safety item and I still can't tell whether it's on the recording. Kevin's 8:00 job was still running at noon, and the board now shows Kevin's 10:00 visit with Marco at 12:00, so that needs nothing from me.

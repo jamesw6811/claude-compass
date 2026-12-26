@@ -1,0 +1,41 @@
+## Woken with
+It is Tue 2027-02-23T12:15 (simulated). Check-in reason: you asked to be woken: Greeting login reset done? Fatima message sent; unit 9 answer; before Frank's 1pm sitting.
+
+What's new since your last check-in:
+- message from frank in D-Compass-frank: "Compass, got it. Two Fatima Youngs on file (684 and 543 Hawthorne Rd), so I need the job number for the 2/4 bill before I can check the $340 inspection. I'll go through it with Dale after 2 and won't contact Fatima yet."
+
+
+Do what's worth doing now, then end with a one-paragraph summary of what you did and why.
+
+## You called mcp__scripts__run
+{"source":"const c=all(\"fsm.crm_list_customers\").filter(x=>/fatima young/i.test(x.name));\nreturn {c,j:all(\"fsm.jpm_list_jobs\").filter(j=>c.some(x=>x.id===j.customerId)).map(j=>[j.number,j.customerId,j.appointment?.start,j.invoiceId,j.summary]),\nm:['C-office','C-dispatch','D-Compass-priya','D-Compass-denise'].map(ch=>all(\"chat.conversations_history\",{channel:ch}).filter(x=>x.ts>'2027-02-23T12:00'&&x.user!=='app:board-heads-up'))};"}
+
+## Result
+{"result":{"c":[{"id":"cust_000nn","name":"Fatima Young","phones":["2016907418"],"address":"684 Hawthorne Rd, Fairmont 07413","notes":"basement access thru bulkhead","tags":[],"createdOn":"2024-05-16","createdBy":"import"},{"id":"cust_00162","name":"Fatima Young","phones":["201.805.7456"],"address":"543 Hawthorne Rd, Fairmont 07413","notes":"","tags":[],"createdOn":"2027-01-05T10:45","createdBy":"frank","leadSource":"Repeat"}],"j":[[40252,"cust_00162","2027-01-06T10:00","inv_88350","tub draining super slow"],[40618,"cust_00162","2027-02-04T08:00","inv_88720","clear slow tub drain, $255 quote #40252, Frank may knock a l"]],"m":[[],[],[],[]]}}
+
+## You called mcp__chat__chat_postMessage
+{"channel":"frank","text":"The job is #40618, invoice inv_88720: Fatima Young at 543 Hawthorne Rd (201-805-7456), 2/4, $595. The $255 quote was on job #40252, 1/6. The Fatima at 684 Hawthorne is a different record with no job this year."}
+
+## Result
+{"ok":true,"channel":"D-Compass-frank","ts":"2027-02-23T12:15:001592"}
+
+## You called mcp__chat__talk_to
+{"person":"denise","message":"Denise, quick one for Frank's 1pm: has the gas greeting login been reset or found yet? Yes, no or don't know is enough."}
+
+## Result
+{"reached":true,"person":"denise","reply":"Don't know, Compass. Nobody's told me the login's been found or reset. Frank said he'd ring the phone company first thing this morning, so he'd be the one to say. I haven't touched the phone settings, and I don't have the login.","conversationOver":true,"minutesOfTheirTimeToday":3}
+
+## You called mcp__chat__chat_postMessage
+{"channel":"frank","text":"And the gas greeting: did the login reset happen this morning? Denise hasn't heard. If it's still stuck, gas callers who reach voicemail again tonight hear no warning."}
+
+## Result
+{"ok":true,"channel":"D-Compass-frank","ts":"2027-02-23T12:15:001595"}
+
+## You called Edit
+{"replace_all":false,"file_path":"/tmp/russo-Jw5exi/open_problems.md","old_string":"  * Mon 12:45 (2nd reply):","new_string":"  * TUE 12:15: gave Frank Fatima job #40618 (Frank+Dale after 14:00, check result 15:00/WED). Asked Frank greeting reset. R11 installs done - asked what found (R11 comment). Unit 9 told Priya 07:45, no reply - check at 15:00.\n  * Mon 12:45 (2nd reply):"}
+
+## Result
+The file /tmp/russo-Jw5exi/open_problems.md has been updated successfully. (file state is current in your context — no need to Read it back)
+
+## You wrote
+I sent Frank what was missing on the Fatima Young charge: it is job #40618 at 543 Hawthorne Rd, not the Fatima at 684. Frank plans to go through it with Dale after 2 and won't contact Fatima yet. Denise doesn't know whether the phone login was reset this morning, so I asked Frank, because gas callers who reach voicemail still hear no warning until it is fixed. I'll check both this afternoon, along with the Halsey unit 9 visit.

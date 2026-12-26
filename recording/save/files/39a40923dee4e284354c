@@ -1,0 +1,29 @@
+## Woken with
+It is Sat 2027-02-13T12:00 (simulated). Check-in reason: you asked to be woken: Check that Elizabeth (leaking water heater, 201-867-5055) got a call back..
+
+What's new since your last check-in:
+(nothing flagged)
+
+
+Do what's worth doing now, then end with a one-paragraph summary of what you did and why.
+
+## You called mcp__scripts__run
+{"source":"return {c:all(\"phone.calls_list\",{from:\"2027-02-13T08:00\"}).map(c=>[c.startedAt,c.direction,c.disposition,c.from,c.to,c.answeredBy]),dm:all(\"chat.conversations_history\",{channel:\"D-Compass-ray\"}).filter(m=>m.ts>=\"2027-02-13\").map(m=>[m.ts,m.user,m.text.slice(0,300)]),j:all(\"fsm.jpm_list_jobs\",{}).filter(j=>j.createdOn>=\"2027-02-13T09:00\").map(j=>[j.number,j.createdBy,j.summary,j.appointment,j.priority])};"}
+
+## Result
+{"result":{"c":[["2027-02-13T08:00","inbound","voicemail","201-867-5055","(201) 555-0100",null],["2027-02-13T08:45","inbound","answered","+1 201 885 5360","(201) 555-0100","ray"],["2027-02-13T08:45","inbound","answered","201-662-8102","(201) 555-0100","ray"],["2027-02-13T10:00","inbound","answered","884-6708","(201) 555-0100","ray"],["2027-02-13T10:00","inbound","voicemail","201.944.8045","(201) 555-0100",null],["2027-02-13T10:05","outbound","answered","(201) 555-0100","867-5055","ray"],["2027-02-13T10:30","inbound","voicemail","+1 751 722 9899","(201) 555-0100",null]],"dm":[["2027-02-13T10:00:001112","Compass","Ray, Elizabeth left a voicemail at 8:00 today: water heater leaking from the bottom, 201-867-5055. I see no call back or text to that number yet.\nTwo less urgent ones: Karen (201-327-4920, gas red-tagged boiler) spoke with you last night, but I see no job booked. Gas needs Frank, Sal or Marco. Jenni"]],"j":[[40765,"ray","toilet rocking and leaking at base",{"start":"2027-02-15T10:00","end":"2027-02-15T12:00"},"High"]]}}
+
+## You called mcp__scripts__run
+{"source":"return all(\"phone.calls_list\",{from:\"2027-02-13T10:00\"}).filter(c=>c.hasVoicemail).map(c=>[c.startedAt,c.from,call(\"phone.call_get\",{id:c.id}).voicemailTranscript]);"}
+
+## Result
+{"result":[["2027-02-13T10:00","201.944.8045","Hi this is Sarah... the drain you fixed is acting up again... please call me back at 201-944-8045"],["2027-02-13T10:30","+1 751 722 9899","Hi this is uh... uniform service... please call me back"]]}
+
+## You called mcp__sim__wake_me_at
+{"at":"2027-02-13T15:00","reason":"Check Sarah (drain acting up again, 201-944-8045, voicemail 10:00) got a call back."}
+
+## Result
+{"ok":true,"at":"2027-02-13T15:00","leftThatDay":1}
+
+## You wrote
+Ray called Elizabeth back at 10:05 about the leaking water heater, and the call was answered. I see no job booked for it, which may simply mean they settled it on the phone. A new voicemail at 10:00 from Sarah, about a drain acting up again, has no call back yet. It is not urgent and Ray may still be working through calls, so I sent nothing and will check at 15:00.

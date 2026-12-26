@@ -1,0 +1,425 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Compass, an AI copilot for executives</title>
+    <style>
+      /*BASE_CSS*/
+      /*BAR_CSS*/
+      html,
+      body {
+        height: auto;
+      }
+      body {
+        display: block;
+      }
+      .page {
+        max-width: 1120px;
+        margin: 0 auto;
+        padding: 48px 22px 80px;
+        font-size: 16.5px;
+        line-height: 1.55;
+      }
+      .page p {
+        margin: 0 0 12px;
+        max-width: 68ch;
+      }
+      .page h1 {
+        font-size: clamp(30px, 4.4vw, 44px);
+        line-height: 1.12;
+        letter-spacing: -0.02em;
+        margin: 0 0 16px;
+      }
+      .page h2 {
+        font-size: 25px;
+        letter-spacing: -0.01em;
+        margin: 56px 0 12px;
+      }
+      .page h3 {
+        font-size: 18.5px;
+        line-height: 1.3;
+        margin: 0 0 6px;
+      }
+      .lead {
+        font-size: 19px;
+      }
+      ul.lead {
+        max-width: 68ch;
+        padding-left: 24px;
+      }
+      .lead li + li {
+        margin-top: 8px;
+      }
+      .page [hidden] {
+        display: none;
+      }
+      .page details {
+        margin: 10px 0 0;
+        max-width: 68ch;
+      }
+      .page li a[data-link] {
+        color: var(--copper);
+      }
+      .page summary {
+        cursor: pointer;
+        font-weight: 600;
+      }
+      .page details ul {
+        margin: 10px 0 0;
+        padding-left: 20px;
+      }
+      .page details li {
+        margin: 0 0 6px;
+      }
+      .flow {
+        list-style: none;
+        margin: 20px 0 6px;
+        padding: 0;
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        gap: 30px;
+      }
+      .flow li {
+        position: relative;
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        padding: 14px 15px;
+        font-size: 15px;
+        line-height: 1.45;
+      }
+      .flow b {
+        display: block;
+        font-size: 16px;
+        margin: 0 0 4px;
+      }
+      .flow li + li::before {
+        content: "→";
+        position: absolute;
+        left: -24px;
+        top: 50%;
+        transform: translateY(-50%);
+        color: var(--ink-3);
+        font-size: 19px;
+      }
+      .map {
+        margin: 20px 0 22px;
+      }
+      .map a {
+        display: block;
+        overflow-x: auto;
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        cursor: zoom-in;
+      }
+      .map img {
+        display: block;
+        width: 100%;
+        min-width: 760px; /* on a phone it scrolls sideways, so the words stay readable */
+        height: auto;
+      }
+      .map figcaption {
+        margin: 8px 0 0;
+        color: var(--ink-2);
+        font-size: 14.5px;
+      }
+      #map-large {
+        width: calc(100vw - 24px);
+        max-width: 1700px;
+        max-height: calc(100dvh - 24px);
+        padding: 12px;
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        background: var(--surface);
+        overflow: auto;
+      }
+      #map-large form {
+        position: sticky;
+        left: 0;
+        width: fit-content;
+        margin: 0 0 10px;
+        padding: 0;
+        border: 0;
+      }
+      #map-large img {
+        display: block;
+        width: 100%;
+        min-width: 1200px;
+        height: auto;
+      }
+      .stories {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(440px, 100%), 1fr));
+        gap: 18px;
+        margin: 18px 0 0;
+      }
+      .story {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        padding: 20px 22px 16px;
+      }
+      .story > p {
+        font-size: 15.5px;
+        color: var(--ink-2);
+      }
+      .story ol {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+      }
+      .story li {
+        border-top: 1px solid var(--line);
+      }
+      .story li a {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        gap: 4px 14px;
+        align-items: baseline;
+        padding: 9px 0;
+        color: inherit;
+        text-decoration: none;
+        font-weight: 600;
+        font-size: 15.5px;
+        line-height: 1.4;
+      }
+      .story li .app {
+        display: inline-block;
+        padding: 0 0 10px;
+        color: var(--copper);
+        font-size: 14.5px;
+      }
+      .story li .app:hover {
+        text-decoration: underline;
+      }
+      .story li a:hover span {
+        text-decoration: underline;
+      }
+      .story small {
+        color: var(--ink-2);
+        font-weight: 400;
+        font-size: 13.5px;
+        white-space: nowrap;
+      }
+      .story .end {
+        border-top: 1px solid var(--line);
+        margin: 0;
+        padding: 11px 0 0;
+      }
+      @media (max-width: 900px) {
+        .flow {
+          grid-template-columns: 1fr;
+        }
+        .flow li + li::before {
+          content: "↓";
+          left: 50%;
+          top: -27px;
+          transform: translateX(-50%);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="page">
+      <p><a href="/">← Contents</a></p>
+      <h1>Compass, an AI copilot for executives</h1>
+      <p class="lead">
+        Compass finds opportunities to improve a company and recommends a solution for each one. If the executive
+        approves the solution, Compass carries it out. I tested Compass on Russo Plumbing, a simulated company, and
+        recorded what happened.
+      </p>
+      <ul class="lead">
+        <li>
+          <b>The recording:</b> You can <a href="#moments">look through that recording here</a>. I show a recording
+          because simulating Compass and the whole company is slow and costs money: about 10 minutes and $3 for each
+          simulated workday.
+        </li>
+        <li>
+          <b>Playing as Frank:</b> At any point in the recording, you can take over as Frank, the owner, and the
+          simulation continues live from there. For that you need an access code or your own Claude API key.
+        </li>
+        <li>
+          <b>Onboarding:</b> The prototype doesn't take you through onboarding, since all of the company's goals are set
+          and its tools are connected by default, but I've included a
+          <a href="/onboarding">mockup of a potential onboarding process</a>.
+        </li>
+      </ul>
+      <div class="btns" id="live" hidden><a class="b">Return to your live simulation</a></div>
+
+      <h2>The simulation</h2>
+      <p>
+        Russo Plumbing has 11 people, including Frank, the owner. A separate Claude plays each person, with that
+        person's job, habits and memory. They answer phones, drive to jobs, send invoices and message each other.
+        Customers call, book jobs, complain and leave reviews.
+      </p>
+      <figure class="map">
+        <a href="/company-map.webp" aria-label="Open the map larger"
+          ><img
+            src="/company-map.webp"
+            width="2912"
+            height="1253"
+            alt="A map of Russo Plumbing at work. Lines connect the customers to the phone, jobs, money, and reviews and texts, and connect those to the team chat, vans, time and pay, and the employees. Labels such as “#40528 done” and “new job” move along the lines. Speech bubbles show messages from two employees, Priya and Dale. A box for Compass says that it joins on February 1."
+        /></a>
+        <figcaption>Calls, jobs, payments and messages at Russo Plumbing on January 27</figcaption>
+      </figure>
+      <p>
+        I added 11 problems to the simulated company. For example, one van needs a transmission repair, and quotes get
+        no follow-up. The employees know some of the facts, but they don't report the problems unless someone asks. I
+        don't tell Compass about the problems.
+      </p>
+      <details>
+        <summary>More about the simulation</summary>
+        <ul>
+          <li>Every 15 simulated minutes, each person who is free decides what to do next.</li>
+          <li>
+            Their work leaves records in the company's systems: the phone log, job schedule, invoices, accounting books,
+            van tracker, timesheets and team chat. Some records contain errors, and some are missing.
+          </li>
+          <li>
+            Claude speaks for the customers on the phone. Their routine choices, such as whether to accept a price, are
+            random, with fixed probabilities.
+          </li>
+          <li id="span"></li>
+        </ul>
+      </details>
+
+      <h2>How Compass works</h2>
+      <ol class="flow">
+        <li><b>Look and ask</b>Compass reads the company's records and asks the employees questions.</li>
+        <li>
+          <b>Investigate</b>The orchestrator, the main agent in Compass, writes down what it suspects. It sends other
+          Claude agents, called investigators, to check the records.
+        </li>
+        <li><b>Review</b>Another Claude agent, the reviewer, looks for evidence that the orchestrator is wrong.</li>
+        <li><b>Recommend</b>Compass sends Frank the problem, the evidence and a proposed solution.</li>
+        <li>
+          <b>Carry it out</b>If Frank approves, Compass makes the changes, checks that people do their steps, and
+          measures the result.
+        </li>
+      </ol>
+      <details>
+        <summary>More about Compass</summary>
+        <ul>
+          <li>
+            Compass is an orchestrator, its investigators, a reviewer and the Projects page, where Frank answers its
+            recommendations. The agents use the company's systems through MCP (Model Context Protocol), a standard way
+            to connect AI to software. They could connect to a real company's systems in the same way.
+          </li>
+          <li>
+            The orchestrator doesn't run all the time. It checks in at 7:00 am, 12:00 pm and 3:00 pm on weekdays, and
+            once a day on weekends. It also checks in when someone messages it, and at times it chooses itself.
+          </li>
+          <li>
+            Compass can read records, talk to employees and share useful information without asking. It needs Frank's
+            approval for changes, such as booking a job, texting a customer or running an app.
+          </li>
+          <li>
+            Compass can write small apps for the employees. After Frank approves an app, Compass writes the code and
+            releases it. Some apps have a screen on the employees' phones. Others run by themselves, either every hour
+            or when something happens, such as a new booking. The code runs in a sandbox, and it can use only the
+            company systems it was given. If an app crashes, Compass can read the error and release a new version.
+            <span data-links
+              >In the recording, it wrote two apps, and you can see
+              <a data-link="app">when it switched the first one on</a> and
+              <a data-link="apps">both apps and their code</a>.</span
+            >
+          </li>
+          <li>The orchestrator keeps one conversation for the whole simulation, and it can search everything in it.</li>
+        </ul>
+      </details>
+
+      <h2>Take over as Frank</h2>
+      <p>
+        In the recording, Claude plays Frank. You can take his place at any moment. The simulation then runs live from
+        that moment, and what happens next depends on what you decide. You answer Compass's recommendations and send
+        messages to the employees. Claude still plays everyone else. You can also let Claude play Frank again, and
+        watch.
+      </p>
+      <p>
+        The recording is free to look at. To take over, you need an access code or your own Claude API key, because
+        running the simulation costs money.
+      </p>
+
+      <h2 id="moments">Moments to look at</h2>
+      <p>Each link opens the recording at one moment. I grouped the moments by problem.</p>
+      <div class="stories" id="first"></div>
+      <h2>Moments by problem</h2>
+      <div class="stories" id="planted"></div>
+
+      <h2>Onboarding mockup</h2>
+      <p>
+        This is how an executive could set up Compass before its first day. They choose goals, connect the company's
+        systems, tell the team and set ground rules. It's a mockup, so your answers aren't saved and don't change the
+        simulation.
+      </p>
+      <div class="btns"><a class="b" href="/onboarding">Open the onboarding mockup</a></div>
+    </div>
+    <dialog id="map-large" aria-label="Map of the company">
+      <form method="dialog"><button class="b">Close</button></form>
+    </dialog>
+    <script>
+      /*SHARED_JS*/
+      const about = /*DATA*/ null,
+        day = iso => dateText(iso, { month: "long", day: "numeric" });
+      const card = s =>
+        `<article class="story"><h3>${esc(s.title)}</h3><p>${esc(s.about)}</p><ol>${s.moments.map((m, n) => `<li><a href="/week/#moment=${s.id}/${n}"><span>${esc(m.what)}</span><small>${shortDate(m.at)}, ${timeOf(m.at)}</small></a>${m.app ? `<a class="app" href="/week/#moment=${s.id}/${n}/app">See the app: ${esc(m.app.name)}, version ${m.app.version}</a>` : ""}</li>`).join("")}</ol>${s.end ? `<p class="end">${esc(s.end)}</p>` : ""}</article>`;
+      const [first, planted] = [s => ["before", "wrong"].includes(s.id), s => !s.other].map(f =>
+        about.stories.filter(f).map(card).join(""),
+      );
+      document.getElementById("first").innerHTML = first;
+      document.getElementById("planted").innerHTML = planted;
+      for (const a of document.querySelectorAll("[data-link]"))
+        for (const s of about.stories) {
+          const n = s.moments.findIndex(m => m.link === a.dataset.link);
+          if (n >= 0) a.href = `/week/#moment=${s.id}/${n}`;
+        }
+      for (const x of document.querySelectorAll("[data-links]")) x.hidden = !!x.querySelector("a:not([href])");
+      const large = document.getElementById("map-large"),
+        small = document.querySelector(".map a");
+      small.onclick = e => {
+        if (e.metaKey || e.ctrlKey || e.shiftKey) return; // in a tab of its own
+        e.preventDefault();
+        if (!large.querySelector("img")) large.append(small.querySelector("img").cloneNode());
+        large.showModal();
+      };
+      large.onclick = e => e.target === large && large.close();
+      document.getElementById("span").textContent =
+        `The recording runs from ${day(about.start)} to ${day(new Date(Date.parse(`${about.ends}:00Z`) - 6e4).toISOString())}. Compass starts work on ${day(about.joins)}.`;
+
+      const live = sessionStorage.getItem("live"),
+        toLive = document.getElementById("live");
+      if (live)
+        fetch(`${live}state?away`).then(r => {
+          toLive.firstElementChild.href = live;
+          toLive.hidden = !r.ok;
+        });
+
+      // whoever comes back finds the page as they left it: what was at the top of the window, and the parts they had opened
+      const KEEP = "explainer",
+        parts = [...document.querySelectorAll(".page > *")],
+        folds = [...document.querySelectorAll("details")];
+      const leave = () => {
+        const n = parts.findIndex(x => x.getBoundingClientRect().bottom > 0);
+        sessionStorage.setItem(
+          KEEP,
+          JSON.stringify({ n, top: parts[n]?.getBoundingClientRect().top ?? 0, open: folds.map(x => x.open) }),
+        );
+      };
+      const comeBack = () => {
+        const was = JSON.parse(sessionStorage.getItem(KEEP) ?? "null");
+        if (!was) return;
+        folds.forEach((x, i) => (x.open = !!was.open[i]));
+        if (parts[was.n]) scrollBy({ top: parts[was.n].getBoundingClientRect().top - was.top, behavior: "instant" });
+      };
+      history.scrollRestoration = "manual";
+      const linked = location.hash && performance.getEntriesByType("navigation")[0]?.type === "navigate"; // a link to one part of the page goes there
+      if (!linked) {
+        comeBack();
+        addEventListener("load", comeBack, { once: true });
+      }
+      addEventListener("pagehide", leave);
+      document.addEventListener("visibilitychange", () => document.hidden && leave());
+    </script>
+  </body>
+</html>

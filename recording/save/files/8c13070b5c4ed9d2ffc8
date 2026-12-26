@@ -1,0 +1,53 @@
+## Woken with
+It is Tue 2027-03-09T07:00 (simulated). Check-in reason: scheduled.
+
+What's new since your last check-in:
+(nothing flagged)
+
+
+Steps due by now that nobody has marked done:
+- R4 "Bills go out late", step 5. frank: Go through #40334 and #40393 with Dale and say whether to bill them [doing, due 2027-02-22, 15 days late]
+
+Do what's worth doing now, then end with a one-paragraph summary of what you did and why.
+
+## You wrote
+I'm checking overnight calls first, then studying something new: whether quotes that customers accepted actually got the work booked and billed.
+
+## You called mcp__scripts__run
+{"source":"const calls=all(\"phone.calls_list\",{}).filter(c=>c.startedAt>=\"2027-03-08T15:00\");\nprint(\"vm\",calls.filter(c=>c.hasVoicemail).map(c=>[c.startedAt,c.from,call(\"phone.call_get\",{id:c.id}).voicemailTranscript]));\nprint(call(\"phone.sms_list\",{limit:5}));\nconst est=all(\"fsm.estimates_list\",{}); const by={}; for(const e of est){by[e.status]=by[e.status]||[0,0]; by[e.status][0]++; by[e.status][1]+=e.total} print(by);\nconst jobs=all(\"fsm.jpm_list_jobs\",{}); const inv=all(\"fsm.accounting_list_invoices\",{});\nconst acc=est.filter(e=>!/open|declin|dismiss|expired/i.test(e.status)).map(e=>{const j=jobs.find(j=>j.id===e.jobId); const own=inv.find(i=>i.jobId===e.jobId); const codes=e.items.map(i=>i.code); const has=i=>i.items.some(x=>codes.includes(x.code)); const later=jobs.filter(k=>k.customerId===e.customerId&&k.createdOn>e.createdOn&&k.id!==e.jobId); const billed=inv.filter(i=>i.customerId===e.customerId&&i.createdOn>=e.createdOn&&has(i)); return {id:e.id,total:e.total,status:e.status,on:e.createdOn.slice(0,10),ownBilled:own?has(own):null,billed:billed.length,later:later.map(k=>k.number+\" \"+k.status)}});\nprint(acc.length, acc.filter(a=>!a.billed));\nreturn call(\"hr.openings_list\",{});"}
+
+## Result
+{"result":[{"id":"OP-1","role":"Plumber Apprentice (Yr 2)","reason":"departure","replaces":"jordan","status":"proposed"}],"printed":["vm [[\"2027-03-08T15:00\",\"201.963.7261\",\"Hi this is Thomas... leak at the water meter... please call me back at (201) 963-7261\"],[\"2027-03-08T15:45\",\"+1 644 480 2255\",\"Hi this is uh... uniform service... please call me back\"],[\"2027-03-08T21:15\",\"714-2704\",\"Hi this is William... water dripping from ceiling under bathroom... please call me back at 714-2704\"],[\"2027-03-09T04:30\",\"2014162228\",\"Hi this is Mark... kitchen line frozen on outside wall... please call me back at (201) 416-2228\"],[\"2027-03-09T05:30\",\"+1 201 304 9605\",\"Hi this is Daniel... basement floor drain overflowing... please call me back at (201) 304-9605\"]]","{\"showing\":\"Showing 1 to 5 of 405, oldest first. For the ones after these, pass next_cursor as cursor.\",\"items\":[{\"id\":\"sms_1\",\"at\":\"2027-01-04T13:45\",\"to\":\"2015740706\",\"from\":\"priya\",\"text\":\"Hi Betty, Marco's on his way to 945 Ridge Rd now. Running a bit behind, he'll text when he's close. Sorry for the wait. - Priya, Russo Plumbing\",\"direction\":\"outbound\"},{\"id\":\"sms_2\",\"at\":\"2027-01-04T15:30\",\"to\":\"2012462624\",\"from\":\"priya\",\"text\":\"Hi Ana, it's Priya from Russo Plumbing. Kevin's running behind on the job before yours, so he'll be a bit late for the slow tub. Sorry about that. - Russo Plumbing\",\"direction\":\"outbound\"},{\"id\":\"sms_3\",\"at\":\"2027-01-05T10:00\",\"to\":\"201-286-0114\",\"from\":\"denise\",\"text\":\"Hi Omar, it's Denise from Russo Plumbing. Dale's running a bit behind, he'll be a little late getting to you this morning. Sorry about that.\",\"direction\":\"outbound\"},{\"id\":\"sms_4\",\"at\":\"2027-01-06T10:45\",\"to\":\"2015966346\",\"from\":\"denise\",\"text\":\"Hi Chris, it's Denise from Russo Plumbing. Marco's at your place now for the floor drain, he's there this morning. Sorry for the wait.\",\"direction\":\"outbound\"},{\"id\":\"sms_5\",\"at\":\"2027-01-07T13:45\",\"to\":\"(201) 892-1765\",\"from\":\"denise\",\"text\":\"Hi, it's Denise from Russo Plumbing. Dale's still on another job, so he'll be late getting to you this afternoon. He'll be there as soon as he can. Sorry about that.\",\"direction\":\"outbound\"}],\"next_cursor\":\"5\",\"total\":405}","{\"Expired\":[24,15530],\"Accepted\":[4,1175],\"Open\":[23,17830]}","4 [{\"id\":\"est_40950\",\"total\":255,\"status\":\"Accepted\",\"on\":\"2027-02-26\",\"ownBilled\":false,\"billed\":0,\"later\":[\"41054 Completed\",\"41097 Scheduled\"]}]","phone.sms_list: Showing 1 to 5 of 405, oldest first. For the ones after these, pass next_cursor as cursor. In a script, all(name, args) reads every page."]}
+
+## You called mcp__scripts__run
+{"source":"const nums=[\"9637261\",\"7142704\",\"4162228\",\"3049605\"];\nprint(all(\"phone.calls_list\",{}).filter(c=>c.startedAt>=\"2027-03-08T15:00\"&&nums.some(n=>String(c.from+c.to).replace(/\\D/g,\"\").endsWith(n))).map(c=>[c.startedAt,c.direction,c.to,c.disposition,c.answeredBy]));\nconst cs=all(\"fsm.crm_list_customers\",{}); print(nums.map(n=>cs.filter(c=>c.phones.some(p=>p.replace(/\\D/g,\"\").endsWith(n))).map(c=>{const d=call(\"fsm.crm_get_customer\",{id:c.id});return [n,d.name,d.jobs.filter(j=>j.appointment?.start>=\"2027-03-08\").map(j=>[j.id,j.appointment.start,j.technicianIds])]})));\nconst b=call(\"fsm.dispatch_board\",{date:\"2027-03-09\"}); return b.technicians.map(t=>[t.id,t.dayOff||false,t.appointments.map(a=>`${a.jobId} ${a.start.slice(11)}-${a.end.slice(11)} ${a.jobType} ${a.priority}`)]);"}
+
+## Result
+{"result":[["frank",false,[]],["sal",false,["job_41092 08:00-10:00 water heater High","job_41100 10:00-12:00 diagnostic Normal"]],["dale",false,["job_41094 08:00-10:00 water heater High","job_41101 10:00-12:00 toilet High"]],["marco",false,["job_41087 08:00-10:00 water heater High","job_41102 10:00-12:00 toilet High"]],["kevin",false,["job_41095 08:00-10:00 water heater High","job_41105 10:00-12:00 sewer Emergency"]],["tasha",false,["job_41096 08:00-10:00 water heater Normal","job_41107 10:00-12:00 toilet High"]],["luis",false,["job_41097 08:00-10:00 drain High","job_41104 10:00-12:00 sewer High","job_41103 10:00-12:00 diagnostic High"]],["ray",false,["job_41109 06:45-09:15 drain Emergency"]]],"printed":["[[\"2027-03-09T05:20\",\"outbound\",\"201-416-2228\",\"answered\",\"ray\"],[\"2027-03-09T06:20\",\"outbound\",\"2013049605\",\"answered\",\"ray\"]]","[[],[],[[\"4162228\",\"Mark Okonkwo\",[]],[\"4162228\",\"Mark Oknokwo\",[]],[\"4162228\",\"Mark Okonkwo\",[[\"job_41108\",\"2027-03-10T08:00\",[\"sal\"]]]]],[[\"3049605\",\"Jones, Daniel\",[[\"job_41109\",\"2027-03-09T06:45\",[\"ray\"]]]]]]"]}
+
+## You called mcp__scripts__run
+{"source":"return [\"41103\",\"41104\",\"41108\",\"41109\"].map(n=>{const j=call(\"fsm.jpm_get_job\",{id:\"job_\"+n});const c=call(\"fsm.crm_get_customer\",{id:j.customerId});return [n,j.createdBy,j.createdOn,j.summary,j.priority,c.name,c.phones,c.address]});"}
+
+## Result
+{"result":[["41103","priya","2027-03-08T14:30","diagnostic we fixed is acting up again, repeat issue, earlie","High","Elizabeth Hill",["+1 201 867 5055"],"1181 Summit Ave, East Ridge 07405"],["41104","priya","2027-03-08T15:30","banging in pipes, came back after cable main and leak repair","High","Elizabeth Hill",["+1 201 867 5055"],"1181 Summit Ave, East Ridge 07405"],["41108","ray","2027-03-09T05:15","kitchen line frozen on outside wall","Normal","Mark Okonkwo",["+1 201 416 2228"],"671 Pine St, Southgate 07409"],["41109","ray","2027-03-09T06:15","basement floor drain overflowing","Emergency","Jones, Daniel",["(201) 304-9605"],"487 Pine St, Southgate 07409"]]}
+
+## You called mcp__chat__chat_scheduleMessage
+{"channel":"priya","post_at":"2027-03-09T07:30","text":"Morning Priya. \n1. Two voicemails with no call back as of 7:00: William, 714-2704, water dripping from the ceiling under a bathroom (9:15 last night). Thomas, 201-963-7261, leak at the water meter (3:00 yesterday).\n2. Elizabeth Hill has two visits today at 10 to 12, both with Luis: #41103 and #41104. They look like the same return visit, so one may need to come off."}
+
+## Result
+{"ok":true,"scheduled_message_id":"Q91","channel":"D-Compass-priya","post_at":"2027-03-09T07:30"}
+
+## You called mcp__sim__wake_me_at
+{"at":"2027-03-09T08:30","reason":"Frank's answer on pilot work and greeting; William and Thomas callers rung."}
+
+## Result
+{"ok":true,"at":"2027-03-09T08:30","leftThatDay":2}
+
+## You called Edit
+{"replace_all":false,"file_path":"/tmp/russo-Jw5exi/open_problems.md","old_string":"  * SUN 18:00: no gas VMs.","new_string":"  * TUE 3/9 7:00: no gas VMs. Studied accepted quotes: only 4, one unbilled $255 (likely booked #41097) - not a problem. OP-1 apprentice opening \"proposed\" (departure) - Frank's; say nothing about Jordan. Priya 7:30 (William, Thomas VMs; Elizabeth Hill 41103/41104 duplicate?). Wake 8:30.\n  * SUN 18:00: no gas VMs."}
+
+## Result
+The file /tmp/russo-Jw5exi/open_problems.md has been updated successfully. (file state is current in your context — no need to Read it back)
+
+## You wrote
+I checked the overnight calls and studied whether quotes that customers accepted get booked and billed. That is not a problem: there are only four accepted quotes, and only one, for $255, is unbilled, with what looks like its job booked for this morning. None of the overnight voicemails I read mentions gas. Ray has rung two of the callers and booked them. Priya gets one message at 7:30 about two callers with no call back yet, and about Elizabeth Hill apparently being booked twice for the same return visit today. My two questions to Frank, on pilot work and the voicemail greeting, went out at 7:00, and I will check for answers at 8:30.

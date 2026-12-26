@@ -1,0 +1,21 @@
+## Woken with
+It is Wed 2027-02-17T06:30 (simulated). Check-in reason: someone messaged you.
+
+What's new since your last check-in:
+- Frank on R10 ("Emergencies booked for a later day"): "Delegated to Compass. In chat: "Yes, put the emergency rule in the handbook and send it to Priya, Denise and Ray.""
+- 2 new public review(s): 3★, 5★
+
+
+Do what's worth doing now, then end with a one-paragraph summary of what you did and why.
+
+## You wrote
+The rule is already live, so I'm reading the two new reviews and checking for anything else overnight.
+
+## You called mcp__scripts__run
+{"source":"const r=all(\"reviews.list_reviews\",{});const c=all(\"phone.calls_list\",{}).filter(x=>x.startedAt>=\"2027-02-16T16:00\"&&x.hasVoicemail);\nreturn {rev:r.sort((a,b)=>JSON.stringify(a).localeCompare(JSON.stringify(b))).filter(x=>JSON.stringify(x).match(/2027-02-1[567]/)),vm:c.map(x=>[x.startedAt,x.from,call(\"phone.call_get\",{id:x.id}).voicemailTranscript]),out:all(\"phone.calls_list\",{}).filter(x=>x.startedAt>=\"2027-02-16T16:00\"&&x.direction===\"outbound\").map(x=>[x.startedAt,x.to,x.disposition]),chat:[\"C-dispatch\",\"C-office\",\"C-techs\",\"D-Compass-frank\",\"D-Compass-sal\",\"D-Compass-ray\"].flatMap(ch=>all(\"chat.conversations_history\",{channel:ch}).filter(m=>m.ts>=\"2027-02-16T17:16\").map(m=>[ch,m.ts,m.user,m.text]))}"}
+
+## Result
+{"result":{"rev":[{"id":"rv_209","platform":"Google","at":"2027-02-16T17:15","rating":3,"author":"Sarah O.","text":"Fixed in the end, but it took them two visits."},{"id":"rv_210","platform":"Yelp","at":"2027-02-17T05:45","rating":5,"author":"Mark W.","text":"Great tech, explained everything."}],"vm":[["2027-02-16T16:45","201.826.7365","Hi this is Nancy... want a new kitchen faucet installed... please call me back at 201-826-7365"],["2027-02-16T17:15","2014644403","Hi this is Mei... toilet rocking and leaking at base... please call me back at +1 201 464 4403"],["2027-02-16T19:00","201-614-4386","Hi this is Matthew... toilet rocking and leaking at base... please call me back at +1 201 614 4386"],["2027-02-16T21:15","(201) 259-4146","Hi this is Anthony... toilet keeps running... please call me back at (201) 259-4146"]],"out":[["2027-02-16T16:50","+1 201 571 1725","answered"]],"chat":[]}}
+
+## You wrote
+Overnight there was nothing urgent. Two new reviews came in: a 3-star on Google ("Fixed in the end, but it took them two visits") and a 5-star on Yelp praising the tech. The return-visit complaint fits the repeat visits I am already counting. Four routine voicemails left since 4:45pm yesterday, about a faucet, two leaking toilets and a running toilet, show no call back yet. That is expected at 6:30am, so I sent no messages and will check they have been rung once the office is in.

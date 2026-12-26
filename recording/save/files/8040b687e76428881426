@@ -1,0 +1,95 @@
+## Woken with
+It is Wed 2027-02-03T12:45 (simulated). Check-in reason: Frank has gone through your page and decided.
+
+What's new since your last check-in:
+- message from priya in D-frank-priya: "Sal is double-booked Thu 8:00: Anthony Anderson #40601 and Joshua Lewis #40628, both kitchen sinks. Compass suggests Sal keeps 311 Pine and Joshua moves to Luis at 12:00, Luis has nothing then. OK to ring Joshua with that?"
+- Frank on R6 ("Customers kept waiting past their window"): "Delegated to Compass. Go ahead with both warnings, but keep them short. Priya gets the still-on-a-job one. The booking one only fires on a real clash. Denise sees the wording before it starts. No customer contact and no moving jobs from the program. I'm on the tankless at Michael Taylor's, so I'll look at the wording after."
+
+
+Do what's worth doing now, then end with a one-paragraph summary of what you did and why.
+
+## You wrote
+Frank said yes to both warnings. I'm writing the program and testing its logic on the records, and Denise will see the wording before anything is turned on.
+
+## You called mcp__scripts__run
+{"source":"const p=call(\"fsm.jpm_list_jobs\",{}); const c=call(\"fsm.crm_list_customers\",{}); const a=all(\"fsm.jpm_list_jobs\"); const st={}; a.forEach(j=>st[j.status]=(st[j.status]||0)+1); return {pk:Object.keys(p),ck:Object.keys(c),size:[p.data?.length,p.hasMore,p.nextCursor,p.next_cursor,p.page,p.totalCount,p.total],first:a[0].appointment,last:a[a.length-1].appointment,st,today:a.filter(j=>j.appointment?.start.startsWith(\"2027-02-03\")&&j.status!==\"Completed\").map(j=>[j.number,j.status,j.technicianIds,j.appointment.start,j.arrivedOn,j.completedOn])};"}
+
+## Result
+{"result":{"pk":["showing","items","next_cursor","total"],"ck":["showing","items","next_cursor","total"],"size":[null,null,null,"50",null,null,420],"first":{"start":"2027-01-04T10:00","end":"2027-01-04T12:00"},"last":{"start":"2027-02-04T12:00","end":"2027-02-04T14:00"},"st":{"Completed":397,"Working":4,"Scheduled":17,"Dispatched":2},"today":[[40563,"Working",["frank"],"2027-02-03T08:00","2027-02-03T08:00",null],[40603,"Scheduled",["luis"],"2027-02-03T14:00",null,null],[40611,"Working",["sal"],"2027-02-03T12:00","2027-02-03T12:30",null],[40612,"Working",["marco"],"2027-02-03T10:00","2027-02-03T10:15",null],[40613,"Dispatched",["tasha"],"2027-02-03T12:00",null,null],[40617,"Dispatched",["luis"],"2027-02-03T12:00",null,null],[40620,"Working",["dale"],"2027-02-03T12:00","2027-02-03T12:15",null],[40621,"Scheduled",["marco"],"2027-02-03T12:00",null,null]]},"printed":["fsm.crm_list_customers: Showing 1 to 50 of 1,744, oldest first. For the ones after these, pass next_cursor as cursor. In a script, all(name, args) reads every page."]}
+
+## You called ToolSearch
+{"query":"select:mcp__fsm__jpm_list_jobs,mcp__fsm__crm_get_customer,mcp__fsm__dispatch_board"}
+
+## Result
+
+
+
+
+## You wrote
+Before writing it, I'm checking how often the still-on-a-job warning would have fired over the past month, so Priya is not flooded.
+
+## You called mcp__scripts__run
+{"source":"const a=all(\"fsm.jpm_list_jobs\").filter(j=>j.appointment&&j.arrivedOn&&j.appointment.start<\"2027-02-03\"); const add=(s,m)=>{const d=new Date(s+\":00Z\"); d.setUTCMinutes(d.getUTCMinutes()+m); return d.toISOString().slice(0,16)}; const res={}; for(const off of [0,60]){let fire=0,late=0,lateCaught=0; const days={}; for(const j of a){const t=add(j.appointment.start,off); const busy=a.some(o=>o.id!==j.id&&o.technicianIds[0]===j.technicianIds[0]&&o.arrivedOn.slice(0,10)===t.slice(0,10)&&o.arrivedOn<=t&&(o.completedOn||\"9\")>t); if(busy&&j.arrivedOn>t){fire++; days[t.slice(0,10)]=(days[t.slice(0,10)]||0)+1; if(j.arrivedOn>j.appointment.end)late++;}} res[\"plus\"+off]={fire,late,days:Object.keys(days).length,max:Math.max(...Object.values(days))}} res.totalLate=a.filter(j=>j.arrivedOn>j.appointment.end).length; res.n=a.length; return res;"}
+
+## Result
+{"result":{"plus0":{"fire":71,"late":23,"days":20,"max":7},"plus60":{"fire":40,"late":29,"days":18,"max":6},"totalLate":34,"n":388}}
+
+## You called mcp__scripts__run
+{"source":"return call(\"fsm.crm_get_customer\",{id:\"cust_001ce\"});"}
+
+## Result
+{"result":{"id":"cust_001ce","name":"Joshua Lewis","phones":["2015241347"],"address":"742 Front St, Old Town 07407","notes":"","tags":[],"createdOn":"2027-02-03T10:00","createdBy":"priya","leadSource":"Google LSA","jobs":[{"id":"job_40628","jobType":"drain","status":"Scheduled","appointment":{"start":"2027-02-04T08:00","end":"2027-02-04T10:00"},"technicianIds":["sal"]}]}}
+
+## You called Write
+{"file_path":"/tmp/russo-Jw5exi/board_heads_up.ts","content":"const OFFICE = [\"priya\", \"denise\", \"frank\"];\nconst WAIT_MINUTES = 60;\nconst DAY = [\"Sun\", \"Mon\", \"Tue\", \"Wed\", \"Thu\", \"Fri\", \"Sat\"];\n\nexport function run(ctx: any) {\n  const now = String(ctx.now).slice(0, 16);\n  const today = now.slice(0, 10);\n  const clock = now.slice(11);\n  if (clock < \"07:00\" || clock > \"17:00\") return \"outside 7 to 5\";\n\n  const jobs: any[] = [];\n  let cursor: string | undefined;\n  do {\n    const page = ctx.api.call(\"fsm.jpm_list_jobs\", { from: today, limit: 500, cursor });\n    jobs.push(...page.items);\n    cursor = page.next_cursor;\n  } while (cursor);\n  const live = jobs.filter((j) => j.appointment && j.status !== \"Canceled\" && j.status !== \"Hold\");\n\n  const names: any = {};\n  for (const t of ctx.api.call(\"fsm.technicians_list\", {}).items ?? ctx.api.call(\"fsm.technicians_list\", {})) names[t.id] = t.name.split(\" \")[0];\n  const who = (j: any) => {\n    const c = ctx.api.call(\"fsm.crm_get_customer\", { id: j.customerId });\n    return { name: c.name, street: String(c.address || \"\").split(\",\")[0], phone: (c.phones || [])[0] || \"no phone on file\" };\n  };\n  const time = (iso: string) => iso.slice(11, 16).replace(/^0/, \"\");\n  const window = (j: any) => time(j.appointment.start) + \" to \" + time(j.appointment.end);\n  const day = (iso: string) => (iso.slice(0, 10) === today ? \"today\" : DAY[new Date(iso.slice(0, 10) + \"T12:00:00Z\").getUTCDay()] + \" \" + Number(iso.slice(5, 7)) + \"/\" + Number(iso.slice(8, 10)));\n  const addMinutes = (iso: string, m: number) => {\n    const d = new Date(iso.slice(0, 16) + \":00Z\");\n    d.setUTCMinutes(d.getUTCMinutes() + m);\n    return d.toISOString().slice(0, 16);\n  };\n\n  const sent: any = ctx.state.get(\"sent\") || {};\n  const firstRun = !ctx.state.get(\"started\");\n  const out: string[] = [];\n\n  for (const j of live) {\n    if (j.arrivedOn || j.completedOn || !j.appointment.start.startsWith(today)) continue;\n    if (now < addMinutes(j.appointment.start, WAIT_MINUTES) || now >= j.appointment.end) continue;\n    for (const tech of j.technicianIds) {\n      const busy = live.find((o) => o.id !== j.id && o.technicianIds.includes(tech) && o.arrivedOn && o.arrivedOn.startsWith(today) && !o.completedOn);\n      const key = \"late:\" + j.id + \":\" + j.appointment.start + \":\" + tech;\n      if (!busy || sent[key]) continue;\n      const next = who(j);\n      const at = who(busy);\n      const text = `${names[tech] || tech} is still at ${at.street} (#${busy.number}). Not yet at #${j.number}: ${next.name}, ${next.street}, window ${window(j)}, ${next.phone}. Ring them or move it?`;\n      ctx.api.call(\"chat.chat_postMessage\", { channel: \"priya\", text });\n      sent[key] = now;\n      out.push(text);\n    }\n  }\n\n  for (let i = 0; i < live.length; i++) {\n    for (let k = i + 1; k < live.length; k++) {\n      const a = live[i], b = live[k];\n      if (a.completedOn || b.completedOn || (a.arrivedOn && b.arrivedOn)) continue;\n      if (!(a.appointment.start < b.appointment.end && b.appointment.start < a.appointment.end)) continue;\n      const tech = a.technicianIds.find((t: string) => b.technicianIds.includes(t));\n      if (!tech) continue;\n      const [older, newer] = String(a.createdOn) <= String(b.createdOn) ? [a, b] : [b, a];\n      const key = \"clash:\" + [a.id + \"@\" + a.appointment.start, b.id + \"@\" + b.appointment.start].sort().join(\"|\") + \":\" + tech;\n      if (sent[key]) continue;\n      sent[key] = now;\n      if (firstRun) continue;\n      const to = OFFICE.includes(newer.createdBy) ? newer.createdBy : \"priya\";\n      const n = who(newer);\n      const o = who(older);\n      const text = `Clash: ${names[tech] || tech}, ${day(newer.appointment.start)}. #${newer.number} ${n.name} (${window(newer)}) overlaps #${older.number} ${o.name} (${window(older)}).`;\n      ctx.api.call(\"chat.chat_postMessage\", { channel: to, text });\n      out.push(to + \": \" + text);\n    }\n  }\n\n  ctx.state.set(\"sent\", sent);\n  ctx.state.set(\"started\", true);\n  return out.length ? out.join(\" / \") : \"nothing to say\";\n}\n"}
+
+## Result
+File created successfully at: /tmp/russo-Jw5exi/board_heads_up.ts (file state is current in your context — no need to Read it back)
+
+## You called mcp__scripts__run
+{"source":"return call(\"fsm.technicians_list\",{});"}
+
+## Result
+{"result":[{"id":"frank","name":"Frank Russo","role":"owner","active":true,"jobTypes":["gas","water_heater","leak","diagnostic"],"vehicleId":"T7"},{"id":"sal","name":"Sal Moretti","role":"lead_tech","active":true,"jobTypes":["maintenance","drain","leak","toilet","fixture","water_heater","frozen_pipe","sewer","gas","diagnostic"],"vehicleId":"T1"},{"id":"dale","name":"Dale Hutchins","role":"tech","active":true,"jobTypes":["maintenance","drain","leak","toilet","fixture","water_heater","frozen_pipe","sewer","diagnostic"],"vehicleId":"T2"},{"id":"marco","name":"Marco Reyes","role":"tech","active":true,"jobTypes":["maintenance","drain","leak","toilet","fixture","water_heater","frozen_pipe","sewer","gas","diagnostic"],"vehicleId":"T3"},{"id":"kevin","name":"Kevin Brandt","role":"tech","active":true,"jobTypes":["maintenance","drain","leak","toilet","fixture","water_heater","frozen_pipe","sewer","diagnostic"],"vehicleId":"T4"},{"id":"tasha","name":"Tasha Greene","role":"tech","active":true,"jobTypes":["maintenance","drain","leak","toilet","fixture","water_heater","frozen_pipe","sewer","diagnostic"],"vehicleId":"T5"},{"id":"luis","name":"Luis Ortega","role":"drain_tech","active":true,"jobTypes":["drain","sewer","diagnostic"],"vehicleId":"T6"},{"id":"ray","name":"Ray Kowalski","role":"contractor","active":true,"jobTypes":["drain","leak","toilet","frozen_pipe","water_heater","diagnostic"]}]}
+
+## You called Edit
+{"replace_all":false,"file_path":"/tmp/russo-Jw5exi/board_heads_up.ts","old_string":"  for (const t of ctx.api.call(\"fsm.technicians_list\", {}).items ?? ctx.api.call(\"fsm.technicians_list\", {})) names[t.id] = t.name.split(\" \")[0];","new_string":"  for (const t of ctx.api.call(\"fsm.technicians_list\", {})) names[t.id] = t.name.split(\" \")[0];"}
+
+## Result
+The file /tmp/russo-Jw5exi/board_heads_up.ts has been updated successfully. (file state is current in your context — no need to Read it back)
+
+## You called mcp__scripts__run
+{"source":"const OFFICE=[\"priya\",\"denise\",\"frank\"], DAY=[\"Sun\",\"Mon\",\"Tue\",\"Wed\",\"Thu\",\"Fri\",\"Sat\"];\nconst jobs=all(\"fsm.jpm_list_jobs\",{from:\"2027-02-03\",limit:500}); const live=jobs.filter(j=>j.appointment&&j.status!==\"Canceled\"&&j.status!==\"Hold\");\nconst names={}; for(const t of call(\"fsm.technicians_list\",{})) names[t.id]=t.name.split(\" \")[0];\nconst who=j=>{const c=call(\"fsm.crm_get_customer\",{id:j.customerId});return {name:c.name,street:c.address.split(\",\")[0],phone:c.phones[0]}};\nconst add=(s,m)=>{const d=new Date(s.slice(0,16)+\":00Z\");d.setUTCMinutes(d.getUTCMinutes()+m);return d.toISOString().slice(0,16)};\nconst late=now=>{const today=now.slice(0,10),o2=[];for(const j of live){if(j.arrivedOn||j.completedOn||!j.appointment.start.startsWith(today))continue;if(now<add(j.appointment.start,60)||now>=j.appointment.end)continue;for(const t of j.technicianIds){const busy=live.find(o=>o.id!==j.id&&o.technicianIds.includes(t)&&o.arrivedOn&&o.arrivedOn.startsWith(today)&&!o.completedOn);if(!busy)continue;const n=who(j),a=who(busy);o2.push(`${names[t]} is still at ${a.street} (#${busy.number}). Not yet at #${j.number}: ${n.name}, ${n.street}, ${j.appointment.start.slice(11)}, ${n.phone}. Ring them or move it?`)}}return o2};\nconst clash=[];for(let i=0;i<live.length;i++)for(let k=i+1;k<live.length;k++){const a=live[i],b=live[k];if(a.completedOn||b.completedOn||(a.arrivedOn&&b.arrivedOn))continue;if(!(a.appointment.start<b.appointment.end&&b.appointment.start<a.appointment.end))continue;const t=a.technicianIds.find(x=>b.technicianIds.includes(x));if(t)clash.push([t,a.number,b.number,a.appointment.start,b.appointment.start,a.createdBy,b.createdBy])}\nreturn {at13:late(\"2027-02-03T13:00\"),at15:late(\"2027-02-03T15:00\"),clash};"}
+
+## Result
+{"result":{"at13":["Marco is still at 463 Pine St (#40612). Not yet at #40621: Thomas Anderson, 523 Union Ave, 12:00, +1 201 757 5896. Ring them or move it?"],"at15":[],"clash":[["sal",40601,40628,"2027-02-04T08:00","2027-02-04T08:00","ray","priya"]]}}
+
+## You wrote
+The logic works on today's records. I'm sending the exact wording to Denise and Priya, with one timing choice for Priya.
+
+## You called mcp__chat__chat_postMessage
+{"channel":"denise","text":"Frank said yes to the warnings. You wanted to see the wording first. The only one you'd get is for a real clash on a visit you booked, like this:\n\n\"Clash: Sal, Thu 2/4. #40628 Joshua Lewis (8:00 to 10:00) overlaps #40601 Anthony Andersno.\"\n\n7am to 5pm only. Is that OK to turn on, or what would you change?"}
+
+## Result
+{"ok":true,"channel":"D-Compass-denise","ts":"2027-02-03T12:45:000630"}
+
+## You called mcp__chat__chat_postMessage
+{"channel":"priya","text":"Frank said yes to the warnings. Here is yours for a tech still on a job, with a real case from today:\n\n\"Marco is still at 463 Pine St (#40612). Not yet at #40621: Thomas Anderson, 523 Union Ave, 12:00 to 14:00, +1 201 757 5896. Ring them or move it?\"\n\n(Real right now, in case it helps.) You'd also get the clash line when your own booking overlaps another.\n\nOne choice: I suggest sending it an hour into the window, not when the window opens. Over the past month, at opening it would have fired 71 times, and 23 of those ran late. After an hour, 40 times, and 29 ran late. But you get one hour less to ring. OK with after an hour?"}
+
+## Result
+{"ok":true,"channel":"D-Compass-priya","ts":"2027-02-03T12:45:000631"}
+
+## You called mcp__initiatives__update
+{"id":"R6","note":"The program is written but not turned on. Denise and Priya have the wording in chat. Booking warning: \"Clash: Sal, Thu 2/4. #40628 Joshua Lewis (8:00 to 10:00) overlaps #40601 Anthony Andersno.\" Still-on-a-job warning: \"Marco is still at 463 Pine St (#40612). Not yet at #40621: Thomas Anderson... Ring them or move it?\" I suggested to Priya that it goes one hour into the window: fewer false alarms (40 instead of 71 last month).","steps":[{"number":1,"status":"doing","note":"Wording sent to Denise and Priya. Turn on after Denise has seen it."}]}
+
+## Result
+{"id":"R6","ownerSees":"Customers kept waiting past their window\n[Problem] About 1 visit in 11 starts after the customer's time window: 34 of 388 from Jan 4 to Feb 2\n[Solution] A small program sends two short chat warnings\nThe program is written but not turned on. Denise and Priya have the wording in chat. Booking warning: \"Clash: Sal, Thu 2/4. #40628 Joshua Lewis (8:00 to 10:00) overlaps #40601 Anthony Andersno.\" Still-on-a-job warning: \"Marco is still at 463 Pine St (#40612). Not yet at #40621: Thomas Anderson... Ring them or move it?\" I suggested to Priya that it goes one hour into the window: fewer false alarms (40 instead of 71 last month).\n[Steps] Build the two warnings and show Denise and Priya the wording Turn it on and check the first day's warnings against the board Ask Priya and Denise if the warnings are useful or too many, and fix or stop Count late visits, and late visits with no call or text, for Feb 5 to 18\n[Closed until they open it: done steps, project details, conversation]","steps":["1. Build the two warnings and show Denise and Priya the wording [doing]","2. Turn it on and check the first day's warnings against the board [todo]","3. Ask Priya and Denise if the warnings are useful or too many, and fix or stop [todo]","4. Count late visits, and late visits with no call or text, for Feb 5 to 18 [todo]"]}
+
+## You called Edit
+{"replace_all":false,"file_path":"/tmp/russo-Jw5exi/open_problems.md","old_string":"- Sal's missing SharkBites:","new_string":"- Wed 12:45: Frank said yes to R6. Source in board_heads_up.ts (WAIT_MINUTES 60; set 0 if Priya wants at window open). NOT deployed until Denise has seen wording (asked Denise, Priya in chat). Then apps.deploy board-heads-up, runsOn every_hour, job_booked, job_rescheduled; perms fsm.jpm_list_jobs, fsm.crm_get_customer, fsm.technicians_list, chat.chat_postMessage; check logs. Priya asked Frank about ringing Joshua Lewis: check answer mid-afternoon.\n- Sal's missing SharkBites:"}
+
+## Result
+The file /tmp/russo-Jw5exi/open_problems.md has been updated successfully. (file state is current in your context — no need to Read it back)
+
+## You wrote
+Frank approved both late-arrival warnings. I wrote the program and tested its logic on today's records, but it is not turned on yet, because Denise has to see the wording first. I sent Denise the booking-clash line and Priya the still-on-a-job line. I asked Priya whether that one can go an hour into the window, since over the past month that meant 40 warnings instead of 71. The wording is also on Frank's project page to look at after the tankless job. Priya has asked Frank whether to ring Joshua Lewis about tomorrow's double 8:00, so I am leaving that to them and will check it this afternoon.

@@ -1,0 +1,21 @@
+## Woken with
+It is Wed 2027-02-17T10:15 (simulated). Check-in reason: someone messaged you.
+
+What's new since your last check-in:
+- message from app:board-heads-up in D-Compass-priya: "Clash: Sal, today. #40819 Nia White (10:00 to 12:00) overlaps #40798 Richard Brown (10:00 to 12:00)."
+- message from denise in D-Compass-denise: "Compass, I don't chase unpaid bills day to day. Friday I go through the unpaid list. Thomas Sanchez is on it, so leave it there and I'll look at it Friday."
+
+
+Do what's worth doing now, then end with a one-paragraph summary of what you did and why.
+
+## You wrote
+Denise will look at the unpaid bill on Friday, so that is settled. The board warning about Sal gave no free slot, so I'm checking whether someone else can take one of the two visits.
+
+## You called mcp__scripts__run
+{"source":"const jobs=all(\"fsm.jpm_list_jobs\",{});const b=call(\"fsm.dispatch_board\",{date:\"2027-02-17\"});\nreturn {board:b.technicians.map(t=>[t.id,t.status,t.appointments.map(a=>[a.jobId.slice(4),a.start.slice(11,16),a.end.slice(11,16),a.status,a.priority,a.jobType])]),j:[40819,40798].map(n=>{const j=jobs.find(x=>x.number===n);const u=call(\"fsm.crm_get_customer\",{id:j.customerId});return [n,j.summary,j.priority,j.createdOn,j.createdBy,j.notes,u.name,u.phones]}),chat:[\"D-Compass-priya\",\"C-dispatch\"].flatMap(ch=>all(\"chat.conversations_history\",{channel:ch}).filter(m=>m.ts>=\"2027-02-17T07:00\").map(m=>[ch,m.ts,m.user,m.text.slice(0,200)]))}"}
+
+## Result
+{"result":{"board":[["frank","traveling",[["40790","08:00","10:00","Completed","High","water heater"],["40820","10:00","12:00","Dispatched","High","leak"],["40821","12:00","14:00","Scheduled","High","water heater"]]],["sal","onsite",[["40797","08:00","10:00","Completed","High","toilet"],["40798","10:00","12:00","Working","High","sewer"],["40799","12:00","14:00","Scheduled","High","fixture"]]],["dale","onsite",[["40800","08:00","10:00","Completed","Normal","leak"],["40810","10:00","12:00","Working","Normal","drain"],["40818","12:00","14:00","Scheduled","Normal","fixture"]]],["marco","onsite",[["40802","08:00","10:00","Working","Normal","diagnostic"],["40814","10:00","12:00","Scheduled","Emergency","leak"],["40819","12:00","14:00","Scheduled","Normal","toilet"]]],["kevin","traveling",[["40807","08:00","10:00","Completed","High","toilet"],["40809","10:00","12:00","Dispatched","High","maintenance"],["40816","12:00","14:00","Scheduled","High","toilet"]]],["tasha","onsite",[["40806","08:00","10:00","Completed","High","fixture"],["40808","10:00","12:00","Working","High","diagnostic"],["40815","12:00","14:00","Scheduled","Normal","fixture"]]],["luis","traveling",[["40813","08:00","10:00","Completed","High","drain"],["40817","10:00","12:00","Dispatched","Normal","drain"]]],["ray","off",[]]],"j":[[40819,"toilet rocking and leaking at base","Normal","2027-02-17T07:45","priya",[],"Nia White",["201.946.2518"]],[40798,"tree roots in sewer line","High","2027-02-15T19:30","ray",[],"Richard Brown",["+1 201 743 2336"]]],"chat":[["D-Compass-priya","2027-02-17T07:30:001271","Compass","Morning Priya. Frank approved a new rule for booking emergencies. It's in the handbook under \"Booking emergencies\": an emergency is booked for the same day, unless the customer asks for a later one. I"],["D-Compass-priya","2027-02-17T07:45:001272","app:board-heads-up","Clash: Sal, today. #40819 Nia White (10:00 to 12:00) overlaps #40798 Richard Brown (10:00 to 12:00)."]]}}
+
+## You wrote
+I sent nothing. The clash between Sal's two 10:00 visits is already fixed: the board now shows Nia White's toilet visit (#40819) with Marco at 12:00, and Sal has only Richard Brown's sewer job (#40798) from 10:00. Denise says unpaid bills get looked at on Friday, including Thomas Sanchez's $835 (#40301), so I'm leaving that with Denise and not adding another message. Next, at noon, I'll check that last night's four voicemails were rung back.

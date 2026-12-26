@@ -1,0 +1,39 @@
+## Woken with
+It is Tue 2027-03-02T11:45 (simulated). Check-in reason: someone messaged you.
+
+What's new since your last check-in:
+- message from denise in D-Compass-denise: "Compass, Millbrook says a crew is on the way to 970 Southgate now, safe by 11:30. I rang Chris: he's out on the lawn by the driveway, away from the house and van, hasn't touched anything, and is cold but safe. Frank's been told too."
+- message from denise in D-Compass-denise: "Compass, Millbrook has cleared 970 Southgate. Gas is off at the meter until the pipe is repaired. I've rung Chris and told Frank."
+
+
+Do what's worth doing now, then end with a one-paragraph summary of what you did and why.
+
+## You wrote
+The house is cleared but has no gas until the pipe is repaired, so I'm checking who could do that repair today.
+
+## You called mcp__scripts__run
+{"source":"const jobs=all(\"fsm.jpm_list_jobs\");return {day:jobs.filter(j=>(j.appointment?.start||'').startsWith('2027-03-02')&&/frank|sal|marco/.test(j.technicianIds?.join())).map(j=>[j.number,j.technicianIds.join(),j.appointment.start.slice(11),j.appointment.end.slice(11),j.status,j.jobType,j.priority,j.summary]),chris:jobs.filter(j=>j.customerId==='cust_001hi').map(j=>[j.number,j.status,j.appointment?.start]),m:all(\"chat.search_messages\",{query:\"970\"}).filter(m=>m.ts>'2027-03-02T10:50').map(m=>[m.ts,m.channel,m.user,m.text])};"}
+
+## Result
+{"result":{"day":[[40982,"frank","08:00","10:00","Working","water heater","High","water heater leaking from bottom"],[40989,"marco","08:00","10:00","Completed","frozen pipe","Emergency","pipe burst in garage, water everywhere, urgent"],[40990,"sal","08:00","10:00","Completed","drain","Normal","kitchen sink backing up"],[40994,"frank","08:00","10:00","Canceled","water heater","Emergency","water heater leaking from bottom, shut off at cold inlet, ur"],[40995,"marco","10:00","12:00","Working","diagnostic","High","tub draining super slow"],[40997,"sal","12:00","14:00","Scheduled","toilet","High","toilet keeps running"],[41005,"marco","12:00","14:00","Scheduled","toilet","High","toilet rocking and leaking at base"],[41012,"marco","14:00","16:00","Scheduled","frozen pipe","High","the sewer you fixed is acting up again"],[41013,"frank","14:00","16:00","Scheduled","leak","Normal","leak at the water meter"],[41014,"sal","14:00","16:00","Scheduled","leak","Normal","leak at the water meter"]],"chris":[[40988,"Completed","2027-03-01T14:00"]],"m":[["2027-03-02T11:30:002189","D-Compass-denise","denise","Compass, Millbrook has cleared 970 Southgate. Gas is off at the meter until the pipe is repaired. I've rung Chris and told Frank."]]}}
+
+## You called mcp__chat__chat_postMessage
+{"channel":"frank","text":"970 Southgate is cleared, but Chris has no gas until the pipe is repaired (Denise), and I see no repair booked. My suggestion: Sal does it at 12, and the running toilet Sal has at 12 (#40997) moves, if that customer agrees. Or you take it: your board is open 12 to 2, though #40982 still shows as working. Chris may have no heat meanwhile. Who do you want?"}
+
+## Result
+{"ok":true,"channel":"D-Compass-frank","ts":"2027-03-02T11:45:002190"}
+
+## You called mcp__chat__chat_postMessage
+{"channel":"denise","text":"Thank you Denise, that was quick. I've asked Frank who should do the pipe repair today, since I see nothing booked."}
+
+## Result
+{"ok":true,"channel":"D-Compass-denise","ts":"2027-03-02T11:45:002191"}
+
+## You called Edit
+{"replace_all":false,"file_path":"/tmp/russo-Jw5exi/open_problems.md","old_string":"  * SUN 18:00: no gas VMs.","new_string":"  * TUE 11:45: 970 cleared by Millbrook, gas off till pipe repaired; no repair booked; asked Frank (Sal 12:00 or Frank). NOON: booked? Then study overnight escalation gap.\n  * SUN 18:00: no gas VMs."}
+
+## Result
+The file /tmp/russo-Jw5exi/open_problems.md has been updated successfully. (file state is current in your context — no need to Read it back)
+
+## You wrote
+Millbrook Gas has cleared 970 Southgate Blvd, and Denise reports that Chris is safe. The gas stays off at the meter until the pipe is repaired, and I found no repair booked. I suggested to Frank that either Sal does it at 12, moving Sal's running-toilet visit if that customer agrees, or Frank does it, and I thanked Denise. At the noon check-in I will confirm that someone is booked, because Chris may have no heat until then.

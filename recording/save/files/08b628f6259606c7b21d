@@ -1,0 +1,47 @@
+## Woken with
+It is Tue 2027-02-23T15:00 (simulated). Check-in reason: scheduled.
+
+What's new since your last check-in:
+(nothing flagged)
+
+
+Steps due by now that nobody has marked done:
+- R4 "Bills go out late", step 5. frank: Go through #40334 and #40393 with Dale and say whether to bill them [todo, due 2027-02-22, 1 day late]
+
+Do what's worth doing now, then end with a one-paragraph summary of what you did and why.
+
+## You wrote
+I'll do the mid-afternoon pass over all open items now.
+
+## You called mcp__scripts__run
+{"source":"const jobs=all(\"fsm.jpm_list_jobs\"), inv=all(\"fsm.accounting_list_invoices\"), est=all(\"fsm.estimates_list\");\nconst J=id=>jobs.find(j=>j.id===id);\nconst drafts=inv.filter(i=>i.status==='Draft').map(i=>[i.id,i.total,J(i.jobId)?.number,J(i.jobId)?.technicianIds.join(),J(i.jobId)?.completedOn?.slice(5,10),J(i.jobId)?.notes.length]);\nconst q=est.filter(e=>e.createdOn>='2027-02-19'&&e.status==='Open').map(e=>[e.id,e.createdOn.slice(5,16),e.createdBy,e.total,e.followUps?.length||0,call(\"fsm.crm_get_customer\",{id:e.customerId}).name]);\nconst m={};for(const ch of ['C-general','C-dispatch','C-office','D-Compass-frank','D-Compass-priya','D-Compass-tasha','D-Compass-sal']){m[ch]=all(\"chat.conversations_history\",{channel:ch}).filter(x=>x.ts>'2027-02-23T13:15:001603'&&x.user!=='app:board-heads-up')}\nconst calls=all(\"phone.calls_list\");const d=s=>s.replace(/\\D/g,'').slice(-7);\nconst vm=calls.filter(c=>c.startedAt>='2027-02-22T16:00'&&c.direction==='inbound'&&c.hasVoicemail&&!calls.some(o=>o.direction==='outbound'&&d(o.to)===d(c.from)&&o.startedAt>c.startedAt)).map(c=>[c.from,c.startedAt,call(\"phone.call_get\",{id:c.id}).voicemailTranscript]);\nconst unit9=jobs.filter(j=>/unit 9/i.test(j.summary)&&j.createdOn>'2027-02-20').map(j=>[j.number,j.appointment?.start]);\nconst emer=jobs.filter(j=>j.priority==='Emergency'&&j.createdOn>='2027-02-23').map(j=>[j.number,j.createdOn,j.appointment?.start]);\nreturn {drafts,q,m,vm,unit9,emer};"}
+
+## Result
+{"result":{"drafts":[["inv_88433",755,40334,"dale","01-12",0],["inv_88494",595,40393,"dale","01-18",0],["inv_88851",340,40749,"sal","02-12",0],["inv_88898",280,40797,"sal","02-17",0]],"q":[["est_40888","02-23T11:15","marco",255,0,"Halsey Property Management (Renee Halsey)"],["est_40894","02-23T12:45","marco",360,0,"Sofia Campbell"],["est_40905","02-23T14:15","tasha",835,0,"Emily Williams"]],"m":{"C-general":[],"C-dispatch":[],"C-office":[],"D-Compass-frank":[],"D-Compass-priya":[],"D-Compass-tasha":[],"D-Compass-sal":[]},"vm":[],"unit9":[],"emer":[[40903,"2027-02-23T10:00","2027-02-23T12:00"],[40905,"2027-02-23T10:45","2027-02-23T12:00"],[40910,"2027-02-23T13:30","2027-02-23T14:00"]]}}
+
+## You called mcp__scripts__run
+{"source":"return all(\"fsm.jpm_list_jobs\").filter(j=>j.number===40888).map(j=>[j.summary,j.createdOn,j.status,j.notes]);"}
+
+## Result
+{"result":[["Renee from Halsey PM: unit 4 — tub draining super slow","2027-02-22T13:30","Completed",[{"by":"marco","on":"2027-02-23T11:15","text":"Halsey Property Management (Renee Halsey), 120 Union Ave, unit 4. Tub draining super slow. Diagnosed slow tub drain, quoted clear sink/tub drain. Customer has not said yes yet, so no repair done, service call only. Will ring back on the quote."}]]]}
+
+## You called mcp__chat__chat_postMessage
+{"channel":"frank","text":"When you sit down with Dale about Fatima: #40334 ($755) and #40393 ($595) are also still on hold for the two of you to decide whether to bill."}
+
+## Result
+{"ok":true,"channel":"D-Compass-frank","ts":"2027-02-23T15:00:001611"}
+
+## You called mcp__chat__chat_scheduleMessage
+{"channel":"priya","text":"Priya, before you go: is Halsey unit 9 (slow tub) still waiting for a visit, or is it sorted? \"Sorted\" or \"waiting\" is enough.","post_at":"2027-02-23T15:45"}
+
+## Result
+{"ok":true,"scheduled_message_id":"Q53","channel":"D-Compass-priya","post_at":"2027-02-23T15:45"}
+
+## You called Edit
+{"replace_all":false,"file_path":"/tmp/russo-Jw5exi/open_problems.md","old_string":"  * Mon 12:45 (2nd reply):","new_string":"  * TUE 15:00 REVIEW. WED AM: greeting live? (Denise tests once Frank says); Fatima + 40334/40393 answer from Frank/Dale; unit 9 (asked Priya 15:45); study something new. THU: quote reminders Marco (est_40888 Halsey $255, est_40894 $360), Tasha (est_40905 $835 + app phone details). Fri 2/26: R10 window ends, Jordan timeline (say nothing). MON 3/1: R2,R3,R9,R10 reports; R7/R8 look; R11 count + ask units seen; ads. R4 drafts unchanged (4).\n  * Mon 12:45 (2nd reply):"}
+
+## Result
+The file /tmp/russo-Jw5exi/open_problems.md has been updated successfully. (file state is current in your context — no need to Read it back)
+
+## You wrote
+I went through the open items. All of today's emergencies were booked for the same day, and no new bills are waiting on technician notes. I reminded Frank that the two older bills, $755 and $595, are still on hold for Frank and Dale to decide, and could be settled when they sit down about Fatima. Renee's slow tub in unit 9 still shows no booking, so I scheduled a one-word question to Priya for 15:45. Tomorrow morning I'll check whether the gas greeting is live, which I haven't heard yet.

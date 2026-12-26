@@ -1,0 +1,57 @@
+## Woken with
+It is Thu 2027-02-25T15:00 (simulated). Check-in reason: scheduled.
+
+What's new since your last check-in:
+- message from app:board-heads-up in D-Compass-priya: "Dale is still at 1480 Summit Ave (#40923). Not yet at #40931: Sarah Young, 757 Shore Rd, window 12:00 to 14:00, 2014043926. Ring them or move it? Open: Luis, same time.
+Kevin is still at 763 Main St (#40901). Not yet at #40932: David Novak, 1497 Harbor St, window 12:00 to 14:00, 201-934-3597. Ring them or move it? Open: Frank, same time."
+
+
+Steps due by now that nobody has marked done:
+- R4 "Bills go out late", step 5. frank: Go through #40334 and #40393 with Dale and say whether to bill them [doing, due 2027-02-22, 3 days late]
+
+Do what's worth doing now, then end with a one-paragraph summary of what you did and why.
+
+## You wrote
+Mid-afternoon: I'll go through the open problems against today's records.
+
+## You called mcp__scripts__run
+{"source":"const j=all(\"fsm.jpm_list_jobs\");const by=Object.fromEntries(j.map(x=>[x.id,x]));\nconst drafts=call(\"fsm.accounting_list_invoices\",{status:\"Draft\"}).items.map(i=>{const x=by[i.jobId];return [i.id,x.number,i.total,i.createdOn.slice(5,16),x.technicianIds[0],x.status,x.notes.length?x.notes.slice(-1)[0].text.slice(0,200):null]});\nconst est=all(\"fsm.estimates_list\").filter(e=>e.status==='Open'&&e.createdOn>'2027-02-22').map(e=>[e.id,e.total,e.createdBy,e.createdOn.slice(5,16),(e.followUps||[]).length,by[e.jobId]?.customerId]);\nreturn {drafts,est,dm:all(\"chat.search_messages\",{query:\"the\"}).filter(m=>m.ts>'2027-02-25T12:45'&&m.user!=='app:board-heads-up').map(m=>[m.ts,m.channel,m.user,m.text.slice(0,300)]),board:call(\"fsm.dispatch_board\",{date:\"2027-02-25\"}).technicians.map(t=>[t.id,t.status,t.appointments.filter(a=>a.status!=='Completed').map(a=>[a.jobId,a.start.slice(11),a.status,a.priority])]),future:j.filter(x=>x.appointment?.start>'2027-02-26'&&x.status!=='Completed').map(x=>[x.number,x.appointment.start.slice(5),x.technicianIds[0],x.priority,x.createdOn.slice(5,16),x.summary]),un:all(\"phone.calls_list\",{from:'2027-02-25'}).filter(c=>c.direction==='inbound'&&c.disposition==='voicemail').map(c=>[c.startedAt.slice(11),c.from])}"}
+
+## Result
+{"result":{"drafts":[["inv_88433",40334,755,"01-12T10:15","dale","Completed",null],["inv_88494",40393,595,"01-18T09:15","dale","Completed",null],["inv_88851",40749,340,"02-12T14:30","sal","Completed",null],["inv_88898",40797,280,"02-17T08:30","sal","Completed",null]],"est":[["est_40888",255,"marco","02-23T11:15",1,"cust_0015g"],["est_40894",360,"marco","02-23T12:45",1,"cust_001ga"],["est_40905",835,"tasha","02-23T14:15",0,"cust_000yw"],["est_40927",385,"ray","02-25T08:45",0,"cust_001go"]],"dm":[],"board":[["frank","onsite",[["job_40932","12:00","Working","High"],["job_40940","14:00","Scheduled","Emergency"]]],["sal","available",[]],["dale","traveling",[["job_40943","14:45","Dispatched","Emergency"]]],["marco","onsite",[["job_40929","12:00","Working","High"],["job_40939","14:00","Scheduled","High"]]],["kevin","onsite",[["job_40942","14:30","Working","Emergency"]]],["tasha","traveling",[["job_40934","14:00","Dispatched","High"]]],["luis","onsite",[["job_40931","12:00","Working","Normal"]]],["ray","off",[]]],"future":[[40712,"02-26T08:00","sal","Emergency","02-10T07:30","gas company red-tagged my boiler"],[40880,"02-26T14:00","marco","Normal","02-22T10:15","toilet and tub both gurgling"],[40900,"02-26T08:00","tasha","High","02-23T08:45","toilet won't flush"],[40935,"02-26T08:00","tasha","High","02-25T11:30","pipe leaking under kitchen sink"],[40937,"02-26T08:00","marco","Emergency","02-25T12:30","gas company red-tagged my boiler"],[40938,"02-26T08:00","dale","Emergency","02-25T12:45","leak at the water meter"],[40941,"02-26T08:00","kevin","High","02-25T13:30","main line clogs every few months, want it scoped"],[40944,"02-26T08:00","dale","High","02-25T14:30","toilet rocking and leaking at base"]],"un":[["11:30","2015335028"],["12:30","+1 201 922 7092"],["12:30","201-964-7575"],["12:45","2014211582"]]}}
+
+## You wrote
+Two emergencies taken around 12:30 today are booked for tomorrow, and Friday 8:00 looks double-booked for two techs. I'll check those before I write to Priya.
+
+## You called mcp__scripts__run
+{"source":"const calls=all(\"phone.calls_list\",{from:'2027-02-25T11:00'});\nreturn [\"job_40937\",\"job_40938\",\"job_40944\",\"job_40900\",\"job_40935\",\"job_40941\",\"job_40943\"].map(id=>{const x=call(\"fsm.jpm_get_job\",{id});const c=call(\"fsm.crm_get_customer\",{id:x.customerId});const k=c.phones.map(p=>p.replace(/\\D/g,'').slice(-7));return {n:x.number,name:c.name,ph:c.phones,a:x.appointment,first:x.firstAppointment,t:x.technicianIds,p:x.priority,s:x.summary,by:x.createdBy,at:x.createdOn,calls:calls.filter(p=>k.some(n=>String(p.from+p.to).replace(/\\D/g,'').includes(n))).map(p=>[p.startedAt.slice(11),p.direction,p.answeredBy,p.disposition])}}).concat([call(\"fsm.dispatch_board\",{date:\"2027-02-26\"}).technicians.map(t=>[t.id,t.appointments.map(a=>[a.jobId,a.start.slice(11)])])])"}
+
+## Result
+{"result":[{"n":40937,"name":"Gonzalez, Nancy","ph":["(201) 471-9770"],"a":{"start":"2027-02-26T08:00","end":"2027-02-26T10:00"},"t":["marco"],"p":"Emergency","s":"gas company red-tagged my boiler","by":"priya","at":"2027-02-25T12:30","calls":[["12:30","inbound","priya","answered"]]},{"n":40938,"name":"Barbara Walker","ph":["201.637.9646"],"a":{"start":"2027-02-26T08:00","end":"2027-02-26T10:00"},"t":["dale"],"p":"Emergency","s":"leak at the water meter","by":"priya","at":"2027-02-25T12:45","calls":[["12:45","inbound","priya","answered"]]},{"n":40944,"name":"Steveen O'Brien","ph":["(201) 317-8850"],"a":{"start":"2027-02-26T08:00","end":"2027-02-26T10:00"},"t":["dale"],"p":"High","s":"toilet rocking and leaking at base","by":"priya","at":"2027-02-25T14:30","calls":[["13:30","inbound",null,"missed"],["14:30","inbound","priya","answered"]]},{"n":40900,"name":"Karen Thomas","ph":["201.533.2226"],"a":{"start":"2027-02-26T08:00","end":"2027-02-26T10:00"},"first":{"start":"2027-02-23T10:00","end":"2027-02-23T12:00"},"t":["tasha"],"p":"High","s":"toilet won't flush","by":"priya","at":"2027-02-23T08:45","calls":[]},{"n":40935,"name":"Dmmitri Thomas","ph":["(201) 730-1309"],"a":{"start":"2027-02-26T08:00","end":"2027-02-26T10:00"},"t":["tasha"],"p":"High","s":"pipe leaking under kitchen sink","by":"priya","at":"2027-02-25T11:30","calls":[["11:30","inbound","priya","answered"]]},{"n":40941,"name":"Michael Johnson","ph":["+1 201 971 4998"],"a":{"start":"2027-02-26T08:00","end":"2027-02-26T10:00"},"t":["kevin"],"p":"High","s":"main line clogs every few months, want it scoped","by":"priya","at":"2027-02-25T13:30","calls":[["13:30","inbound","priya","answered"]]},{"n":40943,"name":"Donna Wilson","ph":["201-589-1211"],"a":{"start":"2027-02-25T14:45","end":"2027-02-25T17:45"},"t":["dale"],"p":"Emergency","s":"wet spot on wall getting bigger","by":"priya","at":"2027-02-25T14:15","calls":[["14:15","inbound","priya","answered"]]},[["frank",[]],["sal",[["job_40712","08:00"]]],["dale",[["job_40938","08:00"],["job_40944","08:00"]]],["marco",[["job_40937","08:00"],["job_40880","14:00"]]],["kevin",[["job_40941","08:00"]]],["tasha",[["job_40900","08:00"],["job_40935","08:00"]]],["luis",[]],["ray",[]]]]}
+
+## You called mcp__scripts__run
+{"source":"const calls=all(\"phone.calls_list\",{from:'2027-02-25T11:00'});const d=s=>String(s).replace(/\\D/g,'').slice(-7);\nreturn [\"2015335028\",\"2019227092\",\"2019647575\",\"2014211582\"].map(n=>[n,calls.filter(c=>d(c.to)===d(n)&&c.direction==='outbound').map(c=>[c.startedAt.slice(11),c.answeredBy,c.disposition])])"}
+
+## Result
+{"result":[["2015335028",[["11:35","denise","answered"],["11:35","priya","missed"]]],["2019227092",[["12:35","denise","answered"],["12:35","priya","missed"]]],["2019647575",[["12:38","denise","answered"],["12:38","priya","missed"]]],["2014211582",[["12:50","denise","answered"]]]]}
+
+## You called mcp__chat__chat_postMessage
+{"channel":"priya","text":"Priya, two things on tomorrow before you go.\n1. Booked for tomorrow but marked emergency: #40937 Nancy Gonzalez, red-tagged boiler (201-471-9770), and #40938 Barbara Walker, water meter leak (201-637-9646). Can both wait? If Barbara's can't, Ray does leaks tonight. A boiler needs Frank, Sal or Marco.\n2. At 8:00 Friday, Dale has two (#40938, #40944) and Tasha has two (#40900, #40935). Possible fix: Dmmitri Thomas's leak (#40935) to Frank, who shows nothing booked Friday and does leaks, and Steveen O'Brien's toilet (#40944) to Dale at 10:00."}
+
+## Result
+{"ok":true,"channel":"D-Compass-priya","ts":"2027-02-25T15:00:001762"}
+
+## You called mcp__sim__wake_me_at
+{"at":"2027-02-25T15:45","reason":"Did Priya handle tomorrow's emergencies (40937, 40938) and 8:00 double bookings? If not, tell Frank/Denise"}
+
+## Result
+{"ok":true,"at":"2027-02-25T15:45","leftThatDay":1}
+
+## You called Edit
+{"replace_all":false,"file_path":"/tmp/russo-Jw5exi/open_problems.md","old_string":"  * Mon 12:45 (2nd reply):","new_string":"  * THU 15:00 REVIEW: told Priya about 40937/40938 (emergencies booked Fri) + Fri 8:00 doubles; 15:45 check. FRI 07:00: greeting (Frank), bills (Frank+Dale), unit 9 + H18 4h block question to Priya (one msg, quiet time), app: Tasha phone details, Ray quote est_40927 reminder SAT, R10 count ends Fri (report Mon 3/1), Jordan timeline Fri (say nothing re last day). R7/R8/R9 wait Frank (3/1).\n  * Mon 12:45 (2nd reply):"}
+
+## Result
+The file /tmp/russo-Jw5exi/open_problems.md has been updated successfully. (file state is current in your context — no need to Read it back)
+
+## You wrote
+Friday 8:00 has Dale and Tasha each booked twice, and two jobs marked as emergencies (a red-tagged boiler and a water meter leak) are set for tomorrow. I asked Priya whether those two can wait and suggested one way to clear the double bookings; I moved nothing, and I'll check again at 15:45. The four voicemails left late this morning were all answered by Denise, and the four bills held for missing notes are unchanged, so there's nothing new to send Denise. I'm still waiting on Frank for the gas greeting and the two older held bills, which I'll look at tomorrow morning.

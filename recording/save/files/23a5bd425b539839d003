@@ -1,0 +1,17 @@
+## Woken with
+It is Tue 2027-02-02T17:15 (simulated). Check-in reason: you asked to be woken: Check T5 is back at the shop for Tasha and T7 is free for Kevin's 8am job tomorrow.
+
+What's new since your last check-in:
+(nothing flagged)
+
+
+Do what's worth doing now, then end with a one-paragraph summary of what you did and why.
+
+## You called mcp__scripts__run
+{"source":"const v=call(\"fleet.vehicle_locations\",{}); const m=call(\"chat.search_messages\",{query:\"Compass\",limit:30,cursor:\"85\"}).items.filter(m=>m.ts>=\"2027-02-02T16:46\"); return {v:v.filter(x=>[\"T5\",\"T7\",\"T4\"].includes(x.vehicleId)),m};"}
+
+## Result
+{"result":{"v":[{"vehicleId":"T7","driver":"frank","x":11,"y":8,"moving":false,"at":"2027-02-02T17:15"},{"vehicleId":"T4","driver":"kevin","x":11,"y":8,"moving":false,"at":"2027-02-02T17:15","note":"at the repair shop"},{"vehicleId":"T5","driver":"kevin","x":11,"y":8,"moving":false,"at":"2027-02-02T17:15"}],"m":[]}}
+
+## You wrote
+T5 and T7 are both parked at the shop, so Tasha has their van back and Kevin has Frank's pickup for the 8 am water heater. T4 is still at the repair shop and due back first thing tomorrow. I checked only the van locations and new messages, and sent nothing because Kevin and Priya already have the plan.

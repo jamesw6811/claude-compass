@@ -1,0 +1,44 @@
+## Woken with
+It is Tue 2027-02-09T08:30 (simulated). Check-in reason: you asked to be woken: Check the gas smell at Ashley Lee's (#40694) has Sal going first and Wei Smith was told.
+
+What's new since your last check-in:
+(nothing flagged)
+
+
+Do what's worth doing now, then end with a one-paragraph summary of what you did and why.
+
+## You called mcp__scripts__run
+{"source":"const b=call(\"fsm.dispatch_board\",{date:\"2027-02-09\"});\nreturn {sal:b.technicians.find(t=>t.id===\"sal\"),j:[\"40694\",\"40682\"].map(n=>call(\"fsm.jpm_get_job\",{id:\"job_\"+n})),loc:call(\"fleet.vehicle_locations\",{}).filter(v=>v.driver===\"sal\"),trips:call(\"fleet.trips_list\",{from:\"2027-02-09T06:00\",vehicleId:\"T1\"}).items,\ncalls:call(\"phone.calls_list\",{from:\"2027-02-09T07:00\"}).items.map(c=>[c.startedAt.slice(11),c.direction,c.disposition,c.answeredBy,c.from,c.to,c.durationSec].join(\" \")),sms:call(\"phone.sms_list\",{from:\"2027-02-09T07:00\"}).items.map(s=>[s.at.slice(11),s.from,s.to,s.text].join(\" | \")),\nch:call(\"chat.conversations_history\",{channel:\"D-Compass-priya\"}).items.slice(-2),disp:all(\"chat.conversations_history\",{channel:\"C-dispatch\"}).filter(m=>m.ts>=\"2027-02-09T08\").map(m=>m.ts.slice(11,16)+\" \"+m.user+\": \"+m.text),sal_dm:call(\"chat.conversations_history\",{channel:\"D-Compass-sal\"}).items.slice(-1)};"}
+
+## Result
+{"result":{"sal":{"id":"sal","name":"Sal Moretti","hours":"Mon Tue Wed Thu Fri 07:00-15:30","jobTypes":["maintenance","drain","leak","toilet","fixture","water_heater","frozen_pipe","sewer","gas","diagnostic"],"status":"onsite","appointments":[{"jobId":"job_40682","start":"2027-02-09T08:00","end":"2027-02-09T10:00","status":"Working","priority":"High","jobType":"leak","address":"202 Highland Dr, East Ridge 07405"},{"jobId":"job_40694","start":"2027-02-09T08:00","end":"2027-02-09T11:00","status":"Scheduled","priority":"Emergency","jobType":"gas","address":"132 Summit Ave, East Ridge 07405"},{"jobId":"job_40693","start":"2027-02-09T12:00","end":"2027-02-09T14:00","status":"Scheduled","priority":"Normal","jobType":"toilet","address":"1309 Chestnut St, Fairmont 07413"}]},"j":[{"id":"job_40694","number":40694,"customerId":"cust_0019m","businessUnit":"Gas","jobType":"gas","summary":"smell gas near the stove","priority":"Emergency","status":"Scheduled","appointment":{"start":"2027-02-09T08:00","end":"2027-02-09T11:00"},"technicianIds":["sal"],"createdBy":"priya","createdOn":"2027-02-09T07:30","notes":[],"photos":[],"timesMoved":0,"tags":[],"campaign":"Google LSA"},{"id":"job_40682","number":40682,"customerId":"cust_001ay","businessUnit":"Plumbing Service","jobType":"leak","summary":"accepted quote est_40543","priority":"High","status":"Working","appointment":{"start":"2027-02-09T08:00","end":"2027-02-09T10:00"},"technicianIds":["sal"],"createdBy":"priya","createdOn":"2027-02-08T09:15","notes":[],"photos":[],"timesMoved":0,"tags":[],"dispatchedOn":"2027-02-09T07:15","arrivedOn":"2027-02-09T08:00"}],"loc":[{"vehicleId":"T1","driver":"sal","x":19.48,"y":10.6,"moving":false,"at":"2027-02-09T08:30"}],"trips":[{"vehicleId":"T1","driver":"sal","start":"2027-02-09T06:30","end":"2027-02-09T07:00","startLoc":"home","endLoc":"shop","miles":10,"idleMin":0},{"vehicleId":"T1","driver":"sal","start":"2027-02-09T07:15","end":"2027-02-09T08:00","startLoc":"11,8","endLoc":"202 Highland Dr, East Ridge 07405","miles":12,"idleMin":0}],"calls":["07:30 inbound answered priya 2015346668 (201) 555-0100 402","07:35 outbound missed priya (201) 555-0100 (201) 731-3078 23","08:00 inbound answered priya 201.946.2518 (201) 555-0100 462","08:05 outbound answered denise (201) 555-0100 201.656.2758 175","08:05 outbound answered priya (201) 555-0100 201.534.6668 338","08:08 outbound answered denise (201) 555-0100 (201) 599-8473 221","08:11 outbound answered denise (201) 555-0100 476-0337 194","08:14 outbound answered denise (201) 555-0100 +1 201 790 7154 34","08:20 outbound answered priya (201) 555-0100 +1 201 534 6668 272"],"sms":[],"ch":[{"ts":"2027-02-09T08:00:000870","channel":"D-Compass-priya","user":"Compass","text":"Priya, about Ashley Lee's gas smell (#40694, 132 Summit Ave): the board has Sal on it 8:00 to 11:00, but also on Wei Smith 8:00 to 10:00, and Sal is shown as dispatched to Wei Smith. Does Sal know to go to the gas smell first? Are the Lees out of the house? I'd send Sal to Ashley now and ring Wei Smith (870-9581) with a later time."},{"ts":"2027-02-09T08:00:000871","channel":"D-Compass-priya","user":"priya","text":"Oh no, a gas smell, that's first priority. I haven't spoken to the Lees since I booked it, so I don't know if they're outside yet. I'll ring Ashley right now to make sure they're out of the house, then get Sal on it. I'll sort Wei Smith's time after that.","thread_ts":"2027-02-09T08:00:000870"}],"disp":[],"sal_dm":[{"ts":"2027-02-04T15:00:000722","channel":"D-Compass-sal","user":"sal","text":"Not yet on Kenji Jackson, he hasn't said yes. Nothing from William, Andrew or Sarah. Notes on Pine St and Main St when I'm done here."}]}}
+
+## You wrote
+Priya has reached the Lees, but Sal is still working at Wei Smith's and the gas job is not started. I'm checking directly with Sal.
+
+## You called mcp__chat__talk_to
+{"person":"sal","message":"Sal, do you know about the gas smell at Ashley Lee's, 132 Summit Ave (#40694)? Priya booked it at 7:30 on you, on top of Wei Smith. The board still shows it not started. If you can safely pause at Wei's, I suggest you go there now. If you can't, tell me and I'll get it to Frank."}
+
+## Result
+{"reached":false,"person":"sal","why":"Sal is on a job with a customer","message":"left in their chat, and they'll see it when they next look"}
+
+## You called mcp__chat__talk_to
+{"person":"priya","message":"Priya, two checks on the Lees' gas smell. Are they out of the house? And does Sal know? At 8:30 Sal was still working at Wei Smith's and #40694 was not started. If you haven't got Sal, please ring Sal now. If Sal can't leave, Frank or Marco are the other gas techs."}
+
+## Result
+{"reached":true,"person":"priya","reply":"Yes, they're out of the house, all of them standing out front, and Millbrook says a crew is on the way and should be there by 9. Sal does know. He messaged me at 8 that he's stuck on Wei Smith's and can't take it. I've messaged Frank and I'm about to ring Sal and Marco, so I'll get someone to the Lees right now.","conversationOver":true,"minutesOfTheirTimeToday":6}
+
+## You called mcp__sim__wake_me_at
+{"at":"2027-02-09T09:15","reason":"Confirm a gas tech is set for Ashley Lee (#40694) after Millbrook's visit, and Wei Smith/Mark Green are sorted"}
+
+## Result
+{"ok":true,"at":"2027-02-09T09:15","leftThatDay":1}
+
+## You called Edit
+{"replace_all":false,"file_path":"/tmp/russo-Jw5exi/open_problems.md","old_string":"  * Mon 12:45 (2nd reply): Frank says keep holding;","new_string":"  * TUE 08:30: gas smell #40694 (Ashley Lee) booked on Sal, who is stuck at Wei Smith. Family outside, Millbrook due 9 (Priya); Priya messaged Frank, ringing Sal/Marco. 09:15: check tech assigned + arrived. Useful for R7/emergency finding (gas emergency stacked on a busy tech; Sal couldn't go). Marco app details in (Android tablet, wifi/mobile; version later).\n  * Mon 12:45 (2nd reply): Frank says keep holding;"}
+
+## Result
+The file /tmp/russo-Jw5exi/open_problems.md has been updated successfully. (file state is current in your context — no need to Read it back)
+
+## You wrote
+The Lees are out of the house, and Priya says Millbrook's crew should be there by 9. Sal cannot leave Wei Smith's, so Priya has messaged Frank and is ringing Sal and Marco to get a gas tech to the Lees. I tried Sal directly, but Sal was with a customer, so my question is waiting in Sal's chat. I moved no jobs, and I will check at 9:15 that a gas tech is assigned and that the other visits are sorted.

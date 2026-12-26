@@ -1,0 +1,30 @@
+## Woken with
+It is Fri 2027-03-05T12:45 (simulated). Check-in reason: Frank has gone through your page and decided.
+
+What's new since your last check-in:
+- Frank on R4 ("Bills go out late"): "When will you decide on the two unsent January bills, #40334 ($755) and #40393 ($595)? With Dale on Tuesday 3/9. Tuesday with Dale is fine. Keep #40334 and #40393 held until we've been through them. Nothing goes out on those before then."
+
+
+Do what's worth doing now, then end with a one-paragraph summary of what you did and why.
+
+## You called ToolSearch
+{"query":"select:mcp__initiatives__update,mcp__scripts__run","max_results":2}
+
+## Result
+
+
+
+## You called mcp__initiatives__update
+{"id":"R4","steps":[{"number":3,"status":"doing"}],"note":"Fri 3/5: You will go through #40334 and #40393 with Dale on Tuesday 3/9. Both stay held and nothing goes out on them before then. I will look for the result that afternoon."}
+
+## Result
+{"id":"R4","ownerSees":"Bills go out late\n[Problem] Cash for finished work reaches you one to three weeks later than it could\n[Solution] Denise sends every ready bill each working day, instead of mostly on Fridays\n[Progress] Finished jobs still not billed after two days\n  Tue 2/2: 13, Thu 2/4: 8, Tue 2/16: 3\n  Draft bills on jobs finished more than two days ago. A bill sent is not yet money in.\nFinished jobs unbilled after two days: 3 ($1,690), down from 13 ($9,748). Target met. Jobs from 2/2 to 2/12 were mostly billed within a day (20 of 25 sent bills; before, 19 of 97). Of 11 older bills sent since 2/2 ($8,398), $3,778 is paid so far.\nFri 3/5: You will go through #40334 and #40393 with Dale on Tuesday 3/9. Both stay held and nothing goes out on them before then. I will look for the result that afternoon.\n[Steps] Send ready bills each working day, after seeing the first held list Each afternoon: give Denise the held jobs and ask the tech once for each missing note Go through #40334 and #40393 with Dale and say whether to bill them\n[Closed until they open it: done steps, project details, conversation]","steps":["1. Send each tech the list of their held jobs and ask for the notes [done]","2. Send ready bills each working day, after seeing the first held list [doing]","3. Each afternoon: give Denise the held jobs and ask the tech once for each missing note [doing]","4. Count jobs not billed after two days and report to Frank [done]","5. Go through #40334 and #40393 with Dale and say whether to bill them [doing]"]}
+
+## You called mcp__scripts__run
+{"source":"return {f:all(\"chat.conversations_history\",{channel:\"D-Compass-frank\",oldest:\"2027-03-05T12:00\"}).map(x=>[x.ts,x.user,x.text]),\nj:all(\"fsm.jpm_list_jobs\").filter(j=>[40712,41069,41034].includes(+j.number)).map(j=>[j.number,j.status,j.notes.slice(-1)])};"}
+
+## Result
+{"result":{"f":[["2027-03-05T12:00:002594","Compass","Frank, one question for when you're between jobs. You're off Monday. If a gas job comes in, who gives the OK? A name I can pass to Priya and Denise, or \"ring me\", is enough."]],"j":[[40712,"Working",[{"by":"sal","on":"2027-03-02T10:15","text":"Flex connector leak repaired, held under use, tested OK 3/2. Gas red tag still waiting on Millbrook to clear. Not billed, left open."}]],[41034,"Scheduled",[]],[41069,"Working",[]]]}}
+
+## You wrote
+Frank said yes to going through the two unsent January bills, #40334 ($755) and #40393 ($595), with Dale on Tuesday 3/9, so I noted that on his page; both stay held until then, and Denise needs no message because nothing changes for Denise. As of 12:45 the job system shows Barbara Thompson's boiler job and Michelle Thomas's red-tag job in progress and Joshua Thomas's still scheduled. My question to Frank about who OKs gas work on Monday, when Frank is off, is still unanswered. At 3 pm I will check those three jobs, look for Frank's answer and go through the other open items.

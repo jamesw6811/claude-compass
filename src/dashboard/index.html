@@ -1,0 +1,2442 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Russo Plumbing, replayed</title>
+    <meta
+      name="claude:search"
+      content="A recording of a simulated plumbing company with 11 people. It shows the company's calls, jobs, money and messages at any moment, the owner's page with recommendations and projects, and the work of each Claude agent."
+    />
+    <style>
+      /*BASE_CSS*/
+      .kpis {
+        display: grid;
+        grid-template-columns: repeat(6, minmax(0, 1fr));
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        margin-bottom: 14px;
+      }
+      .kpi {
+        padding: 10px 14px 8px;
+        border-left: 1px solid var(--line);
+        min-width: 0;
+      }
+      .kpi:first-child {
+        border-left: 0;
+      }
+      .kpi span {
+        color: var(--ink-2);
+        font-size: 12.5px;
+        display: block;
+      }
+      .kpi b {
+        font-size: 23px;
+        font-weight: 600;
+        letter-spacing: -0.02em;
+        font-variant-numeric: tabular-nums;
+      }
+      .kpi small {
+        color: var(--ink-3);
+        margin-left: 5px;
+      }
+      .kpi svg {
+        display: block;
+        width: 100%;
+        height: 26px;
+        margin-top: 2px;
+        overflow: visible;
+      }
+      .stage-box {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        overflow-x: auto;
+      }
+      #stage {
+        display: block;
+        width: 100%;
+        min-width: 860px;
+      }
+      .under {
+        display: grid;
+        grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.1fr) minmax(0, 1.1fr);
+        gap: 14px;
+        margin-top: 14px;
+      }
+      .panel {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        padding: 12px 14px;
+        min-width: 0;
+      }
+      .panel h2,
+      .sub {
+        font-size: 14px;
+        font-weight: 650;
+        margin: 0 0 8px;
+      }
+      .panel .scroll {
+        height: 300px;
+        overflow: auto;
+      }
+      #map {
+        width: 100%;
+        height: 300px;
+        display: block;
+      }
+      .feed div {
+        padding: 5px 0;
+        border-bottom: 1px solid var(--line);
+        display: grid;
+        grid-template-columns: 46px 1fr;
+        gap: 8px;
+        overflow-wrap: anywhere;
+      }
+      .feed time {
+        color: var(--ink-3);
+        font-variant-numeric: tabular-nums;
+        font-size: 12.5px;
+        padding-top: 1px;
+      }
+      .dot {
+        display: inline-block;
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        margin-right: 6px;
+      }
+      .muted {
+        color: var(--ink-2);
+      }
+      .empty {
+        color: var(--ink-2);
+        padding: 18px 2px;
+      }
+
+      .page-head {
+        display: flex;
+        gap: 10px 14px;
+        align-items: center;
+        flex-wrap: wrap;
+        margin-bottom: 12px;
+      }
+      .page-head h1 {
+        font-size: 22px;
+        margin: 0;
+        letter-spacing: -0.015em;
+      }
+      .page-head p {
+        margin: 0;
+        color: var(--ink-2);
+        flex: 1;
+        min-width: 200px;
+      }
+      .seg {
+        display: inline-flex;
+        border: 1px solid var(--line);
+        border-radius: 7px;
+        overflow: hidden;
+        background: var(--surface);
+      }
+      .seg button {
+        border: 0;
+        background: none;
+        padding: 5px 12px;
+        color: var(--ink-2);
+      }
+      .seg button[aria-pressed="true"] {
+        background: var(--ink);
+        color: var(--surface);
+      }
+      #code {
+        width: min(980px, calc(100vw - 24px));
+        max-width: none;
+        max-height: calc(100dvh - 24px);
+        padding: 18px 20px;
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        background: var(--surface);
+        color: var(--ink);
+        overflow: hidden;
+      }
+      #code[open] {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+      #code::backdrop {
+        background: rgb(16 24 26 / 0.55);
+      }
+      #code h2 {
+        margin: 0;
+        font-size: 19px;
+      }
+      #code p {
+        margin: 0;
+        color: var(--ink-2);
+      }
+      #code .c-head {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 8px 16px;
+      }
+      #code .c-head label {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        font-weight: 400;
+      }
+      #code [data-shut] {
+        margin-left: auto;
+      }
+      #code pre {
+        margin: 0;
+        padding: 10px 0;
+        overflow: auto;
+        min-height: 0;
+        background: var(--raised);
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        font:
+          13px/1.55 ui-monospace,
+          SFMono-Regular,
+          Menlo,
+          Consolas,
+          monospace;
+        tab-size: 2;
+      }
+      #code code {
+        font: inherit;
+        display: block;
+        width: max-content;
+        min-width: 100%;
+        counter-reset: line;
+      }
+      #code code > span {
+        display: block;
+        padding-right: 16px;
+      }
+      #code code > span::before {
+        counter-increment: line;
+        content: counter(line);
+        display: inline-block;
+        width: 3.2em;
+        padding-right: 1.2em;
+        text-align: right;
+        color: var(--ink-3);
+        position: sticky;
+        left: 0;
+        background: var(--raised);
+      }
+      #code i {
+        font-style: normal;
+      }
+      #code .c-note {
+        color: var(--ink-3);
+        font-style: italic;
+      }
+      #code .c-text {
+        color: var(--good);
+      }
+      #code .c-num {
+        color: var(--money);
+      }
+      #code .c-word {
+        color: var(--claude);
+      }
+      #code .c-call {
+        color: var(--copper);
+      }
+      .tablebox {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        overflow-x: auto;
+      }
+      table {
+        border-collapse: collapse;
+        width: 100%;
+      }
+      th {
+        text-align: left;
+        font-weight: 600;
+        font-size: 12.5px;
+        color: var(--ink-2);
+        padding: 9px 12px;
+        border-bottom: 1px solid var(--line);
+        white-space: nowrap;
+      }
+      td {
+        padding: 8px 12px;
+        border-bottom: 1px solid var(--line);
+        vertical-align: top;
+        overflow-wrap: anywhere;
+      }
+      td.n,
+      th.n {
+        text-align: right;
+        font-variant-numeric: tabular-nums;
+        white-space: nowrap;
+      }
+      td.w {
+        white-space: nowrap;
+      }
+      tbody tr:hover {
+        background: var(--raised);
+      }
+      .tag {
+        font-size: 12.5px;
+        font-weight: 600;
+        white-space: nowrap;
+      }
+      .more {
+        padding: 9px 12px;
+        color: var(--ink-2);
+      }
+      .board {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        padding: 12px 14px;
+        margin-bottom: 14px;
+        overflow-x: auto;
+      }
+      .board svg {
+        display: block;
+        min-width: 760px;
+        width: 100%;
+      }
+      .chat {
+        display: grid;
+        grid-template-columns: 210px 1fr;
+        gap: 14px;
+      }
+      .chans {
+        overflow: auto;
+      }
+      .chans button {
+        display: flex;
+        justify-content: space-between;
+        gap: 8px;
+        width: 100%;
+        text-align: left;
+        border: 0;
+        background: none;
+        padding: 6px 9px;
+        border-radius: 6px;
+        color: var(--ink-2);
+      }
+      .chans button[aria-pressed="true"] {
+        background: var(--raised);
+        color: var(--ink);
+        font-weight: 600;
+      }
+      .chans i {
+        font-style: normal;
+        color: var(--ink-3);
+        font-size: 12.5px;
+      }
+      .msgs {
+        overflow: auto;
+      }
+      .msg {
+        display: grid;
+        grid-template-columns: 34px 1fr;
+        gap: 10px;
+        padding: 7px 0;
+        max-width: 820px;
+      }
+      .av {
+        width: 32px;
+        height: 32px;
+        border-radius: 50%;
+        background: var(--raised);
+        border: 1px solid var(--line);
+        display: grid;
+        place-items: center;
+        font-weight: 650;
+        font-size: 12px;
+      }
+      .av.c {
+        background: var(--claude);
+        color: var(--on);
+        border: 0;
+      }
+      .msg.mark {
+        background: var(--raised);
+        box-shadow: inset 3px 0 var(--copper);
+        padding-left: 10px;
+      }
+      .msg p {
+        margin: 0;
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+      }
+      .msg b {
+        font-weight: 650;
+      }
+      .daybreak {
+        color: var(--ink-3);
+        font-size: 12.5px;
+        padding: 12px 0 4px;
+      }
+      .cards {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+        gap: 10px;
+        margin-bottom: 14px;
+      }
+      .card {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        padding: 11px 13px;
+      }
+      .card h3 {
+        margin: 0;
+        font-size: 15px;
+      }
+      .card p {
+        margin: 2px 0 0;
+      }
+      .conj {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        padding: 14px 16px;
+        margin-bottom: 10px;
+      }
+      .conj h3 {
+        margin: 0 0 4px;
+        font-size: 16px;
+        max-width: 75ch;
+        text-wrap: balance;
+      }
+      .conj ul {
+        margin: 6px 0;
+        padding-left: 18px;
+        max-width: 85ch;
+      }
+      .conj p {
+        margin: 5px 0;
+        max-width: 85ch;
+      }
+      .meter {
+        height: 6px;
+        background: var(--raised);
+        border-radius: 3px;
+        width: 150px;
+        display: inline-block;
+        vertical-align: middle;
+        margin-right: 8px;
+      }
+      .meter i {
+        display: block;
+        height: 100%;
+        background: var(--claude);
+        border-radius: 3px;
+      }
+
+      footer {
+        background: var(--surface);
+        border-top: 1px solid var(--line);
+        padding: 9px 20px 11px;
+        display: grid;
+        grid-template-columns: auto 1fr auto;
+        gap: 8px 18px;
+        align-items: center;
+      }
+      .transport {
+        display: flex;
+        gap: 6px;
+        align-items: center;
+      }
+      #play {
+        width: 78px;
+        font-weight: 650;
+        background: var(--copper);
+        color: var(--on);
+        border-color: transparent;
+      }
+      .clock {
+        min-width: 172px;
+      }
+      .clock b {
+        display: block;
+        font-size: 16px;
+        font-weight: 650;
+        font-variant-numeric: tabular-nums;
+      }
+      .clock span {
+        color: var(--ink-2);
+        font-size: 12.5px;
+      }
+      .track {
+        position: relative;
+        height: 46px;
+      }
+      #track {
+        width: 100%;
+        height: 46px;
+        display: block;
+      }
+      #scrub {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        opacity: 0;
+        margin: 0;
+        cursor: pointer;
+      }
+      .track:focus-within {
+        outline: 2px solid var(--copper);
+        outline-offset: 2px;
+        border-radius: 4px;
+      }
+      .opts {
+        display: flex;
+        gap: 10px;
+        align-items: center;
+      }
+      .opts label {
+        display: flex;
+        gap: 6px;
+        align-items: center;
+        color: var(--ink-2);
+        white-space: nowrap;
+      }
+      #tip {
+        position: fixed;
+        pointer-events: none;
+        background: var(--ink);
+        color: var(--surface);
+        border-radius: 6px;
+        padding: 6px 9px;
+        font-size: 12.5px;
+        max-width: 300px;
+        z-index: 9;
+        display: none;
+        white-space: pre-line;
+      }
+      @media (max-width: 1000px) {
+        .kpis {
+          grid-template-columns: repeat(3, 1fr);
+        }
+        .kpi:nth-child(4) {
+          border-left: 0;
+        }
+        .kpi:nth-child(n + 4) {
+          border-top: 1px solid var(--line);
+        }
+        .under {
+          grid-template-columns: 1fr;
+        }
+        footer {
+          grid-template-columns: 1fr auto;
+          padding: 8px 14px;
+        }
+        .track {
+          grid-column: 1 / -1;
+          grid-row: 2;
+        }
+        .opts {
+          flex-wrap: wrap;
+          justify-content: flex-end;
+        }
+      }
+      @media (max-width: 620px) {
+        main {
+          padding: 12px;
+        }
+        header {
+          padding: 8px 12px;
+        }
+        nav {
+          flex-wrap: nowrap;
+          overflow-x: auto;
+          order: 3;
+          flex-basis: 100%;
+        }
+        .kpis {
+          grid-template-columns: repeat(2, 1fr);
+        }
+        .kpi {
+          border-top: 1px solid var(--line);
+        }
+        .kpi:nth-child(odd) {
+          border-left: 0;
+        }
+        .chat {
+          grid-template-columns: 1fr;
+        }
+        .chans {
+          display: flex;
+        }
+        .chans button {
+          white-space: nowrap;
+          width: auto;
+        }
+        .opts label {
+          display: none;
+        }
+        footer {
+          grid-template-columns: 1fr;
+          padding: 7px 12px;
+          gap: 6px;
+        }
+        .transport .btn {
+          padding-inline: 8px;
+        }
+        #play {
+          width: 60px;
+        }
+        .clock {
+          min-width: 0;
+        }
+        .clock b {
+          font-size: 14.5px;
+          white-space: nowrap;
+        }
+        .track {
+          grid-row: auto;
+        }
+        footer .opts {
+          flex-wrap: nowrap;
+          overflow-x: auto;
+          justify-content: flex-start;
+        }
+        footer .btn {
+          white-space: nowrap;
+        }
+        body:has(.cv) .track,
+        body:has(.cv) footer .opts {
+          display: none;
+        }
+      }
+      /*CLIENT_VIEW_CSS*/
+      /*AGENTS_VIEW_CSS*/
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="brand">Russo Plumbing</div>
+      <nav id="nav" aria-label="Pages"></nav>
+      <div class="head-tools">
+        <select id="runs" aria-label="Run" hidden></select
+        ><button class="btn" id="theme">Theme</button>
+      </div>
+    </header>
+    <main>
+      <div class="wrap" id="page"><p class="empty">Loading the run…</p></div>
+    </main>
+    <dialog id="code" aria-labelledby="c-name"></dialog>
+    <footer>
+      <div class="transport">
+        <button class="btn" id="back" aria-label="Back one day">−1 day</button
+        ><button class="btn" id="play">Play</button
+        ><button class="btn" id="fwd" aria-label="Forward one day">+1 day</button>
+        <div class="clock"><b id="now"></b><span id="wx"></span></div>
+      </div>
+      <div class="track">
+        <canvas id="track"></canvas><input id="scrub" type="range" min="0" step="5" aria-label="Time" />
+      </div>
+      <div class="opts">
+        <button class="btn" id="join"></button><button class="btn" id="follow" hidden>Go to latest</button>
+        <select id="speed" aria-label="Speed">
+          <option value="0.25">1 hour in 4 seconds</option>
+          <option value="0.5">1 hour in 2 seconds</option>
+          <option value="1" selected>1 hour in 1 second</option>
+          <option value="3">3 hours in 1 second</option>
+          <option value="12">12 hours in 1 second</option>
+        </select>
+        <label title="Time runs faster at night and on weekends, and slower while the AI is working"
+          ><input type="checkbox" id="pace" checked /> Automatic speed</label
+        >
+      </div>
+    </footer>
+    <div id="tip"></div>
+    <script>
+      /*SHARED_JS*/
+      const EMBEDDED = /*EMBEDDED*/ null;
+      const $ = id => document.getElementById(id);
+      const DAY = 1440,
+        still = matchMedia("(prefers-reduced-motion: reduce)");
+      let D,
+        T = 0,
+        playing = false,
+        page = "overview",
+        runId = null,
+        css = {},
+        flows = [],
+        feed = [],
+        dirty = true,
+        daily = null;
+      const dateOf = t => new Date(Date.parse(D.start + "T00:00Z") + t * 60000);
+      const hm = t => {
+        const m = ((Math.floor(t) % DAY) + DAY) % DAY,
+          h = Math.floor(m / 60);
+        return `${h % 12 || 12}:${String(m % 60).padStart(2, "0")} ${h < 12 ? "am" : "pm"}`;
+      };
+      const dfmt = new Intl.DateTimeFormat("en-US", { month: "short", day: "numeric", timeZone: "UTC" }),
+        wfmt = new Intl.DateTimeFormat("en-US", { weekday: "short", timeZone: "UTC" });
+      const when = t => `${dfmt.format(dateOf(t))}, ${hm(t)}`,
+        first = id => (id === D.ai ? D.ai : (P[id]?.name.split(" ")[0] ?? id ?? ""));
+      let P = {};
+      /** how many of a time-sorted list have happened by t */
+      const upto = (a, t) => {
+        let lo = 0,
+          hi = a.length;
+        while (lo < hi) {
+          const m = (lo + hi) >> 1;
+          a[m].t <= t ? (lo = m + 1) : (hi = m);
+        }
+        return lo;
+      };
+      const past = (a, t = T) => a.slice(0, upto(a, t));
+      const today = a => {
+        const d = Math.floor(T / DAY) * DAY;
+        return a.slice(upto(a, d - 0.001), upto(a, T));
+      };
+
+      /*CLIENT_VIEW_JS*/
+      /*AGENTS_VIEW_JS*/
+      /*CODE_JS*/
+
+      // ---------- the client view ----------
+      let tried = null,
+        desk = null,
+        deskRoot;
+      const deskAt = t => Object.values(Object.fromEntries(past(D.desk ?? [], t).map(x => [x.id, x.state])));
+      /** The records behind something, by the name the client view has for them. */
+      function openRecords(place) {
+        const [p, seg] = {
+          phone: ["phone"],
+          quotes: ["money", "quotes"],
+          invoices: ["money", "inv"],
+          books: ["money", "books"],
+          jobs: ["jobs"],
+          vans: ["vans"],
+          reviews: ["reviews", "rev"],
+          timesheets: ["people", "sheets"],
+        }[place];
+        if (seg) ui.seg[p] = seg;
+        go(p);
+      }
+      const deskApi = {
+        touched() {
+          setPlay(false);
+        },
+        openRecords(place) {
+          openRecords(place);
+          const b = document.createElement("button");
+          b.className = "btn";
+          b.textContent = "Back to Projects";
+          b.onclick = () => go("client");
+          document.querySelector(".page-head").prepend(b);
+        },
+        async act(a) {
+          const S = tried?.S ?? structuredClone(deskState()),
+            before = structuredClone(S);
+          tryOut(S, a);
+          tried = { t: T, S, before, did: DID[a.do] };
+          showDesk();
+        },
+        async undo() {
+          tried = tried.before.tried ? { t: T, S: tried.before } : null;
+          showDesk();
+        },
+        async next(what) {
+          if (what === "reset") {
+            tried = null;
+            showDesk();
+          } else if (what === "first") {
+            const f = D.desk[0].t;
+            seek(D.desk.filter(x => x.t < f + 15 && x.state.stage === "proposed" && x.state.version === 1).at(-1).t);
+          }
+        },
+      };
+      const deskState = () => ({
+        run: runId,
+        now: new Date(dateOf(T)).toISOString().slice(0, 16),
+        mode: "recording",
+        joined: T >= D.joined,
+        initiatives: deskAt(T),
+        later: (D.desk ?? []).some(x => x.t > T),
+        people: Object.fromEntries(D.people.map(p => [p.id, p.name.split(" ")[0]])),
+        vans: Object.fromEntries(D.people.filter(p => p.van).map(p => [p.van, `${p.name.split(" ")[0]}'s van`])),
+        owner: D.owner ?? "frank",
+      });
+      function showDesk() {
+        if (tried && tried.t !== T) tried = null;
+        const S = tried ? Object.assign(tried.S, { tried: true, undo: tried.did }) : deskState(),
+          n = waitingFor(S.initiatives, S.now).length,
+          b = $("nav").querySelector('[data-p="client"]');
+        b.innerHTML = `Projects${n ? `<span class="badge" aria-label="${n} waiting">${n}</span>` : ""}`;
+        if (page === "client") desk?.show(S);
+      }
+
+      /** Opens one moment of the recording: a page at a time, with what to look at in view. */
+      function show(v) {
+        setPlay(false);
+        if (v.seg) ui.seg[v.page] = v.seg;
+        if (v.page === "chat") ui.chan = v.chat ?? "All";
+        go(v.page);
+        ui.mark = v.mark;
+        seek(v.t);
+        if (v.find) {
+          ui.q = v.find.toLowerCase();
+          $("q").value = v.find;
+        }
+        if (v.project) desk.open(v.project, v.talk ? "talk" : undefined);
+        showDesk();
+        saveHash();
+      }
+
+      // ---------- load ----------
+      async function load(id) {
+        if (EMBEDDED) return setData(EMBEDDED, true);
+        const list = await (await fetch("runs")).json();
+        $("runs").hidden = !list.length;
+        $("runs").innerHTML = list.map(r => `<option value="${esc(r.id)}">${esc(r.id)}</option>`).join("");
+        if (!list.length) {
+          $("page").innerHTML =
+            `<p class="empty">No recorded runs yet. Start one with <code>npm run agent</code>, then reload.</p>`;
+          return;
+        }
+        runId = list.some(r => r.id === id) ? id : list[0].id;
+        $("runs").value = runId;
+        setData(await (await fetch(`run/${encodeURIComponent(runId)}`)).json(), true);
+      }
+      function setData(d, fresh) {
+        const atEnd = D && T >= D.now;
+        D = d;
+        if (!fresh && atEnd) T = D.now;
+        P = Object.fromEntries(D.people.map(p => [p.id, p]));
+        framesBy = {};
+        for (const f of D.frames) (framesBy[f.id] ??= []).push(f);
+        placePeople();
+        buildFlows();
+        buildDaily();
+        $("scrub").max = D.now;
+        $("follow").hidden = !D.live;
+        $("join").hidden = !D.joined;
+        $("join").textContent = `Go to ${D.ai}'s first day`;
+        NODES.ai.label = PAGES.claude = D.ai;
+        if ($("nav").innerHTML) $("nav").querySelector('[data-p="claude"]').textContent = D.ai;
+        if (fresh) {
+          T = Math.min(D.now, D.joined ? D.joined + 6.75 * 60 : 6 * 60);
+          const h = new URLSearchParams(location.hash.slice(1));
+          if (h.get("t")) T = Math.min(D.now, +h.get("t"));
+          if (h.get("open")) openRecords(h.get("open"));
+          else go(h.get("page") || page);
+        }
+        dirty = true;
+        drawTrack();
+      }
+      let grewAt = 0; // a run whose file has stopped growing has nothing new to read
+      setInterval(async () => {
+        if (D?.live && runId)
+          try {
+            const at = (await (await fetch("runs")).json()).find(r => r.id === runId)?.at;
+            if (at && at === grewAt) return;
+            grewAt = at;
+            setData(await (await fetch(`run/${encodeURIComponent(runId)}`)).json(), false);
+          } catch {}
+      }, 2500);
+
+      // ---------- what flows where ----------
+      const C1 = 400,
+        C2 = 640;
+      const NODES = {
+        customers: { x: 88, y: 221, w: 130, h: 76, label: "Customers" },
+        phone: { x: C1, y: 60, label: "Phone", page: "phone" },
+        jobs: { x: C1, y: 168, label: "Jobs", page: "jobs" },
+        money: { x: C1, y: 275, label: "Money", page: "money" },
+        reviews: { x: C1, y: 382, label: "Reviews and texts", page: "reviews" },
+        chat: { x: C2, y: 114, label: "Team chat", page: "chat" },
+        vans: { x: C2, y: 221, label: "Vans", page: "vans" },
+        hr: { x: C2, y: 328, label: "Time and pay", page: "people" },
+        ai: { x: 520, y: 468, w: 230, h: 66, page: "claude" },
+      };
+      const RANK = [
+          /customer service|dispatch/i,
+          /office/i,
+          /owner/i,
+          /lead/i,
+          /apprentice/i,
+          /^service tech/i,
+          /drain/i,
+          /on-call/i,
+        ],
+        rank = p => {
+          const n = RANK.findIndex(r => r.test(p.role));
+          return n < 0 ? 9 : n;
+        };
+      let ROWS = [];
+      /** One place per job: whoever replaces someone takes their place, and extra hires get their own. */
+      function placePeople() {
+        for (const k in NODES) if (NODES[k].person) delete NODES[k];
+        const root = p => {
+            while (p.replaces && P[p.replaces]) p = P[p.replaces];
+            return p;
+          },
+          seats = D.people
+            .filter(p => root(p) === p)
+            .sort((a, b) => rank(a) - rank(b) || (a.from ?? 0) - (b.from ?? 0));
+        const cols = Math.max(3, Math.ceil(seats.length / 4)),
+          gap = cols > 3 ? 264 / (cols - 1) : 118;
+        seats.forEach(
+          (p, n) => (NODES[p.id] = { x: 890 + (n % cols) * gap, y: 70 + Math.floor(n / cols) * 124, person: true }),
+        );
+        for (const p of D.people) if (!NODES[p.id]) NODES[p.id] = { ...NODES[root(p).id] };
+        ROWS = Object.values(
+          seats.reduce((o, p) => {
+            const q = NODES[p.id];
+            if (!o[q.y] || q.x > o[q.y].x) o[q.y] = q;
+            return o;
+          }, {}),
+        );
+        D.seatOf = Object.fromEntries(D.people.map(p => [p.id, root(p).id]));
+      }
+      /** The person shown in a place: whoever has it now, or the last one until someone new starts. */
+      const seated = (p, t = T) =>
+        !(p.from > t) &&
+        !D.people.some(
+          q => q !== p && D.seatOf[q.id] === D.seatOf[p.id] && !(q.from > t) && (q.from ?? -1) > (p.from ?? -1),
+        );
+      const hoursAt = (p, t = T) =>
+        Array.isArray(p.hours) ? (p.hours.filter(h => h.t <= t).at(-1)?.text ?? p.hours[0]?.text) : p.hours;
+      const here = (p, t = T) => !(p.from > t) && !(p.until <= t);
+      const col = n => (n === NODES.customers ? 0 : n === NODES.ai ? 2.5 : n.person ? 5 : n.x === C1 ? 2 : 4);
+      function route(a, b) {
+        const A = NODES[a],
+          B = NODES[b];
+        if (!A || !B) return null;
+        if (a === b)
+          return [
+            [A.x, A.y],
+            [A.x, A.y - 50],
+          ];
+        const ca = col(A),
+          cb = col(B),
+          lo = Math.min(ca, cb),
+          hi = Math.max(ca, cb);
+        if (A === NODES.ai || B === NODES.ai) {
+          const o = A === NODES.ai ? B : A,
+            x = o.person ? 790 : o === NODES.customers ? 235 : 520;
+          const p =
+            x === 520
+              ? [
+                  [520, 468],
+                  [520, o.y],
+                  [o.x, o.y],
+                ]
+              : [
+                  [520, 468],
+                  [x, 468],
+                  [x, o.y],
+                  [o.x, o.y],
+                ];
+          return A === NODES.ai ? p : p.reverse();
+        }
+        const x = ca === 5 && cb === 5 ? 790 : lo === 0 ? 235 : hi === 5 ? 790 : 520;
+        return [
+          [A.x, A.y],
+          [x, A.y],
+          [x, B.y],
+          [B.x, B.y],
+        ];
+      }
+      const SYS = {
+        fsm: "jobs",
+        accounting: "money",
+        chat: "chat",
+        phone: "phone",
+        fleet: "vans",
+        hr: "hr",
+        reviews: "reviews",
+      };
+      const INTENT = {
+        new_job: "new job",
+        callback: "problem again",
+        status: "where's my tech?",
+        billing: "billing",
+        complaint: "complaint",
+        vendor: "vendor",
+        spam: "spam",
+      };
+      const toolText = x =>
+        x.name
+          .replace(/^(jpm|crm|accounting|chat)_/, "")
+          .replace(/_/g, " ")
+          .replace("postMessage", "post message")
+          .replace("conversations history", "read chat");
+      function buildFlows() {
+        flows = [];
+        feed = [];
+        const node = id => (id === D.ai ? "ai" : id),
+          f = (t, path, kind, text, o = {}) =>
+            flows.push({ t, path: path.map(node), kind, text, ...o, ...(o.who && { who: node(o.who) }) }),
+          n = (t, kind, text) => feed.push({ t, kind, text });
+        for (const c of D.phone) {
+          if (c.dir === "outbound") {
+            f(c.t, [c.by, "phone", "customers"], "call", "call back");
+            n(c.t, "call", `${first(c.by)} called ${c.who ?? "someone"} back`);
+            continue;
+          }
+          const what = INTENT[c.intent] ?? "call";
+          if (c.disposition === "answered") {
+            f(c.t, ["customers", "phone", c.by], "call", what);
+            if (c.intent !== "spam") n(c.t, "call", `${first(c.by)} answered ${c.who ?? c.number}: ${c.about ?? what}`);
+          } else {
+            f(c.t, ["customers", "phone"], "bad", c.voicemail ? "voicemail" : "missed");
+            if (c.intent !== "spam") n(c.t, "bad", `Missed call from ${c.who ?? c.number}: ${c.about ?? what}`);
+          }
+        }
+        for (const j of D.jobs) {
+          f(j.t, ["priya", "jobs"], "job", `#${j.n} booked`);
+          n(j.t, "job", `Booked #${j.n}, ${j.type.replace("_", " ")} for ${j.who}, with ${first(j.tech)}`);
+          if (j.go) f(j.go, ["jobs", j.tech], "job", `#${j.n} go`);
+          if (j.arrive)
+            n(
+              j.arrive,
+              "job",
+              `${first(j.tech)} arrived at ${j.who}${j.arrive > j.to ? `, ${Math.round(j.arrive - j.to)} min late` : ""}`,
+            );
+          if (j.done) {
+            f(j.done, [j.tech, "jobs"], "job", `#${j.n} done`);
+            n(
+              j.done,
+              "job",
+              `${first(j.tech)} finished #${j.n}${j.total ? ` for ${usd(j.total)}` : ""}${j.supplyRun ? " after a parts run" : ""}`,
+            );
+          }
+        }
+        for (const i of D.invoices) {
+          if (i.total <= 0) continue;
+          f(i.t, ["jobs", "money"], "money", usd(i.total));
+          if (i.sent > i.t) {
+            f(i.sent, [P[i.sentBy] ? i.sentBy : "money", "money", "customers"], "money", "invoice");
+            n(i.sent, "money", `Invoice ${i.id} sent to ${i.who}, ${usd(i.total)}`);
+          }
+          if (i.paid) f(i.paid + 5, ["customers", "money"], "money", `paid ${usd(i.total)}`);
+        }
+        for (const q of D.quotes) {
+          f(q.t, [q.by, "money", "customers"], "money", `quote ${usd(q.total)}`);
+          n(q.t, "money", `${first(q.by)} left ${q.who} a quote for ${usd(q.total)}`);
+          for (const u of q.followUps) f(u.t, ["money", "customers"], "money", "follow-up");
+          if (q.closed && q.outcome === "Accepted") {
+            f(q.closed, ["customers", "money"], "money", "quote accepted");
+            n(q.closed, "money", `${q.who} accepted a ${usd(q.total)} quote`);
+          }
+        }
+        for (const m of D.sms) f(m.t, [m.from === D.ai ? "ai" : "jobs", "reviews", "customers"], "chat", "text");
+        for (const r of D.reviews) {
+          if (r.t < 0) continue;
+          f(r.t, ["customers", "reviews"], r.rating < 3 ? "bad" : "good", "★".repeat(r.rating));
+          n(r.t, r.rating < 3 ? "bad" : "good", `${r.rating}-star review from ${r.author}: ${r.text}`);
+        }
+        for (const m of D.chat) {
+          if (m.t < 0) continue;
+          f(m.t, [m.user, "chat"], m.user === D.ai ? "claude" : "chat", m.channel[0] === "#" ? m.channel : "direct", {
+            say: m.text,
+            who: m.user,
+          });
+          const to = m.to.length
+            ? m.to
+            : [...m.text.matchAll(/@([a-z]+)/gi)].map(x => x[1]).filter(x => x === D.ai || NODES[x]);
+          for (const x of new Set(to)) f(m.t + 6, ["chat", x], m.user === D.ai ? "claude" : "chat", first(m.user));
+          n(
+            m.t,
+            m.user === D.ai ? "claude" : "chat",
+            `${first(m.user)} in ${m.channel[0] === "#" ? m.channel : `a chat with ${m.to.map(first).join(", ")}`}: ${m.text}`,
+          );
+        }
+        for (const x of D.faults) {
+          const d = D.people.find(p => p.van === x.van);
+          if (d) f(x.t, [d.id, "vans"], "bad", x.code);
+          n(x.t, "bad", `Van ${x.van} warning ${x.code}: ${x.text}`);
+        }
+        for (const s of D.timesheets) f(s.t, [s.who, "hr"], "job", `${s.hours} h`);
+        for (const s of D.timeoff) if (s.kind === "sick") n(s.t, "bad", `${first(s.who)} is out sick`);
+        for (const p of D.payroll) {
+          f(p.t, ["hr", "money"], "money", `payroll ${usd(p.total)}`);
+          n(p.t, "money", `Payroll ran, ${usd(p.total)}`);
+        }
+        const seen = {};
+        for (const x of D.desk ?? []) {
+          const i = x.state,
+            k = (seen[x.id] ??= { log: 0 });
+          if (!k.t) {
+            k.t = x.t;
+            f(x.t, ["ai", D.owner ?? "frank"], "claude", "recommendation");
+            n(x.t, "claude", `${D.ai} recommends: ${i.title}`);
+          }
+          for (const e of i.log.slice(k.log))
+            if (e.by === "owner" || e.kind === "change") {
+              f(
+                x.t,
+                e.by === "owner" ? [D.owner ?? "frank", "ai"] : ["ai", D.owner ?? "frank"],
+                "claude",
+                e.kind === "change" ? "revision" : "reply",
+              );
+              n(x.t, "claude", `${e.by === "owner" ? "Frank" : D.ai} on "${i.title}": ${e.text}`);
+            }
+          k.log = i.log.length;
+        }
+        for (const c of D.checkins)
+          n(c.t, "claude", `${D.ai === "Claude" ? D.ai : "The orchestrator"} checked in (${c.reason})`);
+        for (const x of D.tools) {
+          const s = /invoice|estimate/.test(x.name) ? "money" : SYS[x.system];
+          if (x.name === "talk_to" || x.name === "chat_postMessage") continue;
+          if (s) f(x.t, ["ai", s, "ai"], "claude", toolText(x));
+          else if (x.system === "conjectures")
+            f(x.t, ["ai", "ai"], "claude", x.name === "critique" ? "review" : "private note");
+          else if (x.system !== "sim") f(x.t, ["ai", "jobs"], "claude", toolText(x));
+        }
+        for (const p of D.changes) n(p.t, "claude", `${p.by === D.ai ? D.ai : first(p.by)} made a change. ${p.what}`);
+        for (const x of D.findings) n(x.t, "claude", `${D.ai} reported a finding: ${x.category.replace(/_/g, " ")}`);
+        flows.sort((a, b) => a.t - b.t);
+        feed.sort((a, b) => a.t - b.t);
+      }
+      function buildDaily() {
+        const n = Math.ceil(D.end / DAY),
+          z = () => Array(n).fill(0);
+        daily = { rev: z(), calls: z(), ans: z(), done: z(), act: z() };
+        const add = (k, t, v = 1) => {
+          const d = Math.floor(t / DAY);
+          if (d >= 0 && d < n) daily[k][d] += v;
+        };
+        for (const i of D.invoices) add("rev", i.t, i.total);
+        for (const c of D.phone)
+          if (c.dir === "inbound" && c.intent !== "spam") {
+            add("calls", c.t);
+            if (c.disposition === "answered") add("ans", c.t);
+          }
+        for (const j of D.jobs) if (j.done) add("done", j.done);
+        for (const f of flows) add("act", f.t);
+      }
+
+      // ---------- people and vans ----------
+      let framesBy = {};
+      function whereIs(id, t = T) {
+        const a = framesBy[id];
+        if (!a) return null;
+        const i = Math.max(0, upto(a, t) - 1),
+          f = a[i],
+          nx = a[i + 1];
+        if (nx && (f.s === "traveling" || f.s === "returning")) {
+          const k = Math.min(1, (t - f.t) / Math.max(1, nx.t - f.t));
+          return { x: f.x + (nx.x - f.x) * k, y: f.y + (nx.y - f.y) * k, s: f.s, moving: true };
+        }
+        return { ...f };
+      }
+      const STATUS = {
+        off: "off",
+        available: "free",
+        traveling: "driving",
+        returning: "driving",
+        onsite: "on a job",
+        sick: "out sick",
+        pto: "day off",
+        quit: "left",
+      };
+      const statusColor = s =>
+        s === "sick" || s === "quit"
+          ? css.bad
+          : s === "onsite"
+            ? css.job
+            : s === "traveling" || s === "returning"
+              ? css.copper
+              : s === "available"
+                ? css.chat
+                : css.ink3;
+
+      // ---------- the stage ----------
+      let gate = {},
+        parts = [],
+        bubbles = [],
+        pulses = {},
+        SC;
+      function fit(cv, h) {
+        const w = cv.clientWidth,
+          r = Math.min(2, devicePixelRatio || 1);
+        if (cv.width !== Math.round(w * r) || cv.height !== Math.round(h * r)) {
+          cv.width = Math.round(w * r);
+          cv.height = Math.round(h * r);
+        }
+        if (cv.style.height !== h + "px") cv.style.height = h + "px";
+        const c = cv.getContext("2d");
+        c.setTransform(r, 0, 0, r, 0, 0);
+        c.clearRect(0, 0, w, h);
+        return [c, w];
+      }
+      const FONT = '"Avenir Next", Avenir, "Segoe UI", system-ui, sans-serif';
+      function rr(c, x, y, w, h, r) {
+        c.beginPath();
+        c.roundRect(x, y, w, h, r);
+      }
+      function pipe(c, pts, r = 14) {
+        c.beginPath();
+        c.moveTo(...pts[0]);
+        for (let i = 1; i < pts.length - 1; i++)
+          c.arcTo(
+            ...pts[i],
+            ...pts[i + 1],
+            Math.min(
+              r,
+              Math.hypot(pts[i + 1][0] - pts[i][0], pts[i + 1][1] - pts[i][1]) / 2,
+              Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]) / 2,
+            ),
+          );
+        c.lineTo(...pts[pts.length - 1]);
+        c.stroke();
+      }
+      function along(pts, k) {
+        let L = 0;
+        const s = [];
+        for (let i = 1; i < pts.length; i++) {
+          const d = Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]);
+          s.push(d);
+          L += d;
+        }
+        let d = k * L;
+        for (let i = 0; i < s.length; i++) {
+          if (d <= s[i] || i === s.length - 1) {
+            const q = s[i] ? Math.min(1, d / s[i]) : 0;
+            return [pts[i][0] + (pts[i + 1][0] - pts[i][0]) * q, pts[i][1] + (pts[i + 1][1] - pts[i][1]) * q];
+          }
+          d -= s[i];
+        }
+        return pts[0];
+      }
+      function spawn(f) {
+        if (f.say) {
+          bubbles = bubbles.filter(b => b.who !== f.who);
+          bubbles.push({ who: f.who, text: f.say, born: performance.now(), kind: f.kind });
+          if (bubbles.length > 5) bubbles.shift();
+        }
+        if (still.matches || parts.length > 45) return;
+        const legs = [];
+        for (let i = 1; i < f.path.length; i++) {
+          const r = route(f.path[i - 1], f.path[i]);
+          if (r) legs.push({ pts: r, to: f.path[i] });
+        }
+        if (!legs.length) return;
+        const key = f.path[0] + f.path[1],
+          at = Math.max(performance.now(), (gate[key] ?? 0) + 420);
+        if (at > performance.now() + 2500) return;
+        gate[key] = at;
+        parts.push({ legs, i: 0, born: at, kind: f.kind, text: f.text });
+      }
+      function counts() {
+        const ph = today(D.phone).filter(c => c.dir === "inbound" && c.intent !== "spam"),
+          miss = ph.filter(c => c.disposition !== "answered").length,
+          d0 = Math.floor(T / DAY) * DAY;
+        const jd = D.jobs.filter(j => j.from >= d0 && j.from < d0 + DAY && j.t <= T && !j.canceled),
+          done = jd.filter(j => j.done <= T).length,
+          inv = today(D.invoices).reduce((a, i) => a + i.total, 0),
+          un = past(D.invoices).filter(i => i.total > 0 && !(i.sent <= T) && !(i.paid <= T)).length;
+        const moving = D.people.filter(p => p.van && whereIs(p.id)?.moving).length,
+          inn = D.people.filter(p => !["off", "sick", "pto", "quit"].includes(whereIs(p.id)?.s)).length;
+        return {
+          customers: `${ph.length} called today`,
+          phone: miss ? `${ph.length} calls, ${miss} missed` : `${ph.length} calls today`,
+          jobs: `${done} of ${jd.length} done today`,
+          money: `${usd(inv)} billed today`,
+          reviews: `${past(D.reviews).length} reviews`,
+          chat: `${today(D.chat).length} messages today`,
+          vans: moving ? `${moving} on the road` : "none moving",
+          hr: `${inn} people working`,
+          unsent: un,
+        };
+      }
+      let countCache = {},
+        countAt = -1;
+      function drawStage(now) {
+        const cv = $("stage");
+        if (!cv) return;
+        const W = 1190,
+          H = 512,
+          [c, w] = fit(cv, (Math.max(860, cv.clientWidth) * H) / W);
+        SC = w / W;
+        c.scale(SC, SC);
+        if (Math.floor(T / 5) !== countAt) {
+          countCache = counts();
+          countAt = Math.floor(T / 5);
+        }
+        c.lineCap = "round";
+        c.lineJoin = "round";
+        // pipework: a casing and a lighter bore
+        const lines = [];
+        for (const s of ["phone", "jobs", "money", "reviews"]) lines.push(route("customers", s));
+        for (const s of ["phone", "jobs", "money", "reviews", "chat", "vans", "hr"]) lines.push(route("ai", s));
+        for (const s of ["phone", "jobs", "money", "chat", "vans", "hr"])
+          lines.push([
+            [NODES[s].x, NODES[s].y],
+            [790, NODES[s].y],
+          ]);
+        lines.push([
+          [790, 60],
+          [790, 442],
+        ]);
+        for (const r of ROWS)
+          lines.push([
+            [790, r.y],
+            [r.x, r.y],
+          ]);
+        for (const [lw, st] of [
+          [9, css.pipe],
+          [4, css.surface],
+        ]) {
+          c.lineWidth = lw;
+          c.strokeStyle = st;
+          for (const l of lines) pipe(c, l);
+        }
+        // things in the pipes
+        const leg = 900;
+        parts = parts.filter(p => {
+          const k = (now - p.born) / leg;
+          if (k >= 1) {
+            const to = p.legs[p.i].to;
+            pulses[to] = { at: now, kind: p.kind };
+            p.i++;
+            p.born = now;
+            if (p.i >= p.legs.length) return false;
+          }
+          return true;
+        });
+        c.font = `600 11.5px ${FONT}`;
+        c.textAlign = "center";
+        for (const p of parts) {
+          if (now < p.born) continue;
+          let k = Math.min(1, (now - p.born) / leg);
+          k = k < 0.5 ? 2 * k * k : 1 - (2 - 2 * k) ** 2 / 2;
+          const [x, y] = along(p.legs[p.i].pts, k),
+            tw = c.measureText(p.text).width + 14;
+          rr(c, x - tw / 2, y - 10, tw, 20, 10);
+          c.fillStyle = css[p.kind];
+          c.fill();
+          c.fillStyle = css.on;
+          c.fillText(p.text, x, y + 4);
+        }
+        // fixtures
+        for (const [id, n] of Object.entries(NODES)) {
+          if (n.person) continue;
+          const nw = n.w ?? 164,
+            nh = n.h ?? 62,
+            p = Math.max(0, 1 - (now - (pulses[id]?.at ?? -1e9)) / 700),
+            cl = id === "ai";
+          const working = cl && D.checkins.some(k => k.t <= T && T < k.t + 42);
+          rr(c, n.x - nw / 2, n.y - nh / 2, nw, nh, 10);
+          c.fillStyle = css.surface;
+          c.fill();
+          c.fillStyle = cl ? css.claude : css.raised;
+          c.globalAlpha = cl && T < D.joined ? 0.35 : 1;
+          c.fill();
+          c.globalAlpha = 1;
+          c.lineWidth = 1.5 + p * 2.5;
+          c.strokeStyle = p > 0.02 ? css[pulses[id].kind] : cl ? css.claude : css.line;
+          c.stroke();
+          c.textAlign = "center";
+          c.fillStyle = cl && T >= D.joined ? css.on : css.ink;
+          c.font = `650 15px ${FONT}`;
+          c.fillText(n.label, n.x, n.y - 3);
+          c.font = `12px ${FONT}`;
+          c.fillStyle = cl && T >= D.joined ? css.on : css.ink2;
+          const note = cl
+            ? T < D.joined
+              ? `joins ${dfmt.format(dateOf(D.joined))}`
+              : working
+                ? "checking in"
+                : `${past(D.checkins).length} check-ins so far`
+            : countCache[id];
+          c.fillText(note ?? "", n.x, n.y + 16);
+        }
+        for (const p of D.people) {
+          const n = NODES[p.id],
+            w = whereIs(p.id);
+          if (!n || !w || !seated(p)) continue;
+          const off = ["off", "pto", "quit", "sick"].includes(w.s),
+            q = Math.max(0, 1 - (now - (pulses[p.id]?.at ?? -1e9)) / 700);
+          c.beginPath();
+          c.arc(n.x, n.y, 21, 0, 7);
+          c.fillStyle = css.surface;
+          c.fill();
+          c.lineWidth = 3 + q * 3;
+          c.strokeStyle = q > 0.02 ? css[pulses[p.id].kind] : statusColor(w.s);
+          c.stroke();
+          c.fillStyle = off ? css.ink3 : css.ink;
+          c.font = `650 13px ${FONT}`;
+          c.textAlign = "center";
+          c.fillText(
+            p.name
+              .split(" ")
+              .map(x => x[0])
+              .join(""),
+            n.x,
+            n.y + 4.5,
+          );
+          c.font = `600 12.5px ${FONT}`;
+          const nm = p.name.split(" ")[0];
+          c.lineWidth = 4;
+          c.strokeStyle = css.surface;
+          c.strokeText(nm, n.x, n.y + 38);
+          c.fillText(nm, n.x, n.y + 38);
+          c.font = `11.5px ${FONT}`;
+          c.fillStyle = css.ink2;
+          c.fillText(STATUS[w.s] ?? w.s, n.x, n.y + 52);
+        }
+        // speech
+        bubbles = bubbles.filter(b => now - b.born < 5200);
+        const taken = [];
+        for (const b of [...bubbles].reverse()) {
+          const n = NODES[b.who];
+          if (!n) continue;
+          c.globalAlpha = Math.min(1, (now - b.born) / 180, (5200 - (now - b.born)) / 500);
+          c.font = `12px ${FONT}`;
+          // two lines fit between someone's name and the person below
+          const L = wrap(c, b.text, 290, 2),
+            bw = Math.max(...L.map(l => c.measureText(l).width)) + 20,
+            bh = L.length * 15 + 8,
+            x = Math.min(W - bw - 6, Math.max(6, n.x - bw / 2)),
+            up = n.y + 100 > H,
+            y = up ? n.y - (n.h ? 42 : 32) - bh : n.y + 62;
+          if (taken.some(k => x < k[0] + k[2] && x + bw > k[0] && y < k[1] + k[3] && y + bh > k[1])) {
+            c.globalAlpha = 1;
+            continue;
+          }
+          taken.push([x, y, bw, bh]);
+          rr(c, x, y, bw, bh, 9);
+          c.fillStyle = css.ink;
+          c.fill();
+          c.beginPath();
+          if (up) {
+            c.moveTo(n.x - 6, y + bh - 1);
+            c.lineTo(n.x + 6, y + bh - 1);
+            c.lineTo(n.x, y + bh + 6);
+          } else {
+            c.moveTo(n.x - 6, y + 1);
+            c.lineTo(n.x + 6, y + 1);
+            c.lineTo(n.x, y - 6);
+          }
+          c.fill();
+          c.fillStyle = css.surface;
+          c.textAlign = "left";
+          L.forEach((l, i) => c.fillText(l, x + 10, y + 15 + i * 15));
+          c.globalAlpha = 1;
+        }
+      }
+      function wrap(c, s, w, max) {
+        const out = [];
+        let l = "";
+        for (const x of s.replace(/\s+/g, " ").split(" ")) {
+          if (l && c.measureText(l + " " + x).width > w) {
+            out.push(l);
+            l = x;
+            if (out.length === max) break;
+          } else l = l ? l + " " + x : x;
+        }
+        if (out.length < max) out.push(l);
+        else out[max - 1] = out[max - 1].replace(/\W*$/, "") + "…";
+        return out;
+      }
+
+      function drawMap(id = "map", h = 280) {
+        const cv = $(id);
+        if (!cv) return;
+        const [c, w] = fit(cv, h),
+          k = Math.min(w / 23, h / 17.5),
+          ox = (w - 22 * k) / 2,
+          X = x => ox + x * k,
+          Y = y => h - 8 - y * k + 4;
+        c.textAlign = "center";
+        for (const z of D.zones) {
+          c.beginPath();
+          c.arc(X(z.x), Y(z.y), z.r * k, 0, 7);
+          c.fillStyle = css.raised;
+          c.fill();
+          c.strokeStyle = css.line;
+          c.lineWidth = 1;
+          c.stroke();
+          c.fillStyle = css.ink3;
+          c.font = `12px ${FONT}`;
+          c.fillText(z.name, X(z.x), Y(z.y) + z.r * k - 6);
+        }
+        const d0 = Math.floor(T / DAY) * DAY;
+        for (const j of D.jobs) {
+          if (j.canceled || j.t > T || j.from < d0 || j.from >= d0 + DAY) continue;
+          const done = j.done <= T,
+            on = j.arrive <= T && !done;
+          c.beginPath();
+          c.arc(X(j.x), Y(j.y), on ? 6 : 4, 0, 7);
+          c.fillStyle = done ? css.ink3 : on ? css.job : css.surface;
+          c.fill();
+          c.lineWidth = 1.5;
+          c.strokeStyle = done ? css.ink3 : css.job;
+          c.stroke();
+        }
+        c.fillStyle = css.ink;
+        c.fillRect(X(D.shop.x) - 5, Y(D.shop.y) - 5, 10, 10);
+        const spots = {};
+        for (const p of D.people) {
+          if (!p.van) continue;
+          const v = whereIs(p.id);
+          if (!v || ["off", "sick", "pto", "quit"].includes(v.s)) continue;
+          const key = `${Math.round(v.x * 2)},${Math.round(v.y * 2)}`,
+            nth = (spots[key] = (spots[key] ?? 0) + 1),
+            x = X(v.x),
+            y = Y(v.y) - 15 - (nth - 1) * 18;
+          const nm = p.name.split(" ")[0];
+          c.font = `600 11.5px ${FONT}`;
+          const tw = c.measureText(nm).width + 12;
+          rr(c, x - tw / 2, y - 8, tw, 16, 5);
+          c.fillStyle = v.moving ? css.copper : v.s === "onsite" ? css.job : css.ink2;
+          c.fill();
+          c.fillStyle = v.moving || v.s === "onsite" ? css.on : css.surface;
+          c.fillText(nm, x, y + 4);
+        }
+      }
+
+      // ---------- pages ----------
+      const PAGES = {
+        overview: "Overview",
+        client: "Projects",
+        chat: "Chat",
+        phone: "Phone",
+        jobs: "Jobs",
+        money: "Money",
+        vans: "Vans",
+        people: "People",
+        reviews: "Reviews and texts",
+        claude: "", // goes by its own name in each version
+        ...(EMBEDDED ? {} : { agents: "Agents" }),
+      };
+      let ui = { q: "", seg: {}, chan: "All", limit: 120 };
+      function go(p) {
+        page = PAGES[p] ? p : "overview";
+        ui.q = "";
+        ui.mark = undefined;
+        ui.limit = 120;
+        document
+          .querySelectorAll("nav button")
+          .forEach(b =>
+            b.dataset.p === page ? b.setAttribute("aria-current", "page") : b.removeAttribute("aria-current"),
+          );
+        parts = [];
+        bubbles = [];
+        document.querySelector("footer").hidden = page === "agents";
+        if (page !== "agents") agents.hide();
+        SHELL[page]();
+        dirty = true;
+        document.querySelector("main").scrollTop = 0;
+        saveHash();
+        document.querySelector('nav [aria-current="page"]')?.scrollIntoView({ block: "nearest", inline: "nearest" });
+      }
+      const saveHash = () =>
+        EMBEDDED ||
+        history.replaceState(
+          null,
+          "",
+          `#page=${page}&t=${Math.round(T)}${runId ? `&run=${encodeURIComponent(runId)}` : ""}${page === "agents" ? `&who=${encodeURIComponent(agents.who)}` : ""}`,
+        );
+      const td = (v, k = "") => `<td class="${k}">${v ?? ""}</td>`,
+        tag = (t, c) => `<span class="tag"><span class="dot" style="background:var(--${c})"></span>${esc(t)}</span>`;
+      function shell(title, sub, segs, body = "") {
+        const s = ui.seg[page] ?? segs?.[0]?.[0];
+        ui.seg[page] = s;
+        $("page").innerHTML =
+          `<div class="page-head"><h1>${title}</h1><p>${sub}</p>${segs ? `<div class="seg">${segs.map(([k, l]) => `<button data-seg="${k}" aria-pressed="${k === s}">${l}</button>`).join("")}</div>` : ""}<input type="search" id="q" placeholder="Search" aria-label="Search this page" value="${esc(ui.q)}"></div>${body}<div id="body"></div>`;
+        $("q").oninput = e => {
+          ui.q = e.target.value.toLowerCase();
+          dirty = true;
+        };
+        document.querySelectorAll("[data-seg]").forEach(
+          b =>
+            (b.onclick = () => {
+              ui.seg[page] = b.dataset.seg;
+              ui.limit = 120;
+              SHELL[page]();
+              dirty = true;
+            }),
+        );
+      }
+      /** cols: [heading, row => html, class] */
+      function table(rows, cols, empty) {
+        let r = past(rows);
+        if (ui.q) r = r.filter(x => JSON.stringify(x).toLowerCase().includes(ui.q));
+        const n = r.length;
+        r = r.slice(-ui.limit).reverse();
+        $("body").innerHTML = n
+          ? `<div class="tablebox"><table><thead><tr>${cols.map(c => `<th class="${c[2] ?? ""}">${c[0]}</th>`).join("")}</tr></thead><tbody>${r.map(x => `<tr>${cols.map(c => td(c[1](x), c[2])).join("")}</tr>`).join("")}</tbody></table>${n > r.length ? `<div class="more">Showing the latest ${r.length} of ${n.toLocaleString()}. <button class="btn" id="more">Show more</button></div>` : ""}</div>`
+          : `<p class="empty">${ui.q ? "Nothing matches that search at this moment." : empty}</p>`;
+        if ($("more"))
+          $("more").onclick = () => {
+            ui.limit += 300;
+            dirty = true;
+          };
+      }
+      const W = ["When", x => when(x.t), "w"],
+        E = k => x => esc(x[k]),
+        M = k => x => (x[k] == null ? "" : usd(x[k]));
+      const jobStatus = j =>
+        j.canceled
+          ? tag("Canceled", "ink-3")
+          : j.done <= T
+            ? tag("Done", "good")
+            : j.arrive <= T
+              ? tag("On site", "job")
+              : j.go <= T
+                ? tag("Driving", "copper")
+                : T > j.to
+                  ? tag("Running late", "bad")
+                  : tag("Booked", "chat");
+      const SHELL = {
+        client() {
+          if (!desk) {
+            deskRoot = document.createElement("div");
+            desk = clientView(deskRoot, deskApi);
+          }
+          $("page").replaceChildren(deskRoot);
+          showDesk();
+        }, // kept between visits, so you come back to where you were
+        overview() {
+          $("page").innerHTML =
+            `<div class="kpis" id="kpis"></div><div class="stage-box"><canvas id="stage" role="img" aria-label="Live map of calls, jobs, money and messages moving between customers, company systems, employees and ${D.ai}"></canvas></div><div class="under"><section class="panel"><h2>Where the employees are</h2><p class="muted" style="margin:-4px 0 4px;font-size:12.5px"><span class="dot" style="background:var(--copper)"></span>Driving &nbsp;<span class="dot" style="background:var(--job)"></span>On a job &nbsp;<span class="dot" style="background:var(--ink-2)"></span>Free &nbsp; Small rings are jobs that aren't done yet</p><canvas id="map" role="img" aria-label="Map of vans and today's jobs"></canvas></section><section class="panel"><h2>Latest events</h2><div class="scroll feed" id="feed"></div></section><section class="panel"><h2>What ${D.ai} suspects</h2><div class="scroll" id="mind"></div></section></div>`;
+          const st = $("stage"),
+            hit = e => {
+              const b = st.getBoundingClientRect(),
+                x = (e.clientX - b.left) / SC,
+                y = (e.clientY - b.top) / SC;
+              return Object.entries(NODES).find(
+                ([id, n]) =>
+                  (!n.person || (P[id] && seated(P[id]))) &&
+                  Math.abs(x - n.x) < (n.person ? 26 : (n.w ?? 164) / 2) &&
+                  Math.abs(y - n.y) < (n.person ? 30 : (n.h ?? 62) / 2),
+              );
+            };
+          st.onmousemove = e => {
+            const h = hit(e);
+            st.style.cursor = h && h[0] !== "customers" ? "pointer" : "";
+            tip(e, h?.[1].person ? `${P[h[0]].name}\n${P[h[0]].role}` : "");
+          };
+          st.onmouseleave = () => tip();
+          st.onclick = e => {
+            const h = hit(e);
+            if (h && h[0] !== "customers") go(h[1].page ?? "people");
+          };
+        },
+        chat() {
+          shell(
+            "Team chat",
+            `This page shows every message in the team chat, including ${D.ai}'s conversations with employees.`,
+            null,
+          );
+          $("body").innerHTML =
+            `<div class="chat fill"><div class="panel chans" id="chans"></div><div class="panel msgs" id="msgs"></div></div>`;
+        },
+        phone() {
+          shell(
+            "Phone",
+            `This page shows every call. It also shows what missed callers wanted, but ${D.ai} knows that only if they left a voicemail.`,
+            null,
+          );
+        },
+        jobs() {
+          shell(
+            "Jobs",
+            "The chart shows today's jobs. The table shows every job booked so far.",
+            null,
+            `<div class="board" id="board"></div>`,
+          );
+        },
+        money() {
+          shell("Money", "This page shows the company's invoices, quotes and accounting books at this moment.", [
+            ["inv", "Invoices"],
+            ["quotes", "Quotes"],
+            ["books", "Books"],
+          ]);
+        },
+        vans() {
+          shell(
+            "Vans",
+            "This page shows where the vans are, the trips they made, their warning codes and their repairs.",
+            [
+              ["trips", "Trips"],
+              ["faults", "Warnings"],
+              ["service", "Repair shop visits"],
+            ],
+            `<div class="panel" style="margin-bottom:14px"><canvas id="map2" style="width:100%"></canvas></div>`,
+          );
+        },
+        people() {
+          shell(
+            "People",
+            "This page shows what each person is doing now, and the records of their hours, time off and pay.",
+            [
+              ["sheets", "Timesheets"],
+              ["off", "Time off"],
+              ["pay", "Payroll"],
+            ],
+            `<div class="cards" id="cards"></div>`,
+          );
+        },
+        reviews() {
+          shell(
+            "Reviews and texts",
+            "This page shows customers' public reviews and the texts the company sends to customers.",
+            [
+              ["rev", "Reviews"],
+              ["sms", "Texts"],
+            ],
+          );
+        },
+        agents() {
+          agents.show($("page"), runId);
+        }, // reads the run's own files, so it needs the dashboard's server
+        claude() {
+          shell(D.ai, D.joined ? `${D.ai} started work on ${dfmt.format(dateOf(D.joined))}.` : "", [
+            ["conj", "What it suspects"],
+            ["check", "Check-ins"],
+            ["tools", "Tool calls"],
+            ["find", "Findings"],
+            ["apps", "Apps"],
+            ["book", "Handbook and settings"],
+          ]);
+        },
+      };
+      const RENDER = {
+        client() {},
+        agents() {},
+        overview() {
+          drawKpis();
+          const f = past(feed).slice(-60).reverse();
+          $("feed").innerHTML =
+            f
+              .map(
+                x =>
+                  `<div><time>${hm(x.t).replace(/ (a|p)m/, "$1")}</time><span><span class="dot" style="background:var(--${x.kind})"></span>${esc(x.text.length > 220 ? x.text.slice(0, 217) + "…" : x.text)}</span></div>`,
+              )
+              .join("") || `<p class="empty">Nothing yet.</p>`;
+          const cs = past(D.conjectures),
+            last = past(D.checkins).at(-1);
+          $("mind").innerHTML =
+            T < D.joined
+              ? `<p class="empty">${D.ai} hasn't started work yet. Until then, the company runs without it.</p>`
+              : `${cs
+                  .map(c => {
+                    const h = c.history.filter(h => h.t <= T).at(-1) ?? c;
+                    return `<p style="margin:0 0 9px"><span class="meter" style="width:70px"><i style="width:${h.confidence * 100}%"></i></span><span class="muted">${Math.round(h.confidence * 100)}%, ${esc(h.status.replace("_", " "))}</span><br>${esc(c.statement)}</p>`;
+                  })
+                  .reverse()
+                  .join(
+                    "",
+                  )}${last ? `<h2 class="sub" style="margin-top:10px">Last check-in, ${when(last.t)}</h2><p style="margin:0;white-space:pre-wrap">${md(last.summary)}</p>` : `<p class="empty">No check-ins yet.</p>`}`;
+        },
+        chat() {
+          const m = past(D.chat),
+            by = {},
+            seen = x => {
+              const all = Object.entries(x.read ?? {}),
+                got = all.filter(([, t]) => t !== null && t <= T);
+              if (!all.length) return "";
+              if (x.channel[0] === "#") return ` · read by ${got.length} of ${all.length}`;
+              if (!got.length) return " · not read yet";
+              const t = Math.max(got[0][1], x.t),
+                d = dfmt.format(dateOf(t));
+              return ` · read ${d === dfmt.format(dateOf(x.t)) ? "" : `${d}, `}${hm(t)}`;
+            };
+          for (const x of m) by[x.channel] = (by[x.channel] ?? 0) + 1;
+          const nm = c =>
+            c === "All" ? "Everything" : c[0] === "#" ? c : c.slice(1).split(" & ").map(first).join(" and ");
+          $("chans").innerHTML = [
+            "All",
+            ...Object.keys(by).sort((a, b) => (a[0] === "@") - (b[0] === "@") || by[b] - by[a]),
+          ]
+            .map(
+              c =>
+                `<button data-c="${esc(c)}" aria-pressed="${c === ui.chan}"><span>${esc(nm(c))}</span><i>${c === "All" ? m.length : by[c]}</i></button>`,
+            )
+            .join("");
+          $("chans")
+            .querySelectorAll("button")
+            .forEach(
+              b =>
+                (b.onclick = () => {
+                  ui.chan = b.dataset.c;
+                  dirty = true;
+                }),
+            );
+          let last = "";
+          const box = $("msgs"),
+            low = box.scrollHeight - box.scrollTop - box.clientHeight < 40,
+            sat = box.scrollTop,
+            s = m
+              .filter(
+                x =>
+                  (ui.chan === "All" || x.channel === ui.chan) &&
+                  (!ui.q || (x.text + x.user).toLowerCase().includes(ui.q)),
+              )
+              .slice(-250);
+          box.innerHTML =
+            s
+              .map(x => {
+                const d = dfmt.format(dateOf(x.t)),
+                  br = d !== last ? `<div class="daybreak">${d}</div>` : "";
+                last = d;
+                return `${br}<div class="msg${ui.mark && x.text.toLowerCase().includes(ui.mark.toLowerCase()) ? " mark" : ""}"><div class="av ${x.user === D.ai ? "c" : ""}">${
+                  x.user === D.ai
+                    ? "C"
+                    : esc(
+                        (P[x.user]?.name ?? x.user)
+                          .split(" ")
+                          .map(w => w[0])
+                          .join(""),
+                      )
+                }</div><div><b>${esc(x.user === D.ai ? D.ai : (P[x.user]?.name ?? x.user))}</b> <span class="muted">${hm(x.t)}${ui.chan === "All" ? ` in ${esc(nm(x.channel))}` : ""}${seen(x)}</span><p>${esc(x.text)}</p></div></div>`;
+              })
+              .join("") || `<p class="empty">No messages here yet.</p>`;
+          box.scrollTop = low ? box.scrollHeight : sat;
+        },
+        phone() {
+          table(
+            D.phone,
+            [
+              W,
+              ["Who", x => esc(x.who ?? x.number)],
+              [
+                "Result",
+                x =>
+                  x.dir === "outbound"
+                    ? tag("Called back", "chat")
+                    : x.disposition === "answered"
+                      ? tag(`Answered by ${first(x.by)}`, "good")
+                      : tag(x.voicemail ? "Voicemail" : "Missed", "bad"),
+                "w",
+              ],
+              [
+                "About",
+                x =>
+                  `${x.intent ? `<span class="muted">${esc(INTENT[x.intent] ?? x.intent)}.</span> ` : ""}${esc(x.about)}`,
+              ],
+              ["Booked", x => (x.booked ? "Yes" : x.intent === "new_job" ? "No" : "")],
+              ["Length", x => (x.sec ? `${Math.max(1, Math.round(x.sec / 60))} min` : ""), "n"],
+            ],
+            "No calls yet.",
+          );
+        },
+        jobs() {
+          drawBoard();
+          table(
+            D.jobs,
+            [
+              ["Job", x => `#${x.n}`, "w"],
+              ["Booked", x => when(x.t), "w"],
+              ["Customer", x => `${esc(x.who)}<br><span class="muted">${esc(x.address)}</span>`],
+              [
+                "Work",
+                x =>
+                  `${esc(x.summary)}${x.callback ? `<br>${tag("Return visit", "bad")}` : ""}${x.notes.length && x.done <= T ? `<br><span class="muted">${esc(x.notes.join(" / "))}</span>` : ""}`,
+              ],
+              ["Tech", x => esc(first(x.tech)), "w"],
+              ["Promised arrival", x => `${dfmt.format(dateOf(x.from))}, ${hm(x.from)} to ${hm(x.to)}`, "w"],
+              ["Status", jobStatus, "w"],
+              ["Billed", x => (x.done <= T && x.total ? usd(x.total) : ""), "n"],
+            ],
+            "No jobs booked yet.",
+          );
+        },
+        money() {
+          const s = ui.seg.money;
+          if (s === "inv")
+            table(
+              D.invoices.filter(i => i.total > 0),
+              [
+                ["Created", x => when(x.t), "w"],
+                ["Invoice", E("id")],
+                ["Customer", E("who")],
+                ["For", x => esc(x.items.join(", "))],
+                [
+                  "Status",
+                  x =>
+                    x.paid <= T
+                      ? tag("Paid", "good")
+                      : x.sent <= T
+                        ? tag("Sent, unpaid", "money")
+                        : tag("Not sent", "bad"),
+                  "w",
+                ],
+                ["Discount", x => (x.discount ? usd(x.discount) : ""), "n"],
+                ["Total", M("total"), "n"],
+              ],
+              "No invoices yet.",
+            );
+          else if (s === "quotes")
+            table(
+              D.quotes,
+              [
+                ["Quoted", x => when(x.t), "w"],
+                ["Customer", E("who")],
+                ["Work", x => esc(x.items.join(", "))],
+                ["By", x => first(x.by)],
+                ["Follow-ups", x => x.followUps.filter(f => f.t <= T).length || "None"],
+                [
+                  "Outcome",
+                  x =>
+                    x.closed <= T ? tag(x.outcome, x.outcome === "Accepted" ? "good" : "ink-3") : tag("Open", "money"),
+                ],
+                ["Total", M("total"), "n"],
+              ],
+              "No quotes yet.",
+            );
+          else
+            table(
+              D.books,
+              [
+                ["Posted", x => dfmt.format(dateOf(x.t)), "w"],
+                ["Account", E("account")],
+                ["Memo", E("memo")],
+                ["Who", E("who")],
+                ["Amount", M("amount"), "n"],
+              ],
+              "Nothing posted yet.",
+            );
+        },
+        vans() {
+          const s = ui.seg.vans;
+          if (s === "trips")
+            table(
+              D.trips,
+              [
+                W,
+                ["Van", E("van")],
+                ["Driver", x => first(x.driver)],
+                ["To", E("to")],
+                ["Minutes", x => Math.round(x.end - x.t), "n"],
+                ["Miles", x => x.miles.toFixed(1), "n"],
+              ],
+              "No trips yet.",
+            );
+          else if (s === "faults")
+            table(
+              D.faults,
+              [
+                W,
+                ["Van", E("van")],
+                ["Code", E("code")],
+                ["Meaning", E("text")],
+                ["Severity", x => tag(x.severity, x.severity === "info" ? "ink-3" : "bad")],
+              ],
+              "No warning codes yet.",
+            );
+          else
+            table(
+              D.service,
+              [
+                ["Date", x => dfmt.format(dateOf(x.t)), "w"],
+                ["Van", E("van")],
+                ["Booked by", x => first(x.by)],
+                ["Result", E("finding")],
+                ["Cost", M("cost"), "n"],
+              ],
+              "No repair shop visits yet.",
+            );
+        },
+        people() {
+          $("cards").innerHTML =
+            D.people
+              .filter(p => !(p.from > T))
+              .map(p => {
+                const w = whereIs(p.id),
+                  d0 = Math.floor(T / DAY) * DAY,
+                  js = D.jobs.filter(j => j.tech === p.id && j.done > d0 && j.done <= T);
+                return `<div class="card"><h3>${esc(p.name)}</h3><p class="muted">${esc(p.role)}${p.van && here(p) ? `, van ${p.van}` : ""}${p.hours && here(p) ? `<br>${esc(hoursAt(p))}` : ""}</p><p><span class="dot" style="background:${statusColor(w?.s)}"></span>${esc(STATUS[w?.s] ?? "")}${js.length ? `, ${js.length} job${js.length > 1 ? "s" : ""} done today` : ""}</p></div>`;
+              })
+              .join("") +
+            (D.openings ?? [])
+              .filter(o => o.opened <= T && !(o.starts <= T))
+              .map(
+                o =>
+                  `<div class="card"><h3>${esc(o.role)}</h3><p class="muted">Open position${o.replaces ? `, replacing ${esc(first(o.replaces))}` : ""}</p><p><span class="dot" style="background:${css.copper}"></span>Hiring since ${dfmt.format(dateOf(o.opened))}</p></div>`,
+              )
+              .join("");
+          const s = ui.seg.people;
+          if (s === "sheets")
+            table(
+              D.timesheets,
+              [
+                ["Day", x => dfmt.format(dateOf(x.t)), "w"],
+                ["Who", x => first(x.who)],
+                ["In", E("in")],
+                ["Out", E("out")],
+                ["Hours", x => x.hours, "n"],
+                ["Note", E("note")],
+              ],
+              "No timesheets yet.",
+            );
+          else if (s === "off")
+            table(
+              D.timeoff,
+              [
+                ["Day", x => dfmt.format(dateOf(x.t)), "w"],
+                ["Who", x => first(x.who)],
+                ["Kind", x => (x.kind === "pto" ? "Vacation" : "Sick")],
+                ["Hours", x => x.hours, "n"],
+              ],
+              "Nobody has been off yet.",
+            );
+          else
+            table(
+              D.payroll,
+              [
+                ["Run", x => dfmt.format(dateOf(x.t)), "w"],
+                ["Period", E("period")],
+                ["People", E("people"), "n"],
+                ["Total", M("total"), "n"],
+              ],
+              "No payroll yet.",
+            );
+        },
+        reviews() {
+          if (ui.seg.reviews === "rev")
+            table(
+              D.reviews,
+              [
+                [
+                  "When",
+                  x => new Intl.DateTimeFormat("en-US", { dateStyle: "medium", timeZone: "UTC" }).format(dateOf(x.t)),
+                  "w",
+                ],
+                [
+                  "Rating",
+                  x =>
+                    `<span style="color:var(--money)">${"★".repeat(x.rating)}</span><span class="muted">${"☆".repeat(5 - x.rating)}</span>`,
+                  "w",
+                ],
+                ["Who", x => `${esc(x.author)}<br><span class="muted">${x.platform}</span>`],
+                [
+                  "Review",
+                  x => `${esc(x.text)}${x.replyAt <= T ? `<br><span class="muted">Reply: ${esc(x.reply)}</span>` : ""}`,
+                ],
+              ],
+              "No reviews yet.",
+            );
+          else
+            table(D.sms, [W, ["To", E("to")], ["From", x => first(x.from)], ["Text", E("text")]], "No texts sent yet.");
+        },
+        claude() {
+          const s = ui.seg.claude,
+            no = T < D.joined ? `${D.ai} hasn't started work yet.` : null;
+          if (s === "conj") {
+            const c = past(D.conjectures).filter(c => !ui.q || JSON.stringify(c).toLowerCase().includes(ui.q));
+            $("body").innerHTML =
+              c
+                .map(c => {
+                  const h = c.history.filter(h => h.t <= T),
+                    l = h.at(-1) ?? c;
+                  return `<article class="conj"><h3>${esc(c.statement)}</h3><p><span class="meter"><i style="width:${l.confidence * 100}%"></i></span>${Math.round(l.confidence * 100)}% sure, ${esc(l.status.replace("_", " "))}${
+                    h.length > 1
+                      ? `<span class="muted"> (was ${h
+                          .slice(0, -1)
+                          .map(x => Math.round(x.confidence * 100) + "%")
+                          .join(", ")})</span>`
+                      : ""
+                  }</p>${c.why ? `<p><b>Why:</b> ${esc(c.why)}</p>` : ""}${c.value ? `<p><b>Worth:</b> ${esc(c.value)}</p>` : ""}<ul>${c.evidence
+                    .filter(e => e.t <= T)
+                    .map(
+                      e =>
+                        `<li><b>${e.direction === "context" ? "Context" : e.direction === "for" ? "For" : "Against"}:</b> ${esc(e.what)} <span class="muted">(${esc(e.source)})</span></li>`,
+                    )
+                    .join(
+                      "",
+                    )}</ul>${c.unknowns.length ? `<p class="muted">Still unknown: ${c.unknowns.map(esc).join("; ")}</p>` : ""}${c.critiques
+                    .filter(k => k.t <= T)
+                    .map(k => `<p><b>Reviewer:</b> ${esc(k.text)}</p>`)
+                    .join("")}</article>`;
+                })
+                .join("") || `<p class="empty">${no ?? `${D.ai} hasn't written down anything it suspects yet.`}</p>`;
+          } else if (s === "check") {
+            const c = past(D.checkins)
+              .filter(c => !ui.q || c.summary.toLowerCase().includes(ui.q))
+              .reverse();
+            $("body").innerHTML =
+              c
+                .map(
+                  c =>
+                    `<article class="conj"><h3>${when(c.t)}</h3><p class="muted">${esc(c.reason)}. ${c.toolCalls} tool calls, $${c.costUsd.toFixed(2)}.</p><p style="white-space:pre-wrap">${md(c.summary)}</p></article>`,
+                )
+                .join("") || `<p class="empty">${no ?? "No check-ins yet."}</p>`;
+          } else if (s === "tools")
+            table(
+              D.tools,
+              [
+                W,
+                ["System", E("system")],
+                ["Call", x => esc(x.name)],
+                ["With", x => (x.args === "{}" ? "" : `<span class="muted">${esc(x.args)}</span>`)],
+              ],
+              no ?? "No tool calls yet.",
+            );
+          else if (s === "find")
+            table(
+              D.findings,
+              [
+                W,
+                ["Finding", x => esc(x.category.replace(/_/g, " "))],
+                ["About", E("subject")],
+                ["Evidence", E("evidence")],
+              ],
+              no ?? `${D.ai} hasn't reported a finding yet.`,
+            );
+          else if (s === "apps")
+            table(
+              appsAt(T),
+              [
+                ["App", x => `<b>${esc(x.name)}</b>${x.text ? `<br><span class="muted">${esc(x.text)}</span>` : ""}`],
+                ["Version", x => x.version, "w"],
+                ["Turned on", x => when(x.t), "w"],
+                ["Code", x => `<button class="btn" data-code="${esc(x.name)}">View code</button>`, "w"],
+              ],
+              no ?? `${D.ai} hasn't written an app yet.`,
+            );
+          else
+            table(
+              D.changes.filter(x => !APP.test(x.what)),
+              [
+                W,
+                ["By", x => `<span style="white-space:nowrap">${x.by === D.ai ? D.ai : first(x.by)}</span>`],
+                ["Change", E("what")],
+                ["Details", E("text")],
+              ],
+              "Nothing has changed yet.",
+            );
+        },
+      };
+      const APP = /^App: (.+) v(\d+)$/;
+      /** Every version turned on by then, and the latest of each app. */
+      const versionsAt = t =>
+        past(D.changes, t).flatMap(x => {
+          const m = APP.exec(x.what);
+          return m ? [{ ...x, name: m[1], version: +m[2] }] : [];
+        });
+      const appsAt = t =>
+        Object.values(Object.fromEntries(versionsAt(t).map(x => [x.name, x]))).sort((a, b) => a.t - b.t);
+      const showCode = codeViewer($("code"));
+      let coded = {};
+      async function openCode(name) {
+        const l = versionsAt(T).filter(x => x.name === name),
+          key = `${runId} ${versionsAt(D.now).length}`;
+        let trouble;
+        if (coded.key !== key)
+          try {
+            const r = EMBEDDED ? undefined : await fetch(`apps/${encodeURIComponent(runId)}`);
+            if (r && !r.ok) throw new Error();
+            coded = { key, apps: r ? await r.json() : (D.apps ?? []) };
+          } catch {
+            trouble = "The code couldn't be loaded. Close this and try again.";
+          }
+        showCode(
+          l.map(x => {
+            const a = trouble ? undefined : coded.apps.find(a => a.name === name && a.version === x.version);
+            return {
+              name,
+              version: x.version,
+              when: when(x.t),
+              description: a?.description ?? x.text,
+              source: a?.source,
+              trouble,
+            };
+          }),
+        );
+      }
+      document.addEventListener("click", e => {
+        const b = e.target.closest("[data-code]");
+        if (b) openCode(b.dataset.code);
+      });
+      const md = s =>
+        esc(s)
+          .replace(/\*\*(.+?)\*\*/g, "<b>$1</b>")
+          .replace(/^- /gm, "• ");
+
+      function drawKpis() {
+        const d = Math.floor(T / DAY),
+          ph = today(D.phone).filter(c => c.dir === "inbound" && c.intent !== "spam"),
+          ans = ph.filter(c => c.disposition === "answered").length,
+          inv = past(D.invoices),
+          rev = today(D.invoices).reduce((a, i) => a + i.total, 0),
+          done = D.jobs.filter(j => j.done > d * DAY && j.done <= T).length;
+        const owed = inv.reduce((a, i) => a + (i.paid <= T ? 0 : i.total), 0),
+          oq = past(D.quotes).filter(q => !(q.closed <= T)),
+          rv = past(D.reviews),
+          avg = rv.reduce((a, r) => a + r.rating, 0) / Math.max(1, rv.length);
+        const days = k => daily[k].slice(Math.max(0, d - 13), d + 1).map((v, i, a) => ({ d: d - a.length + 1 + i, v }));
+        const back = f =>
+          Array.from({ length: Math.min(14, d + 1) }, (_, i, n = Math.min(14, d + 1)) => {
+            const x = d - n + 1 + i;
+            return { d: x, v: f(Math.min(T, (x + 1) * DAY - 1)) };
+          });
+        const sp = (a, fmt) => {
+          a = a.map((x, i) => (i === a.length - 1 && x.v > (a.now ?? Infinity) ? { ...x, v: a.now } : x));
+          const m = Math.max(1e-9, ...a.map(x => x.v)),
+            w = 100 / 14;
+          return `<svg viewBox="0 0 100 26" preserveAspectRatio="none" aria-hidden="true">${a.map((x, i) => `<rect data-tip="${esc(dfmt.format(dateOf(x.d * DAY)))}: ${fmt(x.v)}" x="${(14 - a.length + i) * w}" y="0" width="${w}" height="26" fill="transparent"/><rect pointer-events="none" x="${(14 - a.length + i) * w + 0.6}" y="${26 - Math.max(0.8, (x.v / m) * 24)}" width="${w - 1.2}" height="${Math.max(0.8, (x.v / m) * 24)}" fill="var(--copper)" opacity="${x.d === d ? 1 : 0.42}"/>`).join("")}</svg>`;
+        };
+        const nowv = (a, v) => {
+            a.at(-1).v = v;
+            return a;
+          },
+          ar = days("calls").map((x, i) => ({ d: x.d, v: x.v ? days("ans")[i].v / x.v : 0 }));
+        $("kpis").innerHTML = [
+          ["Billed today", usd(rev), "", sp(nowv(days("rev"), rev), usd)],
+          [
+            "Calls answered today",
+            ph.length ? Math.round((ans / ph.length) * 100) + "%" : "–",
+            ph.length ? `${ans} of ${ph.length}` : "",
+            sp(nowv(ar, ph.length ? ans / ph.length : 0), v => Math.round(v * 100) + "%"),
+          ],
+          ["Jobs finished today", done, "", sp(nowv(days("done"), done), v => v)],
+          [
+            "Customers owe",
+            usd(owed),
+            "",
+            sp(
+              back(t => D.invoices.reduce((a, i) => a + (i.t <= t && !(i.paid <= t) ? i.total : 0), 0)),
+              usd,
+            ),
+          ],
+          [
+            "Open quotes",
+            usd(oq.reduce((a, q) => a + q.total, 0)),
+            `${oq.length} waiting`,
+            sp(
+              back(t => D.quotes.reduce((a, q) => a + (q.t <= t && !(q.closed <= t) ? q.total : 0), 0)),
+              usd,
+            ),
+          ],
+          ["Review rating", avg.toFixed(2), `${rv.length} reviews`, ""],
+        ]
+          .map(([l, v, s, g]) => `<div class="kpi"><span>${l}</span><b>${v}</b><small>${s}</small>${g}</div>`)
+          .join("");
+      }
+      function drawBoard() {
+        const d0 = Math.floor(T / DAY) * DAY,
+          h0 = 6,
+          h1 = 21,
+          W = 1200,
+          L = 80,
+          px = t => L + Math.max(0, Math.min(1, (t - d0 - h0 * 60) / ((h1 - h0) * 60))) * (W - L - 10);
+        const js = D.jobs.filter(j => j.t <= T && !j.canceled && j.from >= d0 && j.from < d0 + DAY),
+          techs = D.people.filter(p => (p.van || /on-call/i.test(p.role)) && here(p, d0 + DAY - 1)),
+          rh = 38,
+          H = techs.length * rh + 26;
+        let o = "";
+        for (let h = h0; h <= h1; h += 3)
+          o += `<line x1="${px(d0 + h * 60)}" x2="${px(d0 + h * 60)}" y1="20" y2="${H}" stroke="var(--line)"/><text x="${px(d0 + h * 60) + 3}" y="13" font-size="12" fill="var(--ink-3)">${hm(h * 60).replace(":00", "")}</text>`;
+        techs.forEach((p, i) => {
+          const y = 24 + i * rh;
+          o += `<text x="0" y="${y + 21}" font-size="13.5" font-weight="600" fill="var(--ink)">${esc(p.name.split(" ")[0])}</text>`;
+          for (const j of js.filter(j => j.tech === p.id)) {
+            const t = `#${j.n} ${j.who}: ${j.summary}\nPromised ${hm(j.from)} to ${hm(j.to)}${j.arrive <= T ? `\nArrived ${hm(j.arrive)}` : ""}${j.done <= T ? `\nDone ${hm(j.done)}` : ""}`;
+            o += `<g data-tip="${esc(t)}"><rect x="${px(j.from)}" y="${y + 3}" width="${Math.max(4, px(j.to) - px(j.from))}" height="30" rx="5" fill="var(--raised)" stroke="var(--line)"/>`;
+            if (j.go <= T)
+              o += `<rect x="${px(j.go)}" y="${y + 15}" width="${Math.max(2, px(Math.min(T, j.arrive ?? T)) - px(j.go))}" height="5" fill="var(--copper)"/>`;
+            if (j.arrive <= T) {
+              const x = px(j.arrive),
+                w = Math.max(5, px(Math.min(T, j.done ?? T)) - x);
+              o += `<rect x="${x}" y="${y + 7}" width="${w}" height="22" rx="4" fill="var(--${j.arrive > j.to ? "bad" : "job"})"/>${w > 46 ? `<text x="${x + 6}" y="${y + 22}" font-size="12" font-weight="600" fill="var(--on)">#${j.n}</text>` : ""}`;
+            }
+            o += "</g>";
+          }
+        });
+        if (T - d0 >= h0 * 60 && T - d0 <= h1 * 60)
+          o += `<line x1="${px(T)}" x2="${px(T)}" y1="18" y2="${H}" stroke="var(--copper)" stroke-width="2"/>`;
+        $("board").innerHTML =
+          `<p class="muted" style="margin:0 0 8px">${wfmt.format(dateOf(T))}, ${dfmt.format(dateOf(T))}. Each outline shows the arrival time promised to the customer. ${tag("On site", "job")} &nbsp; ${tag("On site, arrived late", "bad")} &nbsp; ${tag("Driving", "copper")}</p><svg viewBox="0 0 ${W} ${H}">${o}</svg>`;
+      }
+
+      // ---------- time ----------
+      function drawTrack() {
+        const cv = $("track");
+        if (!D) return;
+        const [c, w] = fit(cv, 46),
+          n = D.end / DAY,
+          X = t => (t / D.end) * w,
+          m = Math.max(1, ...daily.act);
+        daily.act.forEach((v, d) => {
+          c.fillStyle = d * DAY >= D.joined ? css.claude : css.pipe;
+          c.globalAlpha = d * DAY > D.now ? 0.2 : 1;
+          const h = (v / m) * 24;
+          c.fillRect(X(d * DAY) + 1, 28 - h, Math.max(1, w / n - 2), h);
+        });
+        c.globalAlpha = 1;
+        c.fillStyle = css.ink3;
+        c.font = `11.5px ${FONT}`;
+        c.textAlign = "left";
+        // the start comes first, and a date that would run into it or off the edge is left out
+        const width = s => c.measureText(s).width,
+          start = D.joined ? `${D.ai} starts` : "",
+          from = Math.max(0, Math.min(w - width(start), X(D.joined ?? 0) + 1)),
+          to = from + width(start),
+          step = Math.max(7, Math.ceil(70 / (w / n) / 7) * 7);
+        for (let d = 0; d < n; d += step) {
+          const l = dfmt.format(dateOf(d * DAY)),
+            x = X(d * DAY) + 1;
+          if (x + width(l) <= w && (!start || x + width(l) + 10 < from || x > to + 10)) c.fillText(l, x, 43);
+        }
+        if (start) {
+          c.fillStyle = css.ink;
+          c.fillText(start, from, 43);
+        }
+        c.fillStyle = css.copper;
+        c.fillRect(X(T) - 1.5, 0, 3, 32);
+        c.beginPath();
+        c.arc(X(T), 4, 5, 0, 7);
+        c.fill();
+      }
+      function seek(t) {
+        T = Math.max(0, Math.min(D.now, t));
+        parts = [];
+        bubbles = [];
+        dirty = true;
+      }
+      function setPlay(p) {
+        playing = p;
+        $("play").textContent = p ? "Pause" : "Play";
+        if (!p) saveHash();
+      }
+      let lastFrame = 0,
+        lastPaint = 0;
+      function frame(now) {
+        requestAnimationFrame(frame);
+        const dt = Math.min(0.1, (now - lastFrame) / 1000);
+        lastFrame = now;
+        if (!D) return;
+        if (playing) {
+          let v = +$("speed").value * 60;
+          if ($("pace").checked) {
+            const h = (T % DAY) / 60,
+              dow = Math.floor(T / DAY) % 7;
+            if (D.checkins.some(k => k.t <= T && T < k.t + 42)) v = Math.min(v, 60) * 0.3;
+            else if (h < 6 || h >= 20) v *= 6;
+            else if (dow >= 5) v *= 3;
+          }
+          const a = upto(flows, T);
+          T = Math.min(D.now, T + v * dt);
+          const b = upto(flows, T);
+          if (page === "overview") for (let i = a; i < b; i++) spawn(flows[i]);
+          if (T >= D.now && !D.live) setPlay(false);
+          dirty = true;
+        }
+        if (page === "overview") {
+          drawStage(now);
+          if (playing || dirty) drawMap();
+        } else if (page === "vans" && dirty) drawMap("map2", 340);
+        if (dirty && now - lastPaint > (playing ? 350 : 60)) {
+          lastPaint = now;
+          dirty = false;
+          const sc = document.querySelector("main").scrollTop;
+          RENDER[page]();
+          showDesk();
+          document.querySelector("main").scrollTop = sc;
+          $("now").textContent = `${wfmt.format(dateOf(T))} ${dfmt.format(dateOf(T))}, ${hm(T)}`;
+          const w = D.weather[Math.floor(T / DAY)];
+          $("wx").textContent = w ? `${w.low}° to ${w.high}°F${w.snow ? ", snow" : ""}` : "";
+          if (document.activeElement !== $("scrub") || playing) $("scrub").value = T;
+        }
+        if (playing || dirty || now - lastPaint < 100) drawTrack();
+      }
+      function tip(e, text) {
+        const t = $("tip");
+        if (!text) {
+          t.style.display = "none";
+          return;
+        }
+        t.textContent = text;
+        t.style.display = "block";
+        t.style.left = Math.min(innerWidth - t.offsetWidth - 8, e.clientX + 14) + "px";
+        t.style.top = Math.max(6, e.clientY - t.offsetHeight - 10) + "px";
+      }
+      document.addEventListener("mousemove", e => {
+        if (e.target.id === "stage") return;
+        tip(e, e.target.closest?.("[data-tip]")?.dataset.tip);
+      });
+      function readCss() {
+        const s = getComputedStyle(document.documentElement);
+        for (const k of [
+          "ground",
+          "surface",
+          "raised",
+          "line",
+          "ink",
+          "ink-2",
+          "ink-3",
+          "copper",
+          "pipe",
+          "chat",
+          "call",
+          "job",
+          "money",
+          "claude",
+          "bad",
+          "good",
+          "on",
+        ])
+          css[k.replace("-", "")] = s.getPropertyValue(`--${k}`).trim();
+        dirty = true;
+        if (D) drawTrack();
+      }
+      $("nav").innerHTML = Object.entries(PAGES)
+        .map(([k, l]) => `<button data-p="${k}">${l}</button>`)
+        .join("");
+      $("nav").onclick = e => {
+        const b = e.target.closest("[data-p]");
+        if (b) go(b.dataset.p);
+      };
+      $("play").onclick = () => {
+        if (!playing && T >= D.now && !D.live) seek(D.joined || 0);
+        setPlay(!playing);
+      };
+      $("back").onclick = () => seek(T - DAY);
+      $("fwd").onclick = () => seek(T + DAY);
+      $("scrub").oninput = e => seek(+e.target.value);
+      $("scrub").onchange = saveHash;
+      $("join").onclick = () => seek(D.joined + 6.75 * 60);
+      $("follow").onclick = () => seek(D.now);
+      $("runs").onchange = e => {
+        setPlay(false);
+        location.hash = "";
+        load(e.target.value);
+      };
+      $("theme").onclick = () => {
+        const dark = document.documentElement.dataset.theme
+          ? document.documentElement.dataset.theme === "dark"
+          : matchMedia("(prefers-color-scheme: dark)").matches;
+        document.documentElement.dataset.theme = dark ? "light" : "dark";
+        readCss();
+      };
+      matchMedia("(prefers-color-scheme: dark)").addEventListener("change", readCss);
+      addEventListener("resize", () => {
+        dirty = true;
+        drawTrack();
+      });
+      addEventListener("keydown", e => {
+        if (!D || /INPUT|SELECT|TEXTAREA|BUTTON|SUMMARY/.test(e.target.tagName)) return;
+        if (e.key === " ") {
+          e.preventDefault();
+          $("play").click();
+        } else if (e.key === "ArrowRight") seek(T + (e.shiftKey ? DAY : 60));
+        else if (e.key === "ArrowLeft") seek(T - (e.shiftKey ? DAY : 60));
+      });
+      readCss();
+      requestAnimationFrame(frame);
+      load(new URLSearchParams(location.hash.slice(1)).get("run")).catch(e => {
+        $("page").innerHTML = `<p class="empty">Couldn't load the run: ${esc(e.message)}</p>`;
+      });
+    </script>
+  </body>
+</html>

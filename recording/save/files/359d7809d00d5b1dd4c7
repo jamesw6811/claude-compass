@@ -1,0 +1,63 @@
+## Woken with
+It is Wed 2027-02-10T06:30 (simulated). Check-in reason: someone messaged you.
+
+What's new since your last check-in:
+- message from sal in D-Compass-sal: "Notes on Mark Green and Betty Nguyen are in. On the van top-up, I keep mine stocked from memory and it's mostly fine, so I'd pass. The one that runs out for me is the flapper and fill valve kits."
+- 1 other new chat messages in the shared channels
+
+
+Do what's worth doing now, then end with a one-paragraph summary of what you did and why.
+
+## You wrote
+Sal's two notes are in. Before following up, I'll look at something new, time off and open positions, and check who on the team I still haven't had an answer from.
+
+## You called mcp__scripts__run
+{"source":"const e=call(\"hr.employees_list\",{});const o=call(\"hr.openings_list\",{});const t=call(\"hr.time_off_list\",{});\nconst el=e.items||e;\nconst talks=el.map(x=>{let h=[];try{h=call(\"chat.conversations_history\",{channel:\"D-Compass-\"+x.id}).items}catch(err){}return [x.id,x.role||x.title,h.filter(m=>m.user===x.id).length]});\nconst sh=[];for(const c of call(\"chat.conversations_list\",{})){if(c.id.startsWith(\"D-\"))continue;all(\"chat.conversations_history\",{channel:c.id}).filter(m=>m.ts>\"2027-02-09T09\").forEach(m=>sh.push(c.id+\" \"+m.ts.slice(5,16)+\" \"+m.user+\": \"+m.text))}\nconst inv=all(\"fsm.accounting_list_invoices\",{}).filter(i=>[\"job_40664\",\"job_40693\"].includes(i.jobId)).map(i=>[i.jobId,i.status]);\nreturn {o,t:t.items||t,talks,sh,inv,e0:el[0]};"}
+
+## Result
+{"result":{"o":[],"t":[{"id":"PTO-1","employeeId":"frank","date":"2027-04-19","hours":8,"kind":"pto","status":"approved"},{"id":"PTO-2","employeeId":"frank","date":"2027-03-08","hours":8,"kind":"pto","status":"approved"},{"id":"PTO-3","employeeId":"denise","date":"2027-04-05","hours":8,"kind":"pto","status":"approved"},{"id":"PTO-4","employeeId":"denise","date":"2027-03-17","hours":8,"kind":"pto","status":"approved"},{"id":"PTO-5","employeeId":"denise","date":"2027-03-11","hours":8,"kind":"pto","status":"approved"},{"id":"PTO-6","employeeId":"priya","date":"2027-03-30","hours":8,"kind":"pto","status":"approved"},{"id":"PTO-7","employeeId":"priya","date":"2027-01-13","hours":8,"kind":"pto","status":"approved"},{"id":"PTO-8","employeeId":"sal","date":"2027-04-15","hours":8,"kind":"pto","status":"approved"},{"id":"PTO-9","employeeId":"sal","date":"2027-01-18","hours":8,"kind":"pto","status":"approved"},{"id":"PTO-10","employeeId":"sal","date":"2027-04-01","hours":8,"kind":"pto","status":"approved"},{"id":"PTO-11","employeeId":"sal","date":"2027-03-15","hours":8,"kind":"pto","status":"approved"},{"id":"PTO-12","employeeId":"dale","date":"2027-01-20","hours":8,"kind":"pto","status":"approved"},{"id":"PTO-13","employeeId":"dale","date":"2027-03-19","hours":8,"kind":"pto","status":"approved"},{"id":"PTO-14","employeeId":"marco","date":"2027-01-18","hours":8,"kind":"pto","status":"approved"},{"id":"PTO-15","employeeId":"marco","date":"2027-02-08","hours":8,"kind":"pto","status":"approved"},{"id":"PTO-16","employeeId":"marco","date":"2027-01-21","hours":8,"kind":"pto","status":"approved"},{"id":"PTO-17","employeeId":"kevin","date":"2027-04-05","hours":8,"kind":"pto","status":"approved"},{"id":"PTO-18","employeeId":"kevin","date":"2027-01-14","hours":8,"kind":"pto","status":"approved"},{"id":"PTO-19","employeeId":"kevin","date":"2027-03-25","hours":8,"kind":"pto","status":"approved"},{"id":"PTO-20","employeeId":"tasha","date":"2027-02-02","hours":8,"kind":"pto","status":"approved"},{"id":"PTO-21","employeeId":"tasha","date":"2027-02-12","hours":8,"kind":"pto","status":"approved"},{"id":"PTO-22","employeeId":"luis","date":"2027-04-28","hours":8,"kind":"pto","status":"approved"},{"id":"PTO-23","employeeId":"luis","date":"2027-03-08","hours":8,"kind":"pto","status":"approved"},{"id":"PTO-24","employeeId":"luis","date":"2027-03-29","hours":8,"kind":"pto","status":"approved"},{"id":"PTO-25","employeeId":"jordan","date":"2027-02-08","hours":8,"kind":"pto","status":"approved"},{"id":"PTO-26","employeeId":"jordan","date":"2027-04-05","hours":8,"kind":"pto","status":"approved"},{"id":"PTO-27","employeeId":"jordan","date":"2027-03-05","hours":8,"kind":"pto","status":"approved"},{"id":"PTO-28","employeeId":"priya","date":"2027-01-05","hours":8,"kind":"sick","status":"approved"},{"id":"PTO-29","employeeId":"priya","date":"2027-01-06","hours":8,"kind":"sick","status":"approved"},{"id":"PTO-30","employeeId":"kevin","date":"2027-02-03","hours":8,"kind":"sick","status":"approved"},{"id":"PTO-31","employeeId":"kevin","date":"2027-02-04","hours":8,"kind":"sick","status":"approved"}],"talks":[["frank","Owner / Master Plumber",6],["denise","Office Manager",15],["priya","Customer Service Rep / Dispatcher",22],["sal","Lead Service Technician",9],["dale","Service Technician",7],["marco","Service Technician",7],["kevin","Service Technician",8],["tasha","Service Technician",4],["luis","Drain & Sewer Technician",7],["jordan","Plumber Apprentice (Yr 2)",3],["ray","On-call Plumber (1099)",4]],"sh":["C-dispatch 02-09T17:45 marco: All four closed out. Heading home in T3."],"inv":[["job_40664","Draft"],["job_40693","Draft"]],"e0":{"id":"frank","name":"Frank Russo","title":"Owner / Master Plumber","schedule":"Mon Tue Wed Thu Fri 07:00-17:00","payType":"salary","rate":95000,"startDate":"2021-03-15","status":"active","ptoBalanceHrs":48,"phone":"(201) 555-0110"}}}
+
+## You called mcp__scripts__run
+{"source":"const jobs=all(\"fsm.jpm_list_jobs\",{from:\"2027-02-10\",to:\"2027-05-01\"});\nconst t=call(\"hr.time_off_list\",{});const pto=(t.items||t).filter(p=>p.date>=\"2027-02-10\");\nconst clash=[];for(const p of pto){jobs.filter(j=>j.status!==\"Canceled\"&&j.appointment.start.startsWith(p.date)&&j.technicianIds.includes(p.employeeId)).forEach(j=>clash.push([p.employeeId,p.date,j.number]))}\nconst trips=all(\"fleet.trips_list\",{from:\"2027-01-04\",to:\"2027-02-10\"}).filter(x=>/supply/i.test(x.endLoc));\nconst w={};for(const x of trips){const d=new Date(x.start.slice(0,10)+\"T00:00Z\");const wk=Math.floor((d-Date.parse(\"2027-01-04T00:00Z\"))/6048e5)+1;w[x.driver]=w[x.driver]||[0,0,0,0,0,0];w[x.driver][wk-1]++}\nconst j94=call(\"fsm.jpm_get_job\",{id:\"job_40694\"});\nreturn {clash,w,g:[j94.status,j94.notes,j94.appointment],board:call(\"fsm.dispatch_board\",{date:\"2027-02-10\"}).technicians.map(t=>t.id+\": \"+t.appointments.map(a=>a.jobId.slice(4)+\" \"+a.start.slice(11)+\" \"+a.priority).join(\"; \"))};"}
+
+## Result
+{"result":{"clash":[],"w":{"frank":[1,1,2,0,2,0],"sal":[2,4,3,2,1,3],"tasha":[2,1,1,4,1,1],"luis":[3,4,1,3,0,0],"dale":[1,2,2,1,4,1],"kevin":[1,0,0,0,2,0],"marco":[0,1,1,0,2,1]},"g":["Scheduled",[],{"start":"2027-02-10T08:00","end":"2027-02-10T10:00"}],"board":["frank: 40694 08:00 Emergency","sal: 40704 08:00 High; 40700 10:00 High; 40709 12:00 Normal","dale: 40701 08:00 High; 40702 10:00 Normal","marco: 40703 08:00 Emergency; 40706 10:00 Normal","kevin: 40698 08:00 Normal; 40661 14:00 High","tasha: 40707 08:00 High","luis: ","ray: "]}}
+
+## You called mcp__phone__send_sms
+{"to":"the field app's support line","text":"Compass, Russo Plumbing. Details so far. Marco: company Android tablet, mostly wifi, mobile data at the back of some sites. Tasha: phone, usually wifi at our shop, sometimes mobile data on the road. App versions and Tasha's phone model to follow. Anything you can check now, or a known fix for logouts losing typed notes?"}
+
+## You called mcp__chat__chat_postMessage
+{"channel":"sal","text":"Thanks, Sal, both notes are in. I'll leave your van as it is, and I've noted the flapper and fill valve kits."}
+
+## You called mcp__chat__chat_scheduleMessage
+{"channel":"denise","post_at":"2027-02-10T09:00","text":"Morning Denise, one question on an idea, nothing decided. Some techs say a weekly van top-up of a short list (small fittings, supply lines, wax rings) would cut supply-house runs. If Frank agreed to try it, could those go on the weekly Ferguson order, and is there a catch I should know about? (Yesterday's two questions still stand, when you have time.)"}
+
+## You called mcp__chat__chat_scheduleMessage
+{"channel":"tasha","post_at":"2027-02-10T10:15","text":"Tasha, one question. When you go to the supply house in the middle of a job, what is it usually for? Would a weekly top-up of your van from a short list help?"}
+
+## Result
+{"ok":true,"company":"the field app's support line","reply":"Thanks, I've got Marco's and Tasha's details noted. I can't check the app's logs or accounts from here, and I don't have a verified fix for logouts losing typed notes. Send Tasha's phone model and app versions when you have them, and the support team can look into it from there."}
+
+## Result
+{"ok":true,"channel":"D-Compass-sal","ts":"2027-02-10T06:30:000930"}
+
+## Result
+{"ok":true,"scheduled_message_id":"Q17","channel":"D-Compass-denise","post_at":"2027-02-10T09:00"}
+
+## Result
+{"ok":true,"scheduled_message_id":"Q18","channel":"D-Compass-tasha","post_at":"2027-02-10T10:15"}
+
+## You called mcp__chat__chat_scheduleMessage
+{"channel":"priya","post_at":"2027-02-10T14:30","text":"Priya, one quick one: the board warnings (double bookings, tech still on a job). Useful, too many, or neither? Anything you'd change?"}
+
+## Result
+{"ok":true,"scheduled_message_id":"Q19","channel":"D-Compass-priya","post_at":"2027-02-10T14:30"}
+
+## You called Edit
+{"replace_all":false,"file_path":"/tmp/russo-Jw5exi/open_problems.md","old_string":"  * Mon 12:45 (2nd reply): Frank says keep holding;","new_string":"  * WED 06:30: studied PTO (no clashes; Tasha off Fri 2/12; no openings); everyone on staff has answered. Supply trips about 10-14/week across team (Luis none since 1/29, Marco few, Sal most but declines restock). Asked Denise (9:00) re Ferguson order, Tasha (10:15), Priya re warnings (14:30, R6 step 3). Sent app details to support. 40664/40693 notes in -> tell Denise mid-PM. #40694 booked Frank Wed 8:00. Restock: recommend only with Denise's answer; measure team supply trips/week.\n  * Mon 12:45 (2nd reply): Frank says keep holding;"}
+
+## Result
+The file /tmp/russo-Jw5exi/open_problems.md has been updated successfully. (file state is current in your context — no need to Read it back)
+
+## You wrote
+This morning I checked time off and open positions and found no problem: nothing is booked on anyone's approved day off, and there are no open positions. Ashley Lee's gas job is booked with Frank at 8:00 today. I sent the app company Marco's and Tasha's details; it has no confirmed fix and still needs app versions and Tasha's phone model. I thanked Sal, who would rather not have the van restock, and scheduled short questions to Denise and Tasha about the restock idea and to Priya about whether the board warnings are useful.

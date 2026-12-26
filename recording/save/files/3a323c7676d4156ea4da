@@ -1,0 +1,17 @@
+## Woken with
+It is Sun 2027-02-14T10:00 (simulated). Check-in reason: scheduled.
+
+What's new since your last check-in:
+(nothing flagged)
+
+
+Do what's worth doing now, then end with a one-paragraph summary of what you did and why.
+
+## You called mcp__scripts__run
+{"source":"const c=all(\"phone.calls_list\",{from:\"2027-02-13T10:00\"});const d=p=>String(p).replace(/\\D/g,\"\").slice(-7);\nconst out=c.filter(x=>x.direction===\"outbound\"||x.disposition===\"answered\");\nconst open=c.filter(x=>x.direction===\"inbound\"&&x.disposition!==\"answered\"&&!out.some(o=>o.startedAt>x.startedAt&&(d(o.to)===d(x.from)||d(o.from)===d(x.from))));\nreturn {open:open.map(x=>[x.startedAt,x.from,x.hasVoicemail?call(\"phone.call_get\",{id:x.id}).voicemailTranscript:x.disposition]),dm:all(\"chat.conversations_history\",{channel:\"D-Compass-ray\"}).filter(m=>m.ts>=\"2027-02-13T15:01\").map(m=>[m.ts,m.user,m.text]),j:all(\"fsm.jpm_list_jobs\",{}).filter(j=>j.createdOn>=\"2027-02-13T15:00\").map(j=>[j.number,j.createdBy,j.summary,j.appointment?.start,j.priority])};"}
+
+## Result
+{"result":{"open":[["2027-02-13T10:30","+1 751 722 9899","Hi this is uh... uniform service... please call me back"],["2027-02-13T12:30","201.896.7501","Hi this is Betty... tree roots in sewer line... please call me back at 201-896-7501"],["2027-02-13T13:15","+1 609 883 3289","missed"],["2027-02-14T06:45","+1 271 965 9214","missed"]],"dm":[],"j":[[40767,"ray","the drain you fixed is acting up again","2027-02-15T08:00","High"],[40768,"ray","leak at the water meter","2027-02-15T10:00","High"]]}}
+
+## You wrote
+Sarah's drain is now booked for Monday at 8:00. Betty, who left a voicemail at 12:30 on Saturday about tree roots in a sewer line, still has no call back that I can see. I asked Ray once and will not repeat it on a Sunday; on Monday morning I will pass Betty to Priya if it is still open. The other unanswered calls since Saturday morning are a uniform service and two missed calls with no message, so I sent nothing today.

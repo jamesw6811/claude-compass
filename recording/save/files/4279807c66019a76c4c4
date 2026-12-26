@@ -1,0 +1,18 @@
+## Woken with
+It is Fri 2027-02-12T06:30 (simulated). Check-in reason: someone messaged you.
+
+What's new since your last check-in:
+- message from marco in D-Compass-marco: "I'm out at Kenji Okonkwo's, not at the shop. I'll check the tablet version and send it when I'm back."
+- 1 other new chat messages in the shared channels
+
+
+Do what's worth doing now, then end with a one-paragraph summary of what you did and why.
+
+## You called mcp__scripts__run
+{"source":"return [\"C-general\",\"C-dispatch\",\"C-techs\",\"C-office\"].map(c=>[c,all(\"chat.conversations_history\",{channel:c}).filter(m=>m.ts>\"2027-02-11T15:00\").map(m=>m.ts.slice(5,16)+\" \"+m.user+\": \"+m.text)]);"}
+
+## Result
+{"result":[["C-general",[]],["C-dispatch",["02-11T19:00 marco: All four closed out. Kenji's took longer than planned. Heading home in T3."]],["C-techs",[]],["C-office",[]]]}
+
+## You wrote
+Nothing needs doing yet. Marco will send the tablet's app version once back at the shop, and the other new message was Marco reporting at 7 pm yesterday that all four jobs were closed, with the Kenji Okonkwo visit running long. I sent nothing, and will pick up today's open items at the morning check-in.

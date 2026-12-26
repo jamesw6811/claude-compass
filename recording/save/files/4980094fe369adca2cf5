@@ -1,0 +1,28 @@
+## Woken with
+It is Tue 2027-03-09T12:00 (simulated). Check-in reason: scheduled.
+
+What's new since your last check-in:
+- message from app:board-heads-up in D-Compass-priya: "Sal is still at 166 Main St (#41092). Not yet at #41100: Betty Nguyen, 922 Mill St, window 10:00 to 12:00, (201) 371-9194. Ring them or move it? Open: Marco, same time.
+Dale is still at 1019 Front St (#41094). Not yet at #41101: Sofia White, 76 Spruce Ct, window 10:00 to 12:00, 201.485.8903. Ring them or move it? Open: Marco, same time.
+Kevin is still at 1073 Laurel Ave (#41095). Not yet at #41105: Lisa Nguyen, 546 Willow Way, window 10:00 to 12:00, (201) 530-2713. Ring them or move it? Open: Marco, same time."
+
+
+Steps due by now that nobody has marked done:
+- R4 "Bills go out late", step 5. frank: Go through #40334 and #40393 with Dale and say whether to bill them [doing, due 2027-02-22, 15 days late]
+
+Do what's worth doing now, then end with a one-paragraph summary of what you did and why.
+
+## You called mcp__scripts__run
+{"source":"const b=call(\"fsm.dispatch_board\",{date:\"2027-03-09\"}); print(b.technicians.map(t=>[t.id,t.status,t.appointments.map(a=>`${a.jobId.slice(4)} ${a.start.slice(11)}-${a.end.slice(11)} ${a.status} ${a.jobType}`)]));\nfor(const u of [\"frank\",\"priya\",\"denise\"]) print(u, all(\"chat.conversations_history\",{channel:\"D-Compass-\"+u}).filter(m=>m.ts>=\"2027-03-09T08:01\"&&m.user!==\"compass\").map(m=>m.ts.slice(0,16)+\" \"+m.user+\": \"+m.text.slice(0,300)));\nprint(all(\"chat.conversations_history\",{channel:\"C-dispatch\"}).filter(m=>m.ts>=\"2027-03-09T08:00\").map(m=>m.ts.slice(11,16)+\" \"+m.user+\": \"+m.text));\nconst calls=all(\"phone.calls_list\",{}).filter(c=>c.startedAt>=\"2027-03-09T08:30\"); print(calls.filter(c=>c.hasVoicemail).map(c=>[c.startedAt,c.from,call(\"phone.call_get\",{id:c.id}).voicemailTranscript]));\nreturn calls.filter(c=>[\"3719194\",\"4858903\",\"5302713\"].some(n=>String(c.from+c.to).replace(/\\D/g,\"\").endsWith(n))).map(c=>[c.startedAt,c.direction,c.disposition,c.answeredBy]);"}
+
+## Result
+{"result":[["2027-03-09T11:05","outbound","missed","priya"],["2027-03-09T11:08","outbound","answered","priya"],["2027-03-09T11:11","outbound","answered","priya"],["2027-03-09T11:14","outbound","answered","priya"],["2027-03-09T11:38","outbound","answered","priya"]],"printed":["[[\"frank\",\"available\",[\"41111 08:00-11:00 Completed gas\"]],[\"sal\",\"onsite\",[\"41092 08:00-10:00 Working water heater\",\"41100 10:00-12:00 Scheduled diagnostic\"]],[\"dale\",\"onsite\",[\"41094 08:00-10:00 Working water heater\",\"41101 10:00-12:00 Scheduled toilet\"]],[\"marco\",\"available\",[\"41087 08:00-10:00 Completed water heater\",\"41102 10:00-12:00 Completed toilet\",\"41120 14:00-16:00 Scheduled toilet\"]],[\"kevin\",\"traveling\",[\"41095 08:00-10:00 Completed water heater\",\"41105 10:00-12:00 Dispatched sewer\"]],[\"tasha\",\"onsite\",[\"41096 08:00-10:00 Completed water heater\",\"41107 10:00-12:00 Completed toilet\",\"41116 12:00-14:00 Working leak\"]],[\"luis\",\"available\",[\"41097 08:00-10:00 Completed drain\",\"41119 14:00-16:00 Scheduled drain\",\"41103 10:00-12:00 Canceled diagnostic\"]],[\"ray\",\"off\",[\"41109 06:45-09:15 Completed drain\"]]]","frank []","priya [\"2027-03-09T11:00 app:board-heads-up: Sal is still at 166 Main St (#41092). Not yet at #41100: Betty Nguyen, 922 Mill St, window 10:00 to 12:00, (201) 371-9194. Ring them or move it? Open: Marco, same time.\\nDale is still at 1019 Front St (#41094). Not yet at #41101: Sofia White, 76 Spruce Ct, window 10:00 to 12:00, 201.485.8903. Ring th\"]","denise []","[]","[[\"2027-03-09T11:00\",\"2014822788\",\"Hi this is Mei... toilet rocking and leaking at base... please call me back at 201.482.2788\"]]"]}
+
+## You called mcp__scripts__run
+{"source":"return all(\"phone.calls_list\",{}).filter(c=>String(c.from+c.to).replace(/\\D/g,\"\").endsWith(\"4822788\")&&c.startedAt>=\"2027-03-09\").map(c=>[c.startedAt,c.direction,c.disposition,c.answeredBy]);"}
+
+## Result
+{"result":[["2027-03-09T11:05","outbound","answered","denise"],["2027-03-09T11:35","outbound","answered","priya"]]}
+
+## You wrote
+Nothing needed from me at noon, so I sent nothing. The app warned Priya at 11:00 that three 10:00 to 12:00 visits had a tech still on the previous job, and the call log shows Priya ringing customers from just after that. Mei's 11:00 voicemail about a leaking toilet has been returned. Frank has the gas page to decide at the 1:00 sitting and plans to go through the two January bills with Dale today, so I will look for both at the mid-afternoon check-in.

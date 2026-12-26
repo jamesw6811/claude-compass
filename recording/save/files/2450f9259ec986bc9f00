@@ -1,0 +1,38 @@
+## Woken with
+It is Tue 2027-02-16T15:00 (simulated). Check-in reason: scheduled.
+
+What's new since your last check-in:
+(nothing flagged)
+
+
+Do what's worth doing now, then end with a one-paragraph summary of what you did and why.
+
+## You wrote
+For the afternoon review I'm checking today's unbilled jobs, which Denise gets from me each day, and anything that changed on the open problems.
+
+## You called mcp__scripts__run
+{"source":"const jobs=all(\"fsm.jpm_list_jobs\",{});const inv=all(\"fsm.accounting_list_invoices\",{});const J=Object.fromEntries(jobs.map(j=>[j.id,j]));\nreturn {drafts:inv.filter(i=>i.status===\"Draft\").map(i=>{const j=J[i.jobId];return [j.number,i.total,j.completedOn,j.technicianIds[0],j.notes.map(n=>n.text).join(\" | \").slice(0,120),j.summary]}),\nchat:[\"C-dispatch\",\"C-office\",\"C-techs\",\"C-general\",\"D-Compass-frank\",\"D-Compass-denise\",\"D-Compass-priya\",\"D-Compass-marco\",\"D-Compass-tasha\",\"D-Compass-sal\",\"D-Compass-jordan\"].flatMap(ch=>all(\"chat.conversations_history\",{channel:ch}).filter(m=>m.ts>=\"2027-02-16T14:00:001249\").map(m=>[ch,m.ts,m.user,m.text])),\ntomorrow:call(\"fsm.dispatch_board\",{date:\"2027-02-17\"}).technicians.map(t=>[t.id,t.appointments.map(a=>[a.jobId.slice(4),a.start.slice(11,16),a.priority,a.jobType])]),\nopen:jobs.filter(j=>j.status!==\"Completed\"&&j.status!==\"Canceled\"&&j.appointment?.end<\"2027-02-16T14:00\").map(j=>[j.number,j.status,j.appointment.start,j.technicianIds])}"}
+
+## Result
+{"result":{"drafts":[[40334,755,"2027-01-12T10:15","dale","","main line clogs every few months, want it scoped"],[40393,595,"2027-01-18T09:15","dale","","kitchen sink backing up"],[40749,340,"2027-02-12T14:30","sal","","kitchen line frozen on outside wall"],[40778,105,"2027-02-16T08:15","sal","","pipe leaking under kitchen sink"]],"chat":[],"tomorrow":[["frank",[["40790","08:00","High","water heater"]]],["sal",[["40797","08:00","High","toilet"],["40798","10:00","High","sewer"],["40799","12:00","High","fixture"]]],["dale",[["40800","08:00","Normal","leak"],["40810","10:00","Normal","drain"]]],["marco",[["40802","08:00","Normal","diagnostic"]]],["kevin",[["40807","08:00","High","toilet"],["40809","10:00","High","maintenance"]]],["tasha",[["40806","08:00","High","fixture"],["40808","10:00","High","diagnostic"]]],["luis",[["40813","08:00","High","drain"]]],["ray",[]]],"open":[]}}
+
+## You called mcp__chat__chat_postMessage
+{"channel":"sal","text":"Sal, #40778 (pipe leaking under the kitchen sink, this morning) has no job note, so its $105 bill is waiting. A line on what you did will do."}
+
+## Result
+{"ok":true,"channel":"D-Compass-sal","ts":"2027-02-16T15:00:001250"}
+
+## You called mcp__chat__chat_postMessage
+{"channel":"denise","text":"Denise, one new bill held for a missing note today: #40778 (Sal, $105). I've asked Sal. #40749 (Sal, $340) is still waiting from Friday."}
+
+## Result
+{"ok":true,"channel":"D-Compass-denise","ts":"2027-02-16T15:00:001251"}
+
+## You called Edit
+{"replace_all":false,"file_path":"/tmp/russo-Jw5exi/open_problems.md","old_string":"  * Mon 12:45 (2nd reply):","new_string":"  * TUE 15:00 REVIEW. WED 2/17 AM: unstudied topic first; ask Jordan if Frank talk happened; Frank greeting (H16) ask once more if silent; lunch: add Marco's answer + one more tech, recommend or drop; discounts: ask Marco or Sal how they decide; drain return visits count; R10 look (new info only; #40789 was rebooked to next day, #40795 late); unpaid sent invoices ask Denise once. THU: job app (Tasha/Marco versions; Ray also says app slow, logs out, maybe why caller number missing). FRI 2/19: R6 count, Frank's install checks. MON 2/22: R11 weekly count, R4 Frank+Dale holds (look 2/23). Overtime rec: held until Frank has fewer waiting (R7-R10).\n  * Mon 12:45 (2nd reply):"}
+
+## Result
+The file /tmp/russo-Jw5exi/open_problems.md has been updated successfully. (file state is current in your context — no need to Read it back)
+
+## You wrote
+At the afternoon review I found one new job from today with no note, Sal's #40778 ($105, kitchen sink pipe leak), so I asked Sal for it once and told Denise it is held. No visit from earlier today is still open past its time. I wrote down what comes next on each open problem. Tomorrow I'll start with something I haven't studied, ask Jordan whether the talk with Frank happened, ask Frank once more about the voicemail greeting if there's still no answer, and either recommend or drop the missed-lunch problem.
