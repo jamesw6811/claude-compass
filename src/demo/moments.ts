@@ -382,7 +382,7 @@ export const STORIES: Story[] = [
     id: "own",
     title: "Problems that I didn't add",
     about:
-      "Compass also found problems that came up by themselves in the simulation. Three examples are emergencies that were booked for a later day, calls about gas smells without written steps, and gas work that was booked for plumbers who aren't qualified for it.",
+      "Compass also found problems that came up by themselves in the simulation. Two examples are emergencies that were booked for a later day, and calls about gas smells without written steps.",
     other: true,
     moments: [
       {
@@ -408,14 +408,6 @@ export const STORIES: Story[] = [
       {
         what: "Compass tells Frank that a caller who smelled gas waited two hours for a call back",
         see: { project: "No written gas-smell instructions", when: { says: "smell gas near the stove" } },
-      },
-      {
-        what: "Compass recommends that only qualified plumbers replace gas water heaters",
-        see: { project: "Gas heaters booked to non-gas techs", when: "proposed" },
-      },
-      {
-        what: "Frank approves it",
-        see: { project: "Gas heaters booked to non-gas techs", when: "active" },
       },
     ],
   },

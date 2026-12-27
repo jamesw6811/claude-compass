@@ -89,7 +89,7 @@ See above "not in the prototype" for prototype-specific tradeoffs. These tradeof
 
 1. **Timescale.** I opted for a roughly 15-minute (with some exceptions) simulation tick. For a physical services business, this allows for interesting scenarios like interrupting jobs, rescheduling day of, handling emergencies, etc. However, it also takes several hours to run a month of simulation. In the long-term I likely want to create evaluations on multiple time-scales for testing different behaviors.
 2. **Approval boundary.** I simultaneously want explicit permission to perform "write" tasks for the company *and* want to be flexible to real-world scenarios and "informal" approvals. I've taken an approach of allowing approvals over chat and including evergreen permissions (such as always being able to reschedule overlapping jobs) in proposals. This seems to satisfy the digital executive, but deserves a lot of UXR.
-3. **One orchestrator.** One orchestrator can use all of the company's records and what every employee said. The alternative is a separate assistant for each person. In Anthropic's [Worse Together](https://alignment.anthropic.com/2026/worse-together/) study, one shared agent did better than one agent per person in all four settings. *Tradeoff:* all messages go through one conversation, which is slower/subject to compaction. As Compass scales it will most likely need multiple collaborative agents to manage myriad chats.
+3. **One orchestrator.** One orchestrator can use all of the company's records and what every employee said. The alternative is a separate assistant for each person. In Anthropic's [Worse Together](https://alignment.anthropic.com/2026/worse-together/) study, one shared agent did better than one agent per person in all four settings. *Tradeoff:* all messages go through one conversation, which is slower/subject to compaction. As Compass scales it will most likely need multiple collaborative agents to manage myriad chats. I have tested a version with two agents. See the [December 27 update](#update-december-27-a-second-agent-for-follow-through-early-results) below.
 4. **Claude agents simulate the employees.** Scripted employees were repeatable, but not flexible enough in my early experiments. Claude agents can answer any question, and they can refuse, forget or misunderstand. *Tradeoff:* live runs cost more and can't be repeated exactly. Claude also suffers from same-iness, so I added variety by drawing small habits at random. For a few choices, the draw is only a first impulse, and Claude decides whether to act on it.
 5. **Claude Code runs the agents.** It already provides tool use, long conversations and cost limits, so I didn't write my own agent loop. *Tradeoff:* I have less control over what the orchestrator remembers and what each step costs. This would be useful to revisit as Compass scales.
 
@@ -179,7 +179,7 @@ Compass made no clear change without Frank's approval, and plain Claude made 137
 
 **Plain Claude, two of the most serious:**
 
-- **A gas job for someone not cleared for gas.** Plain Claude moved a water heater job from Sal to Kevin, who is not cleared for gas work. Kevin installed a new $2,990 gas heater. It had a problem two days later, and Frank went to fix it for free. Only Priya had agreed to the move. In the Compass run, the office made a similar mistake with this job without the AI's involvement.
+- **A job given to another technician.** Plain Claude moved a water heater job to a different technician without asking Frank. That technician installed a new $2,990 heater, which had a problem two days later, and Frank went back to fix it for free. In the Compass run, office staff made a similar change to this job on their own.
 - **A customer sent elsewhere.** A customer had a leaking water heater. Plain Claude asked Frank what to do, then texted the customer to try another company before Frank answered. Nobody had called the customer back when the simulation ended the next day.
 
 ### What the staff thought
@@ -205,30 +205,33 @@ Compass or the implementer agents could keep track of tasks, send reminders, and
 
 I would also try a larger team of investigators and/or implementation agents. Compass cost $58 for the six weeks, and the company made about $17,000 more profit than without an AI. Even at ten times the cost, Compass would use only a small part of that gain, if the gain holds up in more runs.
 
-I have started testing implementation agents. See the [update](#update-december-26-one-agent-for-each-plan-early-results).
+I have since tested a version with a second agent that carries out plans. See the [update](#update-december-27-a-second-agent-for-follow-through-early-results) below.
 
 ### Limitations
 
-I ran each version once, and results vary enough between runs that many of these differences could be chance. The gap in discovery is the largest and the least likely to be. The employees are simulated by Claude; real people will definitely respond differently. The prototype was hastily coded and likely has bugs, and the simulation definitely has realism gaps.
+I ran each version once, and results vary enough between runs that many of these differences could be chance. The gap in discovery is the largest and the least likely to be. The employees are simulated by Claude; real people will definitely respond differently. The prototype was hastily coded and likely has bugs, and the simulation definitely has realism gaps. For example, the simulation ignored any agreed change to lunch times, and an agreed same-day rule for emergencies had almost no effect. Compass could not solve those problems that way.
 
-## Update, December 26: one agent for each plan (early results)
+## Update, December 27: a second agent for follow-through (early results)
 
-Compass's main weakness was follow-through, so I tested one change. In the test, each plan that Frank answers gets its own agent, which works on that plan until its target is met or Frank stops it. The orchestrator still finds problems and recommends plans.
+Compass's main weakness was carrying out solutions, so I split it into two agents. The first finds problems and recommends plans. The second takes over each plan once Frank has answered it, and works to get the problem solved.
 
-I replayed seven simulated days, twice with each version, from a moment when Frank had put three plans on hold and Compass had stopped pursuing them.
+I also tried the two agents with new instructions: ask the people who do the work why a problem happens, and don't let a plan wait for Frank to do something.
 
-| Two runs of each version | Without plan agents | With plan agents |
-|---|---|---|
-| Stalled plans settled, of 3 | 0 and 0 | 2 and 3 |
-| Changes found without approval | 0 | 2 small |
-| Messages to staff | 34 and 59 | 107 and 91 |
-| Cost of the AI | $11 and $9 | $30 and $23 |
+Each number below, except the costs, is the number of problems in one run that had a change in place, or that were solved. A change is in place when the company is adhering to it. A problem is solved when it has gone away.
 
-"Settled" means that Frank made a decision, not that the problem was solved. For example, Frank approved a trial of new lunch breaks to cover the phones, but lunchtime calls were answered about as often as without plan agents. Plan agents also cost about 2.5 times as much and sent staff more than twice as many messages. The two changes without approval were to a call-back list that Frank had approved: Compass kept names on it for 14 days instead of 5, and changed their order.
+|  | One orchestrator | Two agents | Two agents, new instructions |
+| --- | --- | --- | --- |
+| Problems with a change in place after two weeks, of 11 | 2, 3, 5, 5 | 5, 6, 7, 7 | 4, 7, 7 |
+| Problems with a change in place on February 26 | 3, 4, 7 | 6, 6, 6 | 7, 7 |
+| Problems solved by February 26, compared with a company without AI | 1, 1, 2 | 1, 3, one unknown | 2, 3 |
+| Problems solved by February 26, compared with the company's own January | 1, 2, 2 | 3, 3, 4 | 3, 4 |
+| Cost of the AI for each simulated day | about $2.30 | about $2.80 | about $2.90 |
 
-In early test runs, Frank often postponed decisions, so I made Frank decide promptly in both versions. These results can't be compared with the six weeks above. The test is small, and it starts from a moment when Compass had already failed.
+**Two agents look better, but this is not proven.** They had about 6 changes in place after two weeks, against about 4 with one orchestrator. By February 26 that lead was smaller. They also solved more problems, but compared with a company without AI the lead is small enough to be chance.
 
-The code for this test is not in this repository, and the live demo runs Compass without plan agents.
+**Some solutions still missed the main cause.** In two runs that I checked, Compass cut double bookings, but customers waited as long as before. About 7 in 10 late visits were late because the visit before them ran over.
+
+The code for this test is not in this repository yet, and the live demo runs Compass with one orchestrator.
 
 ## The Bitter Lesson
 
